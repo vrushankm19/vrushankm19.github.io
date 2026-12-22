@@ -1,171 +1,154 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // ========== Initialize AOS ==========
-  AOS.init({
-    duration: 1000,
-    offset: 100,
-    easing: "ease-in-out",
-    once: false,
-    mirror: true,
-  });
-
-  // ========== Smooth Scrolling ==========
-  document.querySelectorAll(".smooth-scroll").forEach((link) => {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      const targetId = this.getAttribute("href");
-      const targetSection = document.querySelector(targetId);
-
-      if (targetSection) {
-        targetSection.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    });
-  });
-
-  // ========== Navbar Active Link ==========
-  window.addEventListener("scroll", () => {
-    let current = "";
-    const sections = document.querySelectorAll("section");
-
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      if (window.scrollY >= sectionTop - 200) {
-        current = section.getAttribute("id");
-      }
-    });
-
-    document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href").slice(1) === current) {
-        link.classList.add("active");
-      }
-    });
-  });
-
-  // ========== Navbar Toggle Close ==========
-  const navbarToggler = document.querySelector(".navbar-toggler");
-
-  document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (navbarToggler && navbarToggler.offsetParent !== null) {
-        navbarToggler.click();
-      }
-    });
-  });
-
-  // ========== Counter Animation ==========
-  function animateCounters() {
-    const counters = document.querySelectorAll(".stat-number");
-    const speed = 200;
-
-    counters.forEach((counter) => {
-      const target = Number(counter.innerText.replace("+", ""));
-      const increment = target / speed;
-      let count = 0;
-
-      const updateCount = () => {
-        if (count < target) {
-          count += increment;
-          counter.innerText =
-            Math.ceil(count) + (counter.innerText.includes("+") ? "+" : "");
-          setTimeout(updateCount, 10);
-        } else {
-          counter.innerText =
-            target + (counter.innerText.includes("+") ? "+" : "");
-        }
-      };
-
-      updateCount();
+  // ========== 1. Initialize AOS ==========
+  if (window.AOS) {
+    AOS.init({
+      duration: 900,
+      offset: 100,
+      easing: "ease-in-out",
+      once: true,
     });
   }
 
-  // Counter Observer
-  const statsSection = document.querySelector(".about-stats");
-  if (statsSection) {
+  // ========== 2. Navbar Scroll Effect & Active Link ==========
+  const navbar = document.querySelector(".navbar");
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+
+  function handleScroll() {
+    const scrollY = window.scrollY;
+
+    // Navbar scrolled state
+    if (navbar) {
+      navbar.classList.toggle("scrolled", scrollY > 50);
+    }
+
+    // Active nav link highlight
+    let current = "";
+    sections.forEach((sec) => {
+      const top = sec.offsetTop - 200;
+      if (scrollY >= top) {
+        current = sec.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === `#${current}`,
+      );
+    });
+  }
+
+  window.addEventListener("scroll", handleScroll);
+  handleScroll();
+
+  // ========== 3. Smooth Scrolling & Mobile Navbar Auto-Close ==========
+  const navbarToggler = document.querySelector(".navbar-toggler");
+  const navbarCollapse = document.querySelector("#navbarNav");
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (!href || href === "#") return;
+
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        // Close mobile menu after clicking a link
+        if (
+          navbarToggler &&
+          navbarCollapse &&
+          navbarCollapse.classList.contains("show")
+        ) {
+          navbarToggler.click();
+        }
+      }
+    });
+  });
+
+  // ========== 4. Dark / Light Mode Toggle ==========
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    if (themeIcon) {
+      themeIcon.classList.replace("fa-moon", "fa-sun");
+    }
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+
+      if (themeIcon) {
+        themeIcon.classList.toggle("fa-moon", !isDark);
+        themeIcon.classList.toggle("fa-sun", isDark);
+      }
+    });
+  }
+
+  // ========== 5. Stats Counter Animation ==========
+  let countersStarted = false;
+
+  function startCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+
+    document.querySelectorAll(".stat-number").forEach((el) => {
+      const raw = el.dataset.target || el.textContent.replace("+", "").trim();
+      const target = parseInt(raw, 10) || 0;
+      let current = 0;
+      const step = Math.max(1, Math.round(target / 30));
+
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = `${target}+`;
+          clearInterval(timer);
+        } else {
+          el.textContent = `${current}+`;
+        }
+      }, 30);
+    });
+  }
+
+  const aboutSection = document.getElementById("about");
+  if (aboutSection && window.IntersectionObserver) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            animateCounters();
+            startCounters();
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.5 }
+      { threshold: 0.4 },
     );
-    observer.observe(statsSection);
+    observer.observe(aboutSection);
   }
 
-  // ========== Contact Form Validation ==========
-  const contactForm = document.querySelector(".contact-form");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const inputs = this.querySelectorAll(".form-input");
-      let isValid = true;
-
-      inputs.forEach((input) => {
-        if (!input.value.trim()) {
-          isValid = false;
-          input.style.borderColor = "#e74c3c";
-        } else {
-          input.style.borderColor = "";
-        }
-      });
-
-      if (isValid) {
-        alert("Thank you for your message! I will get back to you soon.");
-        contactForm.reset();
-      } else {
-        alert("Please fill in all fields.");
-      }
-    });
-  }
-
-  // ========== Fancybox ==========
-  if (typeof $ !== "undefined") {
+  // ========== 6. FancyBox Gallery & PDF Viewer ==========
+  if (window.jQuery && jQuery.fancybox) {
     $("[data-fancybox]").fancybox({
-      buttons: ["zoom", "thumbs", "close"],
-      thumbs: { autoStart: false },
+      buttons: [
+        "slideShow",
+        "fullScreen",
+        "share",
+        "download",
+        "zoom",
+        "close",
+      ],
+      protect: true,
     });
   }
 
-  // ========== Lazy Load Images ==========
-  document.querySelectorAll("img").forEach((img) => {
+  // ========== 7. Lazy Load Portfolio Images ==========
+  document.querySelectorAll("#portfolio img").forEach((img) => {
     img.setAttribute("loading", "lazy");
   });
-
-  // ========== Button Ripple Effect ==========
-  document.querySelectorAll('[class*="btn"]').forEach((button) => {
-    button.addEventListener("click", function (e) {
-      const ripple = document.createElement("span");
-      const rect = this.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-
-      ripple.style.width = size + "px";
-      ripple.style.height = size + "px";
-      ripple.style.left = e.clientX - rect.left - size / 2 + "px";
-      ripple.style.top = e.clientY - rect.top - size / 2 + "px";
-      ripple.classList.add("ripple");
-
-      this.appendChild(ripple);
-
-      setTimeout(() => ripple.remove(), 600);
-    });
-  });
-
-  // ========== Parallax Effect ==========
-  window.addEventListener("scroll", () => {
-    const heroImage = document.querySelector(".hero-image");
-    if (heroImage) {
-      const scrollY = window.scrollY;
-      heroImage.style.transform = `translateY(${scrollY * 0.5}px)`;
-    }
-  });
-
-  console.log("Portfolio website loaded successfully!");
 });

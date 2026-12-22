@@ -1,82 +1,216 @@
+/* ==========================================================================
+   MODERN PORTFOLIO THEME - SCALABLE REM-BASED ARCHITECTURE
+   Base Scale: 1rem = 16px (Desktop Default)
+   Tip: Change `html { font-size }` to zoom the entire website proportionally
+   ========================================================================== */
 /* ========================================
-   MODERN PORTFOLIO THEME - ENHANCED CSS
+         1. ROOT SCALING & DESIGN TOKENS
    ======================================== */
+html {
+  font-size: 16px;
+  /* 100% Scale (Desktop / 1440px+) */
+  scroll-behavior: smooth;
+}
 
 :root {
-  /* Core color palette 3 colors */
+  /* --- Brand Colors --- */
   --primary-color: #1abc9c;
   --primary-dark: #16a085;
+  --primary-rgb: 26, 188, 156;
   --secondary-color: #565a78;
-  
-    /* Bootstrap color variables for better integration */
-  --bs-primary-rgb: var(--primary-color);
-  --dark-bg: #1a1a1a;
-  --light-bg: #f8f9fa;
-  --text-dark: #333333;
-  --text-light: #666666;
-  --border-color: #e0e0e0;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.15);
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-/* Added CSS variables for light/dark mode colors */
+
+  /* --- Light Theme Surfaces & Text --- */
   --bg-color: #ffffff;
   --bg-secondary: #f8f9fa;
-  --text-color: #333333;
-  --text-color-secondary: #818181;
   --card-bg: #ffffff;
   --navbar-bg: #ffffff;
   --footer-bg: #1a1a1a;
+  --dark-bg: #1a1a1a;
+    --light-bg: #f8f9fa;
+  
+    --text-color: #333333;
+    --text-color-secondary: #666666;
+    --text-dark: #333333;
+    --text-light: #666666;
   --footer-text: #ffffff;
-  --section-label-border: #1a1a1a;
   --navbar-brand-color: #1a1a1a;
-  --bs-white-rgb: #ffffff;
+/* --- Borders & Labels --- */
+  --border-color: #e0e0e0;
+  --section-label-border: #1a1a1a;
+
+  /* --- Bootstrap 5 Variable Overrides (Valid RGB & Hex) --- */
+  --bs-primary: var(--primary-color);
+  --bs-primary-rgb: 26, 188, 156;
+  --bs-white-rgb: 255, 255, 255;
+  --bs-light-rgb: 248, 249, 250;
+  --bs-secondary-color: var(--text-color-secondary);
+  --bs-body-color: var(--text-color);
+
+  /* --- Typography Scale (rem) --- */
+  --font-family: "Poppins", sans-serif;
+  --fs-h1: 3rem;
+  --fs-h2: 2.5rem;
+  --fs-h3: 1.75rem;
+  --fs-h4: 1.25rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.95rem;
+  --fs-xs: 0.85rem;
+  --fs-tag: 0.8rem;
+
+  /* --- Spacing Scale (rem) --- */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-section: 5rem;
+
+  /* --- Layout & Component Sizes (rem) --- */
+  --sidebar-width: 15.625rem;
+  --radius-none: 0;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 1.25rem;
+  --radius-full: 50%;
+
+  --border-thin: 0.0625rem;
+  --border-base: 0.125rem;
+  --border-thick: 0.1875rem;
+  --border-accent: 0.25rem;
+
+  /* --- Shadows (rem) --- */
+  --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.15);
+
+  /* --- Transitions --- */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.2s ease;
 }
 
-/* Dark mode CSS variables */
+/* ========================================
+   2. DARK MODE TOKENS
+   ======================================== */
 body.dark-mode {
   --bg-color: #1a1a1a;
   --bg-secondary: #2d2d2d;
-  --text-color: #e0e0e0;
-  --text-color-secondary: #b0b0b0;
   --card-bg: #2d2d2d;
   --navbar-bg: #2d2d2d;
   --footer-bg: #0f0f0f;
+--text-color: #e0e0e0;
+  --text-color-secondary: #b0b0b0;
   --footer-text: #e0e0e0;
-  --section-label-border: #e0e0e0;
   --navbar-brand-color: #e0e0e0;
+
   --border-color: #444444;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
-  --bs-white-rgb: #2d2d2d;
-  --bs-bg-opacity: #2d2d2d;
-  --bs-light-rgb: #2d2d2d;
-  --bs-secondary-color: #e0e0e0;
-  --bs-btn-color: #e0e0e0;
+  --section-label-border: #e0e0e0;
+  
+    --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.5);
+  
+    /* Bootstrap Dark Overrides */
+    --bs-white-rgb: 45, 45, 45;
+    --bs-light-rgb: 45, 45, 45;
+    --bs-secondary-color: #b0b0b0;
   --bs-btn-color: #e0e0e0;
   --bs-body-color: #e0e0e0;
+}
+
+/* ========================================
+         3. BASE RESET,
+         IMAGES & TYPOGRAPHY
+   ======================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+    font-size: var(--fs-body);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Global Responsive Images (Controlled via Parent Containers) */
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-color);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+    letter-spacing: -0.0625rem;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+    letter-spacing: -0.03125rem;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+h4 {
+  font-size: var(--fs-h4);
+  font-weight: 600;
+}
+
+p {
+  font-size: var(--fs-body);
+  color: var(--text-color-secondary);
+  margin-bottom: var(--space-md);
+}
+
+/* ========================================
+         4. BOOTSTRAP OVERRIDES & UTILITIES
+   ======================================== */
+.text-center {
+  text-align: center;
 }
 
 .text-primary {
   color: var(--primary-color) !important;
 }
 
-.bg-pc {
-  background-color: var(--primary-color) !important;
-}
-body.dark-mode .navbar-nav {
-  --bs-navbar-active-color: #fff;
+.text-dark {
+  color: var(--dark-bg);
 }
 
-.navbar-nav .nav-link.active,
-.navbar-nav .nav-link.show {
-  color: var(--bs-navbar-active-color);
+.text-muted {
+  --bs-text-opacity: 1;
+  color: var(--text-color-secondary) !important;
+}
+
+.bg-pc {
+  background-color: var(--primary-color) !important;
 }
 
 .bg-white {
   --bs-bg-opacity: 1;
-  background-color: var(--bs-white-rgb) !important;
+  background-color: rgba(var(--bs-white-rgb), var(--bs-bg-opacity)) !important;
 }
 
 .bg-light {
@@ -84,86 +218,47 @@ body.dark-mode .navbar-nav {
   background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity)) !important;
 }
 
-.text-muted {
-  --bs-text-opacity: 1;
-  color: var(--bs-secondary-color) !important;
+.bg-dark {
+  background-color: var(--dark-bg);
+  color: #ffffff;
 }
 
-/* ========================================
-   BASE STYLES & TYPOGRAPHY
-   ======================================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.mb-5 {
+  margin-bottom: var(--space-2xl);
 }
 
-html {
-  scroll-behavior: smooth;
+.gap-3 {
+  gap: var(--space-md);
 }
 
-body {
-  font-family: "Poppins", sans-serif;
-  color: var(--text-color);
-    background-color: var(--bg-color);
-  overflow-x: hidden;
-  line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+.gap-4 {
+  gap: var(--space-lg);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Poppins", sans-serif;
+.fw-bold {
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--text-color);
 }
 
-h1 {
-  font-size: 3rem;
-  letter-spacing: -1px;
-}
-
-h2 {
-  font-size: 2.5rem;
-  letter-spacing: -0.5px;
-}
-
-h3 {
-  font-size: 1.75rem;
-}
-
-h4 {
-  font-size: 1.25rem;
+.fw-semibold {
   font-weight: 600;
 }
 
-p {
-  font-size: 1rem;
-  color: var(--text-color-secondary);
-  margin-bottom: 1rem;
+.small {
+  font-size: var(--fs-xs);
 }
 
-
 /* ========================================
-   NAVBAR STYLING
+   5. NAVBAR & THEME TOGGLE
    ======================================== */
-
 .navbar {
   box-shadow: var(--shadow-sm);
   background-color: var(--navbar-bg);
-  padding: 1rem 0;
+  padding: var(--space-md) 0;
   transition: var(--transition);
 }
 
-.navbar.scrolled {
-  /* box-shadow: var(--shadow-md);
-  padding: 0.5rem 0; */
+body.dark-mode .navbar-nav {
+  --bs-navbar-active-color: #ffffff;
 }
 
 .navbar-brand {
@@ -171,7 +266,7 @@ p {
   font-weight: 800;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
   color: var(--navbar-brand-color);
   transition: var(--transition);
 }
@@ -188,47 +283,48 @@ p {
 .nav-link {
   color: var(--text-color-secondary);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   position: relative;
   transition: var(--transition);
-  padding: 0.5rem 0 !important;
+  padding: var(--space-xs) 0 !important;
 }
 
-.nav-link:after {
+.nav-link::after {
   content: "";
   position: absolute;
-  bottom: -2px;
+  bottom: -0.125rem;
   left: 0;
   width: 0;
-  height: 2px;
+  height: var(--border-base);
   background-color: var(--primary-color);
   transition: var(--transition);
 }
 
 .nav-link:hover,
-.nav-link.active {
+.nav-link.active,
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.show {
   color: var(--primary-color);
 }
 
-.nav-link:hover:after,
-.nav-link.active:after {
+.nav-link:hover::after,
+.nav-link.active::after {
   width: 100%;
 }
 
-/* Added theme toggle button styles */
 .theme-toggle-btn {
   background: transparent;
-  border: 2px solid var(--primary-color);
+  border: var(--border-base) solid var(--primary-color);
   color: var(--primary-color);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-full);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 1rem;
+  transition: var(--transition);
+    font-size: var(--fs-body);
 }
 
 .theme-toggle-btn:hover {
@@ -236,25 +332,24 @@ p {
   color: #ffffff;
   transform: scale(1.1);
 }
-/* ========================================
-   BUTTONS
-   ======================================== */
 
+/* ========================================
+         6. BUTTONS========================================*/
 .btn {
   font-weight: 600;
-  border-radius: 0px;
-  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-none);
+    padding: var(--space-sm) var(--space-lg);
   transition: var(--transition);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: 2px solid transparent;
+  gap: var(--space-xs);
+    border: var(--border-base) solid transparent;
   position: relative;
   overflow: hidden;
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
 }
 
-.btn:before {
+.btn::before {
   content: "";
   position: absolute;
   top: 0;
@@ -266,34 +361,34 @@ p {
   z-index: -1;
 }
 
-.btn:hover:before {
+.btn:hover::before {
   left: 0;
 }
 
 .btn-dark {
   background-color: var(--dark-bg);
-  color: white;
+  color: #ffffff;
   border-color: var(--dark-bg);
-  min-width: 54px;
+  min-width: 3.375rem;
 }
 
 .btn-dark:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
   box-shadow: var(--shadow-md);
 }
 
 .btn-primary {
   background-color: var(--primary-color);
-  color: white;
+  color: #ffffff;
   border-color: var(--primary-color);
 }
 
 .btn-primary:hover {
   background-color: var(--primary-dark);
   border-color: var(--primary-dark);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
   box-shadow: var(--shadow-md);
 }
 
@@ -305,8 +400,8 @@ p {
 
 .btn-outline-dark:hover {
   background-color: var(--dark-bg);
-  color: white;
-  transform: translateY(-2px);
+  color: #ffffff;
+    transform: translateY(-0.125rem);
 }
 
 .btn-outline-primary {
@@ -317,81 +412,66 @@ p {
 
 .btn-outline-primary:hover {
   background-color: var(--primary-color);
-  color: white;
+  color: #ffffff;
 }
 
 .btn-lg {
-  padding: 1rem 2rem;
+  padding: var(--space-md) var(--space-xl);
   font-size: 1.05rem;
 }
 
 .btn-sm {
-  padding: 0.5rem 1rem;
-  font-size: 0.85rem;
+  padding: var(--space-xs) var(--space-md);
+    font-size: var(--fs-xs);
 }
 
 .btn-modern {
-  background: #000;
-    /* black button */
-    color: #fff;
-    padding: 1rem 2.2rem;
+  background: #000000;
+    color: #ffffff;
+    padding: var(--space-md) 2.2rem;
     font-size: 1.05rem;
     font-weight: 600;
-    /* border-radius: 6px; */
-    display: inline-flex;
+  display: inline-flex;
     align-items: center;
-    gap: 8px;
+  gap: var(--space-xs);
     position: relative;
     border: none;
     text-decoration: none;
-    transition: all 0.3s ease;
+  transition: var(--transition);
 }
 
-/* green offset border */
 .btn-modern::after {
   content: "";
-    position: absolute;
-  left: 6px;
-    /* same offset */
-    bottom: -6px;
-    /* same offset */
+  position: absolute;
+  left: 0.375rem;
+    bottom: -0.375rem;
     width: 100%;
     height: 100%;
     background-color: var(--primary-color);
-  border: 2px solid #000;
-    /* your primary green */
-    /* border-radius: 6px; */
+  border: var(--border-base) solid #000000;
     z-index: -1;
-    transition: all 0.3s ease;
-}
-
-/* hover effect */
-.btn-modern:hover {
-  /* transform: translateY(-3px); */
+  transition: var(--transition);
 }
 
 .btn-modern:hover::after {
-  left: 10px;
-    bottom: -10px;
+  left: 0.625rem;
+    bottom: -0.625rem;
     opacity: 0.9;
 }
 
 /* ========================================
-   CARDS
-   ======================================== */
-
+         7. CARDS========================================*/
 .card {
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border: var(--border-thin) solid var(--primary-color) !important;
+    border-radius: var(--radius-md);
   transition: var(--transition);
   box-shadow: var(--shadow-sm);
   background-color: var(--card-bg);
   overflow: hidden;
-  border: 1px solid var(--primary-color) !important;
 }
 
 .card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-0.5rem);
   box-shadow: var(--shadow-lg);
   border-color: var(--primary-color);
 }
@@ -399,41 +479,39 @@ p {
 .card-icon {
   font-size: 2.5rem;
   color: var(--primary-color);
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-md);
 }
 
 .card-title {
   color: var(--text-color);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-sm);
   font-size: 1.1rem;
 }
 
 .card-text {
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   color: var(--text-color-secondary);
 }
 
 .border-end-5 {
-  border-right: 4px solid var(--primary-color) !important;
+  border-right: var(--border-accent) solid var(--primary-color) !important;
 }
 
 .border-start-5 {
-  border-left: 4px solid var(--primary-color) !important;
+  border-left: var(--border-accent) solid var(--primary-color) !important;
 }
 
 /* ========================================
-   SECTION LABELS
-   ======================================== */
-
+         8. SECTION LABELS & HERO BANNER========================================*/
 .section-label {
   display: inline-block;
-  border: 2px solid var(--section-label-border);
+  border: var(--border-base) solid var(--section-label-border);
   position: relative;
-  padding: 0.75rem 1.25rem;
+  padding: var(--space-sm) 1.25rem;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.03125rem;
   transition: var(--transition);
   color: var(--text-color);
 }
@@ -449,116 +527,96 @@ p {
 .section-label span::after {
   content: "";
   position: absolute;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--primary-color);
+  width: 0.75rem;
+    height: 0.75rem;
+    border: var(--border-base) solid var(--primary-color);
   background-color: var(--primary-color);
 }
 
 .section-label::before {
-  top: -8px;
-  left: -8px;
+  top: -0.5rem;
+    left: -0.5rem;
 }
 
 .section-label::after {
-  bottom: -8px;
-  right: -8px;
+  bottom: -0.5rem;
+    right: -0.5rem;
 }
 
 .section-label span::before {
-  top: -8px;
-  right: -8px;
+  top: -0.5rem;
+    right: -0.5rem;
 }
 
 .section-label span::after {
-  bottom: -8px;
-  left: -8px;
+  bottom: -0.5rem;
+    left: -0.5rem;
 }
+
 .banner-circle {
   position: relative;
-  /* z-index: 2; */
+  width: 100%;
 }
 
 .banner-circle img {
   position: relative;
   z-index: 2;
+  width: 100%;
+    height: auto;
 }
 
 .banner-circle::before {
   content: "";
-    position: absolute;
+  position: absolute;
     width: 94%;
     height: 82.5%;
-    border-radius: 50%;
-  
-    /* 🔥 same animated gradient (but visible background) */
-  background: linear-gradient(-45deg, var(--primary-color), var(--primary-dark), var(--secondary-color), var(--primary-color));
+  border-radius: var(--radius-full);
+    background: linear-gradient(-45deg,
+        var(--primary-color),
+        var(--primary-dark),
+        var(--secondary-color),
+        var(--primary-color));
     background-size: 300% 300%;
     animation: gradientMove 6s ease infinite;
-  
-    bottom: -0.3%;
+  bottom: -0.3%;
     left: 1.7%;
-    /* opacity: 0.5; */
-}
-
-/* Existing gradient animation */
-@keyframes gradientMove {
-  0% {
-      background-position: 0% 50%;
-    }
 }
 
 .banner-text {
   font-weight: 800;
-  background: linear-gradient(-45deg, var(--primary-color), var(--primary-dark), var(--secondary-color), var(--primary-color));
+  background: linear-gradient(-45deg,
+        var(--primary-color),
+        var(--primary-dark),
+        var(--secondary-color),
+        var(--primary-color));
     background-size: 300% 300%;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
     animation: gradientMove 6s ease infinite;
     position: relative;
 }
 
-/* Smooth animated gradient movement */
-@keyframes gradientMove {
-  0% {
-      background-position: 0% 50%;
-    }
-  
-    50% {
-      background-position: 100% 50%;
-    }
-  
-    100% {
-      background-position: 0% 50%;
-    }
-}
-
-/* Optional: soft glow around text for premium feel */
 .banner-text::after {
   content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
+  position: absolute;
+  inset: 0;
     background: inherit;
-    filter: blur(20px);
+  filter: blur(1.25rem);
     opacity: 0.25;
     z-index: -1;
 }
 
 /* ========================================
-   SOCIAL ICONS
-   ======================================== */
-
+         9. SOCIAL ICONS & ACCENT SHAPES========================================*/
 .social-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  border: 2px solid var(--text-color-secondary);
+  width: 2.8125rem;
+    height: 2.8125rem;
+    border-radius: var(--radius-full);
+    border: var(--border-base) solid var(--text-color-secondary);
   transition: var(--transition);
   text-decoration: none;
   color: var(--text-color);
@@ -568,18 +626,14 @@ p {
 .social-icon:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-  color: white;
-  transform: translateY(-5px) scale(1.1);
+  color: #ffffff;
+    transform: translateY(-0.3125rem) scale(1.1);
 }
-
-/* ========================================
-   ACCENT SHAPES & ANIMATIONS
-   ======================================== */
 
 .accent-shape {
   position: absolute;
   background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   opacity: 0.4;
   z-index: 3;
   animation: float 6s ease-in-out infinite;
@@ -589,52 +643,15 @@ p {
   animation: float 8s ease-in-out infinite reverse;
 }
 
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-30px);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 /* ========================================
-   STATS & NUMBERS
-   ======================================== */
-
+         10. STATS,
+         TIMELINE & SKILLS========================================*/
 .stat-number {
   font-size: 2.75rem;
   font-weight: 800;
   color: var(--primary-color);
   line-height: 1;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-xs);
 }
 
 .stat-label {
@@ -643,39 +660,31 @@ p {
   font-weight: 500;
 }
 
-/* ========================================
-   TIMELINE
-   ======================================== */
-
 .timeline-marker {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: white;
-  border: 3px solid var(--primary-color);
-  box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.1);
+  width: 1.25rem;
+    height: 1.25rem;
+    border-radius: var(--radius-full);
+    background-color: #ffffff;
+    border: var(--border-thick) solid var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(var(--primary-rgb), 0.1);
   position: absolute;
-  left: 0px;
-  transform: translateX(calc(-50% + 1px));
+  left: 0;
+    transform: translateX(calc(-50% + 0.0625rem));
   transition: var(--transition);
 }
 
 .timeline-item:hover .timeline-marker {
-  transform: translateX(calc(-50% - 3px)) scale(1.2);
-  box-shadow: 0 0 0 8px rgba(26, 188, 156, 0.2);
+  transform: translateX(calc(-50% - 0.1875rem)) scale(1.2);
+    box-shadow: 0 0 0 0.5rem rgba(var(--primary-rgb), 0.2);
 }
 
-/* ========================================
-   SKILLS PROGRESS BAR
-   ======================================== */
 .progress {
-  height: 10px;
+  height: 0.625rem;
 }
 
 .skill-progress {
   background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-  /* height: 6px; */
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   transition: var(--transition);
   position: relative;
   overflow: hidden;
@@ -686,31 +695,19 @@ p {
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
   animation: shimmer 2s infinite;
 }
 
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(100%);
-  }
-}
-
 /* ========================================
-   PORTFOLIO & PROJECT CARDS
-   ======================================== */
-
+         11. PORTFOLIO & PROJECT CARDS========================================*/
 .project-image {
   position: relative;
   overflow: hidden;
-  /* border-radius: 8px; */
-  /* height: 220px; */
-  background: linear-gradient(135deg, var(--light-bg), white);
+  width: 100%;
+    background: linear-gradient(135deg, var(--light-bg), #ffffff);
 }
 
 .project-image img {
@@ -724,24 +721,17 @@ p {
   transform: scale(1.1) rotate(1deg);
 }
 
-.project-card-title {
-  /* background-color: #16a085; */
-}
-
 .project-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 1.25rem;
   opacity: 0;
   transition: var(--transition);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(0.625rem);
 }
 
 .project-card:hover .project-overlay {
@@ -752,50 +742,48 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
-  background-color: white;
+  width: 3.125rem;
+    height: 3.125rem;
+    background-color: #ffffff;
   color: var(--primary-color);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   font-size: 1.3rem;
   text-decoration: none;
   transition: var(--transition);
-  border: 2px solid white;
+  border: var(--border-base) solid #ffffff;
 }
 
 .project-overlay a:hover {
   transform: scale(1.1) rotate(-5deg);
   background-color: var(--primary-color);
-  color: white;
+  color: #ffffff;
 }
 
 /* ========================================
-   TAGS & BADGES
-   ======================================== */
-
+         12. TAGS & BADGES========================================*/
 .tag {
   background-color: var(--light-bg);
   color: var(--primary-color);
-  border-radius: 20px;
-  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+    padding: 0.375rem 0.875rem;
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: var(--fs-tag);
   font-weight: 600;
-  border: 1px solid var(--border-color);
+  border: var(--border-thin) solid var(--border-color);
   transition: var(--transition);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-xs);
 }
 
 .tag:hover {
   background-color: var(--primary-color);
-  color: white;
+  color: #ffffff;
   border-color: var(--primary-color);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
 }
 
 .tag-primary {
   background-color: var(--primary-color);
-  color: white;
+  color: #ffffff;
   border-color: var(--primary-color);
 }
 
@@ -806,7 +794,7 @@ p {
 
 .tag-dark {
   background-color: var(--dark-bg);
-  color: white;
+  color: #ffffff;
   border-color: var(--dark-bg);
 }
 
@@ -816,13 +804,11 @@ p {
 }
 
 /* ========================================
-   FOOTER
-   ======================================== */
-
+         13. FOOTER========================================*/
 .footer {
   background: var(--footer-bg);
-    color: var(--footer-text);
-  padding: 60px 0 20px;
+  color: var(--footer-text);
+  padding: 3.75rem 0 1.25rem;
 }
 
 .footer a {
@@ -841,45 +827,43 @@ p {
 }
 
 .footer-links li {
-  margin-bottom: 12px;
-  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+    font-size: var(--fs-sm);
 }
 
 .footer-social {
   display: flex;
-  gap: 15px;
-  margin-top: 20px;
+  gap: 0.9375rem;
+    margin-top: 1.25rem;
 }
 
 .footer-social a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border-radius: 50%;
-  border: 1px solid #444;
-  color: #999;
+  width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 2.5rem;
+    border-radius: var(--radius-full);
+    border: var(--border-thin) solid #444444;
+    color: #999999;
   transition: var(--transition);
 }
 
 .footer-social a:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-  color: white;
-  transform: translateY(-3px);
+  color: #ffffff;
+    transform: translateY(-0.1875rem);
 }
 
 /* ========================================
-   UTILITY PAGE SIDEBAR
-   ======================================== */
-
+         14. UTILITY PAGE SIDEBAR & MAIN CONTENT========================================*/
 .sidebar {
-  width: 250px;
+  width: var(--sidebar-width);
   background: var(--card-bg);
-  padding: 30px;
-  border-right: 1px solid var(--border-color);
+  padding: 1.875rem;
+    border-right: var(--border-thin) solid var(--border-color);
   position: fixed;
   height: 100vh;
   overflow-y: auto;
@@ -888,11 +872,11 @@ p {
 
 .sidebar h2 {
   font-size: 1.5rem;
-  margin-bottom: 30px;
+  margin-bottom: 1.875rem;
   color: var(--text-color);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .sidebar-menu {
@@ -901,15 +885,15 @@ p {
 }
 
 .sidebar-menu li {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-xs);
 }
 
 .menu-item {
   display: block;
-  padding: 12px 15px;
+  padding: var(--space-sm) 0.9375rem;
   color: var(--text-color-secondary);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   transition: var(--transition);
   font-weight: 500;
   position: relative;
@@ -922,29 +906,25 @@ p {
   top: 50%;
   transform: translateY(-50%);
   width: 0;
-  height: 3px;
+  height: var(--border-thick);
   background-color: var(--primary-color);
   transition: var(--transition);
 }
 
 .menu-item:hover,
 .menu-item.active {
-  background-color: rgba(26, 188, 156, 0.1);
+  background-color: rgba(var(--primary-rgb), 0.1);
   color: var(--primary-color);
 }
 
 .menu-item:hover::before,
 .menu-item.active::before {
-  width: 4px;
+  width: var(--border-accent);
 }
 
-/* ========================================
-   MAIN CONTENT
-   ======================================== */
-
 .main-content {
-  margin-left: 250px;
-  padding: 50px 40px;
+  margin-left: var(--sidebar-width);
+    padding: 3.125rem 2.5rem;
 }
 
 .component-section {
@@ -957,23 +937,23 @@ p {
 }
 
 .section-header h2 {
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-  color: var(--dark-bg);
+  font-size: var(--fs-h2);
+    margin-bottom: 1.875rem;
+    color: var(--text-color);
 }
 
 .component-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  margin-bottom: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+    gap: 1.875rem;
+    margin-bottom: 2.5rem;
 }
 
 .component-item {
-  padding: 25px;
+  padding: 1.5625rem;
   background-color: var(--bg-secondary);
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+    border: var(--border-thin) solid var(--border-color);
   transition: var(--transition);
 }
 
@@ -985,254 +965,100 @@ p {
 .component-label {
   font-weight: 600;
   color: var(--text-color);
-  margin-bottom: 15px;
+  margin-bottom: 0.9375rem;
   display: block;
   font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.03125rem;
 }
 
 .button-showcase {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 0.9375rem;
   align-items: center;
 }
 
 .card-showcase {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+    gap: 1.5625rem;
 }
 
 .label-showcase {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+    gap: 1.875rem;
 }
 
 .icon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+    gap: 1.25rem;
   text-align: center;
 }
 
 .icon-item {
-  padding: 25px;
+  padding: 1.5625rem;
   background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border: var(--border-thin) solid var(--border-color);
+    border-radius: var(--radius-md);
   transition: var(--transition);
   font-size: 2rem;
   color: var(--primary-color);
 }
 
 .icon-item:hover {
-  transform: translateY(-8px) scale(1.05);
+  transform: translateY(-0.5rem) scale(1.05);
   box-shadow: var(--shadow-md);
   border-color: var(--primary-color);
 }
 
 .icon-label {
   font-size: 0.9rem;
-  margin-top: 12px;
-  color: var(--text-light);
+  margin-top: var(--space-sm);
+    color: var(--text-color-secondary);
   font-weight: 500;
 }
 
 .typography-showcase {
   display: grid;
-  gap: 30px;
+  gap: 1.875rem;
 }
 
 .typography-item {
-  padding: 25px;
+  padding: 1.5625rem;
   background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  border-left: 4px solid var(--primary-color);
+  border: var(--border-thin) solid var(--border-color);
+    border-radius: var(--radius-md);
+    border-left: var(--border-accent) solid var(--primary-color);
 }
 
 /* ========================================
-   SECTIONS & GENERAL LAYOUTS
-   ======================================== */
-
+         15. GENERAL SECTIONS========================================*/
 section {
-  padding: 80px 0;
+  padding: var(--space-section) 0;
 }
 
 section:nth-child(even) {
   background-color: var(--bg-secondary) !important;
 }
 
-.mb-5 {
-  margin-bottom: 3rem;
-}
-
-.text-muted {
-  color: var(--text-color-secondary);
-}
-
 /* ========================================
-   RESPONSIVE DESIGN
+   16. EXTRACTED INLINE STYLES (REM-BASED)
    ======================================== */
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2rem;
-  }
-
-  h2 {
-    font-size: 1.75rem;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-  }
-
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-    padding: 20px;
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .main-content {
-    margin-left: 0;
-    padding: 30px 20px;
-  }
-
-  .component-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card-showcase {
-    grid-template-columns: 1fr;
-  }
-
-  .section-header h2 {
-    font-size: 1.8rem;
-  }
-
-  section {
-    padding: 50px 0;
-  }
-
-  .btn-lg {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.95rem;
-  
-
-  .navbar-brand {
-    font-size: 1.25rem;
-  }
-
-  .icon-grid {
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-  }
-}
-
-@media (max-width: 576px) {
-  h1 {
-    font-size: 1.5rem;
-  }
-
-  h2 {
-    font-size: 1.25rem;
-  }
-
-  section {
-    padding: 40px 0;
-  }
-
-  .card {
-    margin-bottom: 1rem;
-  }
-
-  .component-grid {
-    gap: 20px;
-  }
-
-  .sidebar {
-    padding: 15px;
-  }
-
-  .main-content {
-    padding: 20px 15px;
-  }
-
-  .row>* {
-    padding-right: calc(var(--bs-gutter-x) * 0.7);
-      padding-left: calc(var(--bs-gutter-x) * 0.7);
-  }
-}
-
-/* ========================================
-   UTILITY CLASSES
-   ======================================== */
-
-.text-center {
-  text-align: center;
-}
-
-.text-primary {
-  color: var(--primary-color) !important;
-}
-
-.text-dark {
-  color: var(--dark-bg);
-}
-
-.bg-light {
-  background-color: var(--bg-secondary);
-}
-
-.bg-dark {
-  background-color: var(--dark-bg);
-  color: white;
-}
-
-.gap-3 {
-  gap: 1rem;
-}
-
-.gap-4 {
-  gap: 1.5rem;
-}
-
-.fw-bold {
-  font-weight: 700;
-}
-
-.fw-semibold {
-  font-weight: 600;
-}
-
-.small {
-  font-size: 0.85rem;
-}
-}
-
-/* ========================================
-   INLINE STYLE EXTRACTIONS
-   (moved from `style="..."` in index.html)
-   ======================================== */
-
 .inline-accent-shape-200 {
-  width: 200px;
-  height: 200px;
-  bottom: 20px;
-  right: -40px;
+  width: 12.5rem;
+  height: 12.5rem;
+  bottom: 1.25rem;
+  right: -2.5rem;
 }
 
 .inline-accent-shape-120 {
-  width: 120px;
-  height: 120px;
-  bottom: -30px;
-  right: 40px;
+  width: 7.5rem;
+  height: 7.5rem;
+  bottom: -1.875rem;
+  right: 2.5rem;
 }
 
 .inline-timeline-container {
@@ -1244,45 +1070,228 @@ section:nth-child(even) {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: var(--border-thick);
 }
 
 .inline-skill-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.inline-skill-progress-w-98 {
+  width: 98%;
+}
+
+.inline-skill-progress-w-97 {
+  width: 97%;
 }
 
 .inline-skill-progress-w-95 {
   width: 95%;
 }
-.inline-skill-progress-w-98 {
-  width: 98%;
-}
-.inline-skill-progress-w-97 {
-  width: 97%;
-}
+
 .inline-skill-progress-w-94 {
   width: 94%;
 }
+
 .inline-skill-progress-w-92 {
   width: 92%;
 }
+
 .inline-skill-progress-w-90 {
   width: 90%;
 }
+
 .inline-skill-progress-w-88 {
   width: 88%;
 }
+
 .inline-skill-progress-w-85 {
   width: 85%;
 }
+
 .inline-skill-progress-w-82 {
   width: 82%;
 }
+
 .inline-skill-progress-w-80 {
   width: 80%;
 }
 .inline-skill-progress-w-75 {
   width: 75%;
+}
+
+/* ========================================
+   17. KEYFRAME ANIMATIONS
+   ======================================== */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+        50% {
+          background-position: 100% 50%;
+  }
+
+        100% {
+          background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+        50% {
+          transform: translateY(-1.875rem);
+        }
+        }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.875rem);
+  }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        }
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-3.125rem);
+  }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        }
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+        100% {
+          transform: translateX(100%);
+  }
+}
+
+/* ========================================
+         18. PROPORTIONAL ZOOM & RESPONSIVE DESIGN (Adjust html font-size to scale entire UI)
+   ======================================== */
+
+/* Large Desktops (1600px+) */
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+    /* ~106% zoom */
+  }
+}
+
+/* Standard Laptops (1200px - 1399px) */
+@media (max-width: 1399px) {
+  html {
+    font-size: 15px;
+    /* ~94% zoom */
+  }
+}
+
+/* Small Laptops / Large Tablets (992px - 1199px) */
+@media (max-width: 1199px) {
+  html {
+    font-size: 14px;
+    /* ~87.5% zoom */
+  }
+}
+
+/* Tablets (768px - 991px) */
+@media (max-width: 991px) {
+  html {
+    font-size: 13.5px;
+    /* ~84% zoom */
+  }
+}
+
+/* Mobile Landscape & Small Tablets (<= 768px) */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+    /* Readable mobile base */
+  }
+
+        :root {
+          --fs-h1: 2rem;
+          --fs-h2: 1.75rem;
+          --fs-h3: 1.5rem;
+          --space-section: 3.125rem;
+        }
+
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: relative;
+          padding: 1.25rem;
+          border-right: none;
+          border-bottom: var(--border-thin) solid var(--border-color);
+        }
+
+        .main-content {
+          margin-left: 0;
+          padding: 1.875rem 1.25rem;
+        }
+
+        .component-grid,
+        .card-showcase {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header h2 {
+          font-size: 1.8rem;
+        }
+
+        .btn-lg {
+          padding: var(--space-sm) var(--space-lg);
+          font-size: var(--fs-sm);
+        }
+
+        .navbar-brand {
+          font-size: 1.25rem;
+        }
+
+        .icon-grid {
+          grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+        }
+}
+/* Mobile Portrait (<= 576px) */
+@media (max-width: 576px) {
+  :root {
+    --fs-h1: 1.65rem;
+    --fs-h2: 1.35rem;
+    --space-section: 2.5rem;
+  }
+.card {
+  margin-bottom: var(--space-md);
+}
+.component-grid {
+  gap: 1.25rem;
+}
+.sidebar {
+  padding: 0.9375rem;
+}
+.main-content {
+  padding: 1.25rem 0.9375rem;
+}
+.row>* {
+  padding-right: calc(var(--bs-gutter-x) * 0.7);
+  padding-left: calc(var(--bs-gutter-x) * 0.7);
+}
 }
