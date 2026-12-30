@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TenseGuru — Complete English Grammar & Fluency Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; line-height: 1.6; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .flip-card { perspective: 1000px; }
+    .flip-inner { transition: transform 0.5s; transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .pill { display: inline-flex; align-items: center; padding: 0.15rem 0.55rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 600; }
+    .formula-box { font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; font-weight: 600; }
+    .hi-text { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open Navigation">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="font-extrabold text-indigo-600 dark:text-indigo-400 text-lg tracking-tight">Tense<span class="text-emerald-600 dark:text-emerald-400">Guru</span></div>
+    <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Theme">
+      <span class="theme-icon text-base">🌙</span>
+    </button>
+  </header>
+
+  <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h1 class="font-extrabold text-xl text-indigo-600 dark:text-indigo-400 tracking-tight">Tense<span class="text-emerald-600 dark:text-emerald-400">Guru</span></h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Grammar & Fluency Hub</p>
+        </div>
+        <button onclick="toggleTheme()" class="hidden lg:flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Toggle Light/Dark Mode">
+          <span class="theme-icon text-sm">🌙</span>
+        </button>
+        <button onclick="closeSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">✕</button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-0.5 text-sm" id="navMenu"></nav>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+          <span>Overall Mastery</span>
+          <span id="sidebarProgressText" class="font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="sidebarProgressBar" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+        <button onclick="openResetModal()" class="w-full mt-1 py-2 px-3 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+          Reset Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main View -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+      <div id="appView" class="fade-in"></div>
+    </main>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <h3 class="text-lg font-bold text-rose-600 dark:text-rose-400 mb-2">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">This will clear all completed lessons, quiz scores, streak, learned verbs, and saved phrases from local storage. This action cannot be undone.</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Cancel</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold text-white bg-slate-900 dark:bg-indigo-600"></div>
+
+<script>
+/* ==========================================================================
+   1. ICONS (Inline Lucide-style SVGs for offline reliability)
+   ========================================================================== */
+const ICONS = {
+  home: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1v-10.5z"/></svg>`,
+  map: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/></svg>`,
+  layers: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
+  cog: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
+  bolt: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+  compass: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+  swap: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>`,
+  clock: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  link: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>`,
+  chat: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+  book: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>`,
+  globe: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>`,
+  edit: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+  check: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>`,
+  target: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+  chart: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>`,
+  copy: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
+  speaker: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>`,
+};
+
+const CAN_SPEAK = typeof window !== 'undefined' && 'speechSynthesis' in window;
+function speakText(text) {
+  if (!CAN_SPEAK) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function speakBtn(text) {
+  if (!CAN_SPEAK) return '';
+  return `<button onclick="event.stopPropagation();speakText('${escAttr(text)}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-slate-600 dark:text-slate-300 transition" title="Listen">${ICONS.speaker}</button>`;
+}
+function copyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copied to clipboard');
+  } catch (e) {
+    showToast('Copy failed', 'bg-rose-600');
+  }
+}
+function copyBtn(text) {
+  return `<button onclick="event.stopPropagation();copyText('${escAttr(text)}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-slate-600 dark:text-slate-300 transition" title="Copy">${ICONS.copy}</button>`;
+}
+
+/* ==========================================================================
+   2. APP STATE & PERSISTENCE
+   ========================================================================== */
+const STORAGE_KEY = 'tenseguru_hub_v2';
+const DEFAULT_STATE = {
+  theme: 'light',
+  freeMode: true,
+  completedTenses: [],
+  completedRoadmap: [],
+  tenseScores: {},
+  totalCorrect: 0,
+  totalWrong: 0,
+  ehDone: 0,
+  heDone: 0,
+  fbScore: 0,
+  corrScore: 0,
+  idScore: 0,
+  modalScore: 0,
+  apScore: 0,
+  voiceScore: 0,
+  linkScore: 0,
+  phraseScore: 0,
+  verbQuizScore: 0,
+  masteredVerbs: [],
+  savedPhrases: [],
+  streak: 1,
+  lastVisit: new Date().toISOString().slice(0, 10)
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_STATE };
+    return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+  } catch (e) { return { ...DEFAULT_STATE }; }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateSidebarProgress();
+}
+let state = loadState();
+
+(function updateStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.lastVisit !== today) {
+    const diff = Math.round((new Date(today) - new Date(state.lastVisit)) / 86400000);
+    state.streak = diff === 1 ? state.streak + 1 : 1;
+    state.lastVisit = today;
+    saveState();
+  }
+})();
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+function escAttr(str) {
+  return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+function showToast(msg, color = 'bg-emerald-600') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold text-white ${color} fade-in`;
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+function applyTheme() {
+  const dark = state.theme === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
+  document.querySelectorAll('.theme-icon').forEach(el => el.textContent = dark ? '☀️' : '🌙');
+}
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  saveState(); applyTheme();
+  if (currentView === 'dashboard' || currentView === 'report') renderView();
+}
+function openResetModal() { const m = document.getElementById('resetModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeResetModal() { const m = document.getElementById('resetModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function confirmResetProgress() {
+  const theme = state.theme;
+  state = { ...DEFAULT_STATE, theme, lastVisit: new Date().toISOString().slice(0, 10) };
+  saveState(); closeResetModal(); showToast('All progress has been reset.', 'bg-rose-600'); navigate('dashboard');
+}
+
+/* ==========================================================================
+   3. DATA STORE
+   ========================================================================== */
+const DATA = {};
+
+// 3.1 Subject & Object Pronouns
+DATA.SUBJECT_PRONOUNS = [
+  { p:'I', person:'1st Person', num:'Singular', hi:'मैं', obj:'me', poss:'my', rule:'Simple Present: V1 (play) | Cont.: am | Perfect: have | Past: was / did' },
+  { p:'We', person:'1st Person', num:'Plural', hi:'हम / हम लोग', obj:'us', poss:'our', rule:'Simple Present: V1 (play) | Cont.: are | Perfect: have | Past: were / did' },
+  { p:'You', person:'2nd Person', num:'Singular / Plural', hi:'तुम / आप', obj:'you', poss:'your', rule:'Always takes plural verbs: V1, are, were, do, have' },
+  { p:'They', person:'3rd Person', num:'Plural', hi:'वे / वे लोग', obj:'them', poss:'their', rule:'Plural verbs: V1, are, were, do, have' },
+  { p:'He', person:'3rd Person', num:'Singular (Male)', hi:'वह (लड़का)', obj:'him', poss:'his', rule:'Simple Present (+): V1+s/es | (-/?): does + V1 | is, was, has' },
+  { p:'She', person:'3rd Person', num:'Singular (Female)', hi:'वह (लड़की)', obj:'her', poss:'her', rule:'Simple Present (+): V1+s/es | (-/?): does + V1 | is, was, has' },
+  { p:'It', person:'3rd Person', num:'Singular (Thing/Animal)', hi:'यह / वह', obj:'it', poss:'its', rule:'Simple Present (+): V1+s/es | (-/?): does + V1 | is, was, has' },
+];
+DATA.SUBJ_OBJ_PAIRS = [
+  ['I','me','She called me.','उसने मुझे फोन किया।'],
+  ['You','you','They invited you to the party.','उन्होंने तुम्हें पार्टी में बुलाया।'],
+  ['He','him','I gave him the book.','मैंने उसे किताब दी।'],
+  ['She','her','The teacher praised her.','शिक्षक ने उसकी तारीफ की।'],
+  ['It','it','The cat chased it.','बिल्ली ने उसका पीछा किया।'],
+  ['We','us','The manager thanked us.','मैनेजर ने हमें धन्यवाद दिया।'],
+  ['They','them','John sent a gift to them.','जॉन ने उन्हें एक उपहार भेजा।'],
+];
+
+// 3.2 WH-Words (10 core)
+DATA.WH_WORDS = [
+  { w:'What', hi:'क्या', ex:'What is your name?', hiEx:'तुम्हारा नाम क्या है?' },
+  { w:'Where', hi:'कहाँ', ex:'Where do you live?', hiEx:'तुम कहाँ रहते हो?' },
+  { w:'When', hi:'कब', ex:'When will you come?', hiEx:'तुम कब आओगे?' },
+  { w:'Why', hi:'क्यों', ex:'Why are you late?', hiEx:'तुम देर से क्यों आए?' },
+  { w:'Who', hi:'कौन', ex:'Who is your best friend?', hiEx:'तुम्हारा सबसे अच्छा दोस्त कौन है?' },
+  { w:'Whose', hi:'किसका / किसकी', ex:'Whose book is this?', hiEx:'यह किताब किसकी है?' },
+  { w:'Which', hi:'कौन-सा / कौन-सी', ex:'Which color do you like?', hiEx:'तुम्हें कौन-सा रंग पसंद है?' },
+  { w:'How', hi:'कैसे', ex:'How are you?', hiEx:'आप कैसे हैं?' },
+  { w:'How much', hi:'कितना (Uncountable)', ex:'How much does this cost?', hiEx:'इसकी कीमत कितनी है?' },
+  { w:'How many', hi:'कितने (Countable)', ex:'How many friends do you have?', hiEx:'तुम्हारे कितने दोस्त हैं?' },
+];
+
+// 3.3 Plural Noun Rules
+DATA.PLURAL_RULES = [
+  { rule:'Add "es"', cond:'Ends with o, ch, sh, s, ss, x', ex:'box → boxes, watch → watches, tomato → tomatoes', note:'अंत में o, ch, sh, s, ss, x हो तो es जोड़ें।' },
+  { rule:'Replace f / fe with "ves"', cond:'Ends with f or fe', ex:'loaf → loaves, wife → wives, knife → knives', note:'f या fe हटाकर ves लगाएं।' },
+  { rule:'Replace y with "ies"', cond:'Ends with consonant + y', ex:'baby → babies, city → cities, story → stories', note:'व्यंजन + y हो तो y हटाकर ies लगाएं।' },
+  { rule:'Add "s"', cond:'Ends with vowel + y', ex:'boy → boys, day → days, key → keys', note:'स्वर (a,e,i,o,u) + y हो तो केवल s जोड़ें।' },
+];
+
+DATA.SINCE_FOR = [
+  ['since','Since 2020','2020 से (exact year)'],['since','Since morning','सुबह से (point of time)'],
+  ['since','Since Monday','सोमवार से (exact day)'],['since','Since 5 PM','5 बजे से (exact time)'],
+  ['since','Since January','जनवरी से (exact month)'],['since','Since yesterday','कल से'],
+  ['since','Since childhood','बचपन से'],['since','Since last week','पिछले हफ्ते से'],
+  ['for','For 2 hours','2 घंटे से (duration)'],['for','For 3 days','3 दिनों से'],
+  ['for','For 5 years','5 सालों से'],['for','For a long time','लंबे समय से'],
+  ['for','For 10 minutes','10 मिनट से'],['for','For 2 weeks','2 हफ्तों से'],
+  ['for','For 6 months','6 महीनों से'],['for','For several days','कई दिनों से'],
+];
+
+// 3.4 Primary Helping Verbs (19)
+DATA.HELPING_VERBS = [
+  { v:'am', hi:'हूँ', tense:'Present Continuous / Simple', subj:'I only', ex:'I am reading. / I am a student.', err:'I is a student. → I am a student.' },
+  { v:'is', hi:'है', tense:'Present Continuous / Simple', subj:'He, She, It, Singular', ex:'She is cooking. / He is tall.', err:'He are playing. → He is playing.' },
+  { v:'are', hi:'हैं / हो', tense:'Present Continuous / Simple', subj:'We, You, They, Plural', ex:'They are coming. / You are right.', err:'You is late. → You are late.' },
+  { v:'was', hi:'था / थी', tense:'Past Continuous / Simple', subj:'I, He, She, It, Singular', ex:'He was sleeping. / I was busy.', err:'I were busy. → I was busy.' },
+  { v:'were', hi:'थे / थीं', tense:'Past Continuous / Simple', subj:'We, You, They, Plural', ex:'We were playing.', err:'They was happy. → They were happy.' },
+  { v:'do', hi:'सहायक (Plural Neg/Q)', tense:'Simple Present', subj:'I, We, You, They, Plural', ex:'I do not play. / Do you play?', err:'He do not go. → He does not go.' },
+  { v:'does', hi:'सहायक (Singular Neg/Q)', tense:'Simple Present', subj:'He, She, It, Singular', ex:'He does not go. / Does she study?', err:'Does he goes? → Does he go?' },
+  { v:'did', hi:'सहायक (Past Neg/Q)', tense:'Simple Past', subj:'All Subjects', ex:'I did not go. / Did you eat?', err:'Did he went? → Did he go?' },
+  { v:'has', hi:'चुका है / पास है', tense:'Present Perfect', subj:'He, She, It, Singular', ex:'She has eaten.', err:'He have gone. → He has gone.' },
+  { v:'have', hi:'चुके हैं / पास है', tense:'Present Perfect', subj:'I, We, You, They, Plural', ex:'I have finished.', err:'I has done it. → I have done it.' },
+  { v:'had', hi:'चुका था / पास था', tense:'Past Perfect', subj:'All Subjects', ex:'He had left before I arrived.', err:'He had went. → He had gone.' },
+  { v:'will', hi:'गा / गे / गी', tense:'Simple Future', subj:'All Subjects', ex:'I will call you tomorrow.', err:'He will goes. → He will go.' },
+  { v:'shall', hi:'गा / सुझाव', tense:'Simple Future', subj:'I, We (formal/suggestions)', ex:'Shall we start now?', err:'He shall go? → Will he go?' },
+  { v:'will be', hi:'रहा होगा', tense:'Future Continuous', subj:'All Subjects', ex:'He will be working at 8 PM.', err:'He will be work. → He will be working.' },
+  { v:'has been', hi:'से रहा है', tense:'Present Perfect Continuous', subj:'He, She, It, Singular', ex:'It has been raining since morning.', err:'He have been studying. → He has been studying.' },
+  { v:'have been', hi:'से रहे हैं', tense:'Present Perfect Continuous', subj:'I, We, You, They, Plural', ex:'I have been learning for 2 months.', err:'I am learning for 2 days. → I have been learning for 2 days.' },
+  { v:'had been', hi:'से रहा था', tense:'Past Perfect Continuous', subj:'All Subjects', ex:'She had been waiting for an hour.', err:'She was waiting for 2 hrs. → She had been waiting for 2 hrs.' },
+  { v:'will have', hi:'चुका होगा', tense:'Future Perfect', subj:'All Subjects', ex:'They will have reached by 5 PM.', err:'He will has finished. → He will have finished.' },
+  { v:'will have been', hi:'से रहा होगा', tense:'Future Perfect Continuous', subj:'All Subjects', ex:'I will have been working here for 3 years.', err:'He will has been working. → He will have been working.' },
+];
+
+// 3.5 Modal Verbs & Modern Helping Verbs
+DATA.MODALS = [
+  // Core (12)
+  { cat:'Core', v:'Can', hi:'सकना', uses:'Ability, Permission, Possibility', ex:[['I can swim.','मैं तैर सकता हूँ।'],['You can go now.','तुम अब जा सकते हो।'],['It can be dangerous.','यह खतरनाक हो सकता है।']], err:'She cans sing. → She can sing.' },
+  { cat:'Core', v:'Could', hi:'सकता था / सकता है', uses:'Past ability, Polite request, Possibility', ex:[['She could run fast when young.','जब वह छोटी थी, वह तेज़ दौड़ सकती थी।'],['Could you help me?','क्या आप मेरी मदद कर सकते हैं?'],['It could rain later.','शायद बाद में बारिश हो सकती है।']], err:'Could you to help? → Could you help?' },
+  { cat:'Core', v:'May', hi:'हो सकता है / अनुमति', uses:'Formal permission, Possibility', ex:[['May I come in?','क्या मैं अंदर आ सकता हूँ?'],['It may rain tonight.','शाम को बारिश हो सकती है।']], err:'He may goes. → He may go.' },
+  { cat:'Core', v:'Might', hi:'शायद हो सकता है', uses:'Lower possibility, Less certainty', ex:[['I might visit tomorrow.','मैं शायद कल आऊँ।'],['He might be right.','वह सही हो सकता है।']], err:'He might to be late. → He might be late.' },
+  { cat:'Core', v:'Shall', hi:'करेंगे / सुझाव', uses:'Suggestions (Shall we?), Formal future', ex:[['Shall we go out?','क्या हम बाहर चलें?'],['I shall return.','मैं लौटूंगा।']], err:'In modern English, use "will" for everyday future.' },
+  { cat:'Core', v:'Should', hi:'चाहिए', uses:'Advice, Expectation', ex:[['You should eat healthy food.','तुम्हें स्वस्थ खाना खाना चाहिए।'],['He should be here by now.','वह अब तक यहाँ होना चाहिए।']], err:'You should to study. → You should study.' },
+  { cat:'Core', v:'Will', hi:'होगा / करेंगे', uses:'Future certainty, Willingness, Promise', ex:[['I will call you tomorrow.','मैं कल तुम्हें फोन करूंगा।'],['I will help you.','मैं आपकी मदद करूंगा।']], err:'She will calls. → She will call.' },
+  { cat:'Core', v:'Would', hi:'करेगा / शिष्ट निवेदन', uses:'Polite request, Hypothetical, Past habit', ex:[['Would you like some tea?','क्या आप चाय लेंगे?'],['I would travel if I had money.','अगर मेरे पास पैसे होते, तो मैं यात्रा करता।']], err:'Would you liking tea? → Would you like tea?' },
+  { cat:'Core', v:'Must', hi:'ज़रूरी है / अवश्य', uses:'Strong obligation, Necessity, Deduction', ex:[['You must wear a seatbelt.','तुम्हें सीटबेल्ट पहननी चाहिए।'],['He must be at work now.','वह अभी काम पर होगा।']], err:'He must goes. → He must go.' },
+  { cat:'Core', v:'Ought to', hi:'चाहिए (नैतिक कर्तव्य)', uses:'Moral duty, Advice, Probability', ex:[['You ought to respect elders.','तुम्हें बड़ों का सम्मान करना चाहिए।'],['She ought to arrive soon.','वह जल्द ही आनी चाहिए।']], err:'Ought always takes "to" before V1.' },
+  { cat:'Core', v:'Need', hi:'ज़रूरत है / आवश्यकता', uses:'Need not (no obligation) vs Need to (V1)', ex:[['You need not worry.','तुम्हें चिंता करने की ज़रूरत नहीं है।'],['You need to exercise.','तुम्हें व्यायाम करने की ज़रूरत है।']], err:'He need not to go. → He need not go.' },
+  { cat:'Core', v:'Dare', hi:'हिम्मत करना / साहस', uses:'Dare not (modal), Dares to / Dared to (main verb)', ex:[['How dare you talk like that?','तुम्हारी हिम्मत कैसे हुई ऐसे बात करने की?'],['She dared to speak the truth.','उसने सच बोलने की हिम्मत की।']], err:'Present singular main verb: She dares to speak.' },
+  // Semi-Modals & Modern Structures
+  { cat:'Semi', v:'Have to / Has to', hi:'करना पड़ता है', uses:'External obligation / rule', ex:[['I have to go now.','मुझे अब जाना है।'],['He has to work hard.','उसे कड़ी मेहनत करनी पड़ती है।']], err:'He do not have to. → He does not have to.' },
+  { cat:'Semi', v:'Had to', hi:'करना पड़ा', uses:'Past obligation', ex:[['They had to leave early.','उन्हें जल्दी जाना पड़ा।'],['Did you have to pay?','क्या तुम्हें भुगतान करना पड़ा?']], err:'Did you had to? → Did you have to?' },
+  { cat:'Semi', v:'Will have to', hi:'करना पड़ेगा', uses:'Future obligation', ex:[['You will have to wait.','तुम्हें इंतज़ार करना पड़ेगा।']], err:'Will has to → Will have to.' },
+  { cat:'Semi', v:'Used to', hi:'किया करता था', uses:'Past habit (no longer true)', ex:[['He used to play cricket.','वह क्रिकेट खेला करता था।']], err:'Did he used to? → Did he use to?' },
+  { cat:'Semi', v:'Going to', hi:'करने वाला है / योजना', uses:'Planned future / strong evidence', ex:[['I am going to learn English.','मैं अंग्रेज़ी सीखने जा रहा हूँ।']], err:'I going to → I am going to.' },
+  { cat:'Semi', v:'Supposed to', hi:'अपेक्षा है / नियम से', uses:'Expectation or duty', ex:[['You are supposed to submit it today.','आपसे उम्मीद है कि आप आज जमा करेंगे।']], err:'Supposed to always takes V1.' },
+  { cat:'Semi', v:'Able to', hi:'सक्षम होना', uses:'Ability across any tense (will be able to)', ex:[['I will be able to speak fluently.','मैं धाराप्रवाह बोल पाऊंगा।']], err:'Can + will ❌ → will be able to ✅.' },
+  { cat:'Semi', v:'Let / Let\'s', hi:'करने दो / चलो करें', uses:'Permission (Let) & Suggestion (Let\'s)', ex:[['Let him speak.','उसे बोलने दो।'],['Let\'s start the meeting.','चलो मीटिंग शुरू करें।']], err:'Let he go. → Let him go.' },
+  { cat:'Semi', v:'Would rather', hi:'बल्कि / ज़्यादा पसंद करना', uses:'Preference between two choices', ex:[['I would rather stay home.','मैं बल्कि घर पर रहना पसंद करूंगा।']], err:'Takes V1 without "to".' },
+  { cat:'Semi', v:'Had better', hi:'बेहतर होगा कि', uses:'Strong advice / warning', ex:[['You had better leave now.','बेहतर होगा कि तुम अभी निकलो।']], err:'Do not add "to" after had better.' },
+  // Perfect / Past Modals
+  { cat:'Perfect', v:'Could have', hi:'कर सकता था (नहीं किया)', uses:'Missed past possibility + V3', ex:[['You could have called me.','तुम मुझे फोन कर सकते थे।']], err:'Always followed by V3.' },
+  { cat:'Perfect', v:'Should have', hi:'करना चाहिए था', uses:'Past regret or advice + V3', ex:[['I should have studied harder.','मुझे और मेहनत से पढ़ना चाहिए था।']], err:'Should have went → Should have gone.' },
+  { cat:'Perfect', v:'Must have', hi:'अवश्य किया होगा', uses:'Strong deduction about the past + V3', ex:[['He must have forgotten.','वह ज़रूर भूल गया होगा।']], err:'Must has → Must have.' },
+  { cat:'Perfect', v:'Might have', hi:'शायद किया होगा', uses:'Weak possibility in the past + V3', ex:[['She might have missed the bus.','शायद उसकी बस छूट गई होगी।']], err:'Might have + V3.' },
+  { cat:'Perfect', v:'Would have', hi:'किया होता', uses:'Unreal past condition + V3', ex:[['I would have helped you.','मैंने तुम्हारी मदद की होती।']], err:'Would have + V3.' },
+];
+
+DATA.MODAL_FORMULAS_ACTIVE = [
+  ['Can','S + can + (not) + V1 + O','Can + (not) + S + V1 + O?','WH + can + (not) + S + V1 + O?'],
+  ['Could','S + could + (not) + V1 + O','Could + (not) + S + V1 + O?','WH + could + (not) + S + V1 + O?'],
+  ['Should','S + should + (not) + V1 + O','Should + (not) + S + V1 + O?','WH + should + (not) + S + V1 + O?'],
+  ['Must','S + must + (not) + V1 + O','Must + (not) + S + V1 + O?','WH + must + (not) + S + V1 + O?'],
+  ['Would','S + would + (not) + V1 + O','Would + (not) + S + V1 + O?','WH + would + (not) + S + V1 + O?'],
+  ['May','S + may + (not) + V1 + O','May + (not) + S + V1 + O?','WH + may + (not) + S + V1 + O?'],
+  ['Let','Let + O + V1','—','—'],
+  ['Let\'s','Let\'s + V1 + O','—','—'],
+  ['Have/Has to','S + have/has to + V1 + O | Neg: S + do/does + not + have to + V1 + O','Do/Does + S + have to + V1 + O?','WH + do/does + S + have to + V1 + O?'],
+  ['Had to','S + had to + V1 + O | Neg: S + did not + have to + V1 + O','Did + S + have to + V1 + O?','WH + did + S + have to + V1 + O?'],
+  ['Will/Shall have to','S + will/shall + (not) + have to + V1 + O','Will/Shall + S + have to + V1 + O?','WH + will/shall + S + have to + V1 + O?'],
+  ['Could have','S + could + (not) + have + V3 + O','Could + S + have + V3 + O?','WH + could + S + have + V3 + O?'],
+  ['Should have','S + should + (not) + have + V3 + O','Should + S + have + V3 + O?','WH + should + S + have + V3 + O?'],
+  ['Must have','S + must + (not) + have + V3 + O','Must + S + have + V3 + O?','WH + must + S + have + V3 + O?'],
+  ['Might have','S + might + (not) + have + V3 + O','Might + S + have + V3 + O?','WH + might + S + have + V3 + O?'],
+  ['Would have','S + would + (not) + have + V3 + O','Would + S + have + V3 + O?','WH + would + S + have + V3 + O?'],
+];
+
+DATA.MODAL_FORMULAS_PASSIVE = [
+  ['Can','O + can + (not) + be + V3 + (by + S)','Can + O + be + V3 + (by + S)?','WH + can + O + be + V3 + (by + S)?'],
+  ['Could','O + could + (not) + be + V3 + (by + S)','Could + O + be + V3 + (by + S)?','WH + could + O + be + V3 + (by + S)?'],
+  ['Should','O + should + (not) + be + V3 + (by + S)','Should + O + be + V3 + (by + S)?','WH + should + O + be + V3 + (by + S)?'],
+  ['Must','O + must + (not) + be + V3 + (by + S)','Must + O + be + V3 + (by + S)?','WH + must + O + be + V3 + (by + S)?'],
+  ['Would','O + would + (not) + be + V3 + (by + S)','Would + O + be + V3 + (by + S)?','WH + would + O + be + V3 + (by + S)?'],
+  ['May','O + may + (not) + be + V3 + (by + S)','May + O + be + V3 + (by + S)?','WH + may + O + be + V3 + (by + S)?'],
+  ['Let','Let + O + be + V3 + (by + S)','—','—'],
+  ['Have/Has to','O + have/has to + be + V3 + (by + S)','Do/Does + O + have to + be + V3 + (by + S)?','WH + do/does + O + have to + be + V3 + (by + S)?'],
+  ['Had to','O + had to + be + V3 + (by + S)','Did + O + have to + be + V3 + (by + S)?','WH + did + O + have to + be + V3 + (by + S)?'],
+  ['Will/Shall have to','O + will/shall + (not) + have to + be + V3 + (by + S)','Will/Shall + O + have to + be + V3 + (by + S)?','WH + will/shall + O + have to + be + V3 + (by + S)?'],
+  ['Could have','O + could + (not) + have been + V3 + (by + S)','Could + O + have been + V3 + (by + S)?','WH + could + O + have been + V3 + (by + S)?'],
+  ['Should have','O + should + (not) + have been + V3 + (by + S)','Should + O + have been + V3 + (by + S)?','WH + should + O + have been + V3 + (by + S)?'],
+  ['Must have','O + must + (not) + have been + V3 + (by + S)','Must + O + have been + V3 + (by + S)?','WH + must + O + have been + V3 + (by + S)?'],
+  ['Might have','O + might + (not) + have been + V3 + (by + S)','Might + O + have been + V3 + (by + S)?','WH + might + O + have been + V3 + (by + S)?'],
+  ['Would have','O + would + (not) + have been + V3 + (by + S)','Would + O + have been + V3 + (by + S)?','WH + would + O + have been + V3 + (by + S)?'],
+];
+
+DATA.MODAL_QUIZ = [
+  { q:'She _____ speak three languages fluently.', o:['can','cans','can to','is can'], a:0, exp:'Pure modal "can" कभी s/es या to नहीं लेता — हमेशा V1 के साथ आता है।' },
+  { q:'_____ you please pass me the salt?', o:['Must','Could','Should','Might'], a:1, exp:'विनम्र निवेदन (Polite request) के लिए Could सबसे स्वाभाविक है।' },
+  { q:'You _____ wear a seatbelt while driving.', o:['might','must','could','would'], a:1, exp:'कानूनी नियम या अनिवार्य सुरक्षा के लिए Must का प्रयोग होता है।' },
+  { q:'It _____ rain tonight; the sky is very cloudy.', o:['may','shall','ought','dare'], a:0, exp:'वर्तमान या भविष्य की संभावना (possibility) के लिए May।' },
+  { q:'_____ we start the meeting now?', o:['Must','Should','Shall','Dare'], a:2, exp:'"I" या "We" के साथ सुझाव/प्रस्ताव पूछने के लिए Shall we...?' },
+  { q:'I _____ have studied harder for the exam.', o:['should','shall','can','will'], a:0, exp:'भूतकाल के पछतावे या सलाह ("पढ़ना चाहिए था") के लिए Should have + V3।' },
+  { q:'He _____ to work late yesterday.', o:['have','has','had','must'], a:2, exp:'yesterday भूतकाल है, इसलिए मजबूरी के लिए had to।' },
+  { q:'Does she _____ to attend the call?', o:['has','have','had','having'], a:1, exp:'Does आने के बाद हमेशा base form "have to" आती है।' },
+  { q:'You _____ not worry; everything is fine.', o:['need','needs','must to','ought'], a:0, exp:'"need not" एक modal की तरह सीधे V1 लेता है।' },
+  { q:'You _____ to respect your elders.', o:['should','must','ought','may'], a:2, exp:'"to" लगा है, इसलिए नैतिक कर्तव्य के लिए ought to।' },
+  { q:'When I was young, I _____ run 10 km easily.', o:['can','could','may','will'], a:1, exp:'भूतकाल की क्षमता (past ability) के लिए Could।' },
+  { q:'_____ you like a cup of coffee?', o:['Will','Shall','Would','Must'], a:2, exp:'विनम्र पेशकश (polite offer) के लिए Would you like...?' },
+  { q:'He _____ have forgotten about the meeting.', o:['must','musts','should to','can to'], a:0, exp:'भूतकाल का मजबूत अनुमान (strong deduction) → must have + V3।' },
+  { q:'I _____ play cricket every evening in college.', o:['use to','used to','am use to','used'], a:1, exp:'भूतकाल की आदत के लिए used to + V1।' },
+  { q:'_____ him finish his presentation.', o:['Let','Let\'s','Allow','Could'], a:0, exp:'किसी और को कुछ करने देने के लिए Let + object pronoun (him) + V1।' },
+  { q:'You _____ better leave now, or you will miss the train.', o:['have','had','would','should'], a:1, exp:'मजबूत सलाह/चेतावनी के लिए "had better + V1"।'},
+  { q:'The problem can be _____ by her.', o:['solve','solving','solved','solves'], a:2, exp:'Modal Passive का नियम: modal + be + V3 (solved)।'},
+  { q:'I would rather _____ at home today.', o:['stay','to stay','staying','stayed'], a:0, exp:'would rather के बाद सीधे V1 (बिना to) आती है।' },
+  { q:'She _____ not speak against her boss.', o:['dare','dares to','daring','is dare'], a:0, exp:'"dare not" modal रूप में सीधे V1 लेता है।' },
+  { q:'By next year, I will be _____ speak English confidently.', o:['can','able to','could','may'], a:1, exp:'"will" और "can" साथ नहीं आते; भविष्य की क्षमता के लिए "will be able to"।'},
+];
+
+// 3.6 Articles & Prepositions
+DATA.ARTICLES_SOUND = [
+  ['an','Vowel Sound (स्वर ध्वनि)','an apple, an egg, an hour, an honest man, an MBA, an MP, an umbrella, an orange'],
+  ['a','Consonant Sound (व्यंजन ध्वनि)','a book, a table, a university, a useful book, a European, a one-rupee note, a union'],
+];
+DATA.ARTICLES_TRAPS = [
+  ['a hour','an hour','hour में "h" साइलेंट है, उच्चारण "आवर" (स्वर) से शुरू होता है।'],
+  ['an university','a university','university की आवाज़ "यूनिवर्सिटी" (व्यंजन "य") से शुरू होती है।'],
+  ['a MBA','an MBA','M का उच्चारण "एम" (स्वर "ए") से शुरू होता है।'],
+  ['an one-rupee note','a one-rupee note','one का उच्चारण "वन" (व्यंजन "व") है।'],
+  ['the India','India','देशों के सामान्य नामों से पहले the नहीं लगता (अपवाद: the USA, the UK)।'],
+  ['reach to Pune','reach Pune','reach के बाद "to" नहीं लगता।'],
+  ['discuss about project','discuss the project','discuss के बाद "about" गलत है।'],
+  ['listen music','listen to music','listen के बाद हमेशा "to" लगता है।'],
+  ['good in English','good at English','किसी विषय/कौशल में अच्छे होने पर "good at" होता है।'],
+  ['married with her','married to her','married के साथ "to" लगता है, with नहीं।'],
+  ['go to home','go home','home से पहले "to" नहीं लगता।'],
+  ['in the bus','on the bus','बड़े वाहनों (bus, train, flight) के लिए "on" और car/taxi के लिए "in"।'],
+];
+DATA.AP_QUIZ = [
+  { q:'He is _____ honest man.', o:['a','an','the','no article'], a:1, exp:'honest का उच्चारण "ऑनेस्ट" (स्वर) है → an honest man।' },
+  { q:'She studies at _____ university in Pune.', o:['a','an','the','no article'], a:0, exp:'university "यूनिवर्सिटी" (व्यंजन "य") ध्वनि से शुरू होता है → a।' },
+  { q:'My meeting is _____ Monday.', o:['in','at','on','to'], a:2, exp:'दिनों (days) और तारीखों से पहले हमेशा "on" लगता है।' },
+  { q:'The train arrives _____ 6:30 PM.', o:['in','on','at','by'], a:2, exp:'घड़ी के निश्चित समय (exact clock time) के लिए "at"।' },
+  { q:'I was born _____ 1999.', o:['on','at','in','since'], a:2, exp:'साल (years) और महीनों से पहले "in" लगता है।' },
+  { q:'We traveled _____ train to Mumbai.', o:['in','on','by','at'], a:2, exp:'यात्रा के साधन (mode of transport) के लिए "by train"।'},
+  { q:'She is sitting _____ the bus right now.', o:['in','on','at','over'], a:1, exp:'bus, train, flight में "on the bus" और car/taxi में "in the car"।' },
+  { q:'Please meet me _____ the bus stop.', o:['in','on','at','into'], a:2, exp:'निश्चित बिंदु (exact point/address) के लिए "at"।'},
+  { q:'He is very good _____ mathematics.', o:['in','on','at','for'], a:2, exp:'सही प्रयोग: "good at" (good in नहीं)।'},
+  { q:'Let\'s discuss _____ the new plan.', o:['about','on','no preposition','for'], a:2, exp:'"discuss" के बाद about या on नहीं लगता।' },
+  { q:'I have _____ MBA degree.', o:['a','an','the','no article'], a:1, exp:'M का उच्चारण "एम" (स्वर ध्वनि) → an MBA।' },
+  { q:'_____ sun rises in the east.', o:['A','An','The','No article'], a:2, exp:'अद्वितीय चीज़ों (sun, moon, earth) से पहले "The"।' },
+  { q:'I usually wake up early _____ the morning.', o:['on','at','in','to'], a:2, exp:'in the morning / in the afternoon / in the evening, लेकिन at night।' },
+  { q:'They reached _____ home safely.', o:['to','at','in','no preposition'], a:3, exp:'"reach" और "home" के साथ कोई preposition नहीं लगता।' },
+  { q:'She is married _____ a doctor.', o:['with','to','by','at'], a:1, exp:'सही प्रयोग: "married to"।'},
+  { q:'I am listening _____ a podcast.', o:['at','to','on','no preposition'], a:1, exp:'"listen" के बाद हमेशा "to" आता है।' },
+  { q:'The cat jumped _____ the box.', o:['in','into','at','on'], a:1, exp:'बाहर से अंदर जाने की गति (movement) के लिए "into"।'},
+  { q:'Divide the sweets _____ the four children.', o:['between','among','with','from'], a:1, exp:'दो के लिए between, और दो से अधिक के लिए among।' },
+  { q:'Please submit the report _____ Friday.', o:['by','at','in','for'], a:0, exp:'Deadline ("शुक्रवार तक") के लिए "by"।'},
+  { q:'I will see you _____ tomorrow.', o:['on','at','in','no preposition'], a:3, exp:'today, tomorrow, yesterday से पहले कोई preposition नहीं लगता।' },
+  { q:'_____ Ganga is a sacred river.', o:['A','An','The','No article'], a:2, exp:'नदियों के नाम से पहले "The" लगता है।' },
+  { q:'She plays _____ guitar very well.', o:['a','an','the','no article'], a:2, exp:'वाद्य यंत्रों (musical instruments) से पहले "the"।'},
+  { q:'It is very cold _____ winter.', o:['on','at','in','by'], a:2, exp:'मौसम (seasons) से पहले "in"।' },
+  { q:'There is a picture _____ the wall.', o:['in','on','at','into'], a:1, exp:'सतह (surface) से छूती चीज़ों के लिए "on the wall"।'},
+  { q:'He has _____ one-rupee coin.', o:['a','an','the','no article'], a:0, exp:'one = "वन" (व्यंजन ध्वनि) → a one-rupee coin।' },
+];
+
+// 3.7 Active & Passive Voice Master Chart (12 Tenses)
+DATA.VOICE_CHART = [
+  { t:'Simple Present', avPos:'S + V1(s/es) + O', avNeg:'S + do/does + not + V1 + O', avQ1:'Do/Does + S + V1 + O?', avQ2:'WH + do/does + S + V1 + O?',
+    pvPos:'O + am/is/are + V3 + by + S', pvNeg:'O + am/is/are + not + V3 + by + S', pvQ1:'Am/Is/Are + O + V3 + by + S?', pvQ2:'WH + am/is/are + O + V3 + by + S?',
+    exA:'She writes a letter.', exP:'A letter is written by her.', exH:'उसके द्वारा एक पत्र लिखा जाता है।' },
+  { t:'Simple Past', avPos:'S + V2 + O', avNeg:'S + did + not + V1 + O', avQ1:'Did + S + V1 + O?', avQ2:'WH + did + S + V1 + O?',
+    pvPos:'O + was/were + V3 + by + S', pvNeg:'O + was/were + not + V3 + by + S', pvQ1:'Was/Were + O + V3 + by + S?', pvQ2:'WH + was/were + O + V3 + by + S?',
+    exA:'He wrote a letter.', exP:'A letter was written by him.', exH:'उसके द्वारा एक पत्र लिखा गया।' },
+  { t:'Simple Future', avPos:'S + will/shall + V1 + O', avNeg:'S + will/shall + not + V1 + O', avQ1:'Will/Shall + S + V1 + O?', avQ2:'WH + will/shall + S + V1 + O?',
+    pvPos:'O + will/shall + be + V3 + by + S', pvNeg:'O + will/shall + not + be + V3 + by + S', pvQ1:'Will/Shall + O + be + V3 + by + S?', pvQ2:'WH + will/shall + O + be + V3 + by + S?',
+    exA:'They will finish the work.', exP:'The work will be finished by them.', exH:'काम उनके द्वारा पूरा किया जाएगा।' },
+  { t:'Present Continuous', avPos:'S + am/is/are + V-ing + O', avNeg:'S + am/is/are + not + V-ing + O', avQ1:'Am/Is/Are + S + V-ing + O?', avQ2:'WH + am/is/are + S + V-ing + O?',
+    pvPos:'O + am/is/are + being + V3 + by + S', pvNeg:'O + am/is/are + not + being + V3 + by + S', pvQ1:'Am/Is/Are + O + being + V3 + by + S?', pvQ2:'WH + am/is/are + O + being + V3 + by + S?',
+    exA:'She is reading a book.', exP:'A book is being read by her.', exH:'उसके द्वारा एक किताब पढ़ी जा रही है।' },
+  { t:'Past Continuous', avPos:'S + was/were + V-ing + O', avNeg:'S + was/were + not + V-ing + O', avQ1:'Was/Were + S + V-ing + O?', avQ2:'WH + was/were + S + V-ing + O?',
+    pvPos:'O + was/were + being + V3 + by + S', pvNeg:'O + was/were + not + being + V3 + by + S', pvQ1:'Was/Were + O + being + V3 + by + S?', pvQ2:'WH + was/were + O + being + V3 + by + S?',
+    exA:'They were playing cricket.', exP:'Cricket was being played by them.', exH:'उनके द्वारा क्रिकेट खेला जा रहा था।' },
+  { t:'Future Continuous', avPos:'S + will/shall + be + V-ing + O', avNeg:'S + will/shall + not + be + V-ing + O', avQ1:'Will/Shall + S + be + V-ing + O?', avQ2:'WH + will/shall + S + be + V-ing + O?',
+    pvPos:'(Rarely used)', pvNeg:'(Rarely used)', pvQ1:'(Rarely used)', pvQ2:'(Rarely used)',
+    exA:'She will be cooking dinner.', exP:'(Rarely used in Passive)', exH:'सामान्यतः Active में ही बोला जाता है।' },
+  { t:'Present Perfect', avPos:'S + have/has + V3 + O', avNeg:'S + have/has + not + V3 + O', avQ1:'Have/Has + S + V3 + O?', avQ2:'WH + have/has + S + V3 + O?',
+    pvPos:'O + have/has + been + V3 + by + S', pvNeg:'O + have/has + not + been + V3 + by + S', pvQ1:'Have/Has + O + been + V3 + by + S?', pvQ2:'WH + have/has + O + been + V3 + by + S?',
+    exA:'We have finished the task.', exP:'The task has been finished by us.', exH:'काम हमारे द्वारा पूरा किया जा चुका है।' },
+  { t:'Past Perfect', avPos:'S + had + V3 + O', avNeg:'S + had + not + V3 + O', avQ1:'Had + S + V3 + O?', avQ2:'WH + had + S + V3 + O?',
+    pvPos:'O + had + been + V3 + by + S', pvNeg:'O + had + not + been + V3 + by + S', pvQ1:'Had + O + been + V3 + by + S?', pvQ2:'WH + had + O + been + V3 + by + S?',
+    exA:'She had completed it.', exP:'It had been completed by her.', exH:'वह उसके द्वारा पूरा किया जा चुका था।' },
+  { t:'Future Perfect', avPos:'S + will/shall + have + V3 + O', avNeg:'S + will/shall + not + have + V3 + O', avQ1:'Will/Shall + S + have + V3 + O?', avQ2:'WH + will/shall + S + have + V3 + O?',
+    pvPos:'O + will/shall + have been + V3 + by + S', pvNeg:'O + will/shall + not + have been + V3 + by + S', pvQ1:'Will/Shall + O + have been + V3 + by + S?', pvQ2:'WH + will/shall + O + have been + V3 + by + S?',
+    exA:'They will have built the bridge.', exP:'The bridge will have been built by them.', exH:'पुल उनके द्वारा बनाया जा चुका होगा।' },
+  { t:'Present Perfect Continuous', avPos:'S + have/has + been + V-ing + O', avNeg:'S + have/has + not + been + V-ing + O', avQ1:'Have/Has + S + been + V-ing + O?', avQ2:'WH + have/has + S + been + V-ing + O?',
+    pvPos:'(Not used)', pvNeg:'(Not used)', pvQ1:'(Not used)', pvQ2:'(Not used)', exA:'He has been reading since morning.', exP:'(Not used in Passive)', exH:'इसका Passive नहीं बनता।' },
+  { t:'Past Perfect Continuous', avPos:'S + had + been + V-ing + O', avNeg:'S + had + not + been + V-ing + O', avQ1:'Had + S + been + V-ing + O?', avQ2:'WH + had + S + been + V-ing + O?',
+    pvPos:'(Not used)', pvNeg:'(Not used)', pvQ1:'(Not used)', pvQ2:'(Not used)', exA:'They had been waiting for 2 hours.', exP:'(Not used in Passive)', exH:'इसका Passive नहीं बनता।' },
+  { t:'Future Perfect Continuous', avPos:'S + will/shall + have been + V-ing + O', avNeg:'S + will/shall + not + have been + V-ing + O', avQ1:'Will/Shall + S + have been + V-ing + O?', avQ2:'WH + will/shall + S + have been + V-ing + O?',
+    pvPos:'(Not used)', pvNeg:'(Not used)', pvQ1:'(Not used)', pvQ2:'(Not used)', exA:'She will have been working for 3 hours.', exP:'(Not used in Passive)', exH:'इसका Passive नहीं बनता।' },
+];
+
+DATA.VOICE_QUIZ = [
+  { q:'Passive of: "She writes a letter."', o:['A letter wrote by her.','A letter is written by her.','A letter was written by her.','A letter is writing by her.'], a:1, exp:'Simple Present Passive: O + is/am/are + V3 + by + S।' },
+  { q:'Passive of: "He ate the mango."', o:['The mango is eaten by him.','The mango was eaten by him.','The mango has eaten by him.','The mango ate by him.'], a:1, exp:'Simple Past Passive: O + was/were + V3 + by + S।' },
+  { q:'Passive of: "They are playing football."', o:['Football is played by them.','Football is being played by them.','Football was being played by them.','Football has been played.'], a:1, exp:'Present Continuous Passive में "being + V3" आता है।' },
+  { q:'Passive of: "She has completed the project."', o:['The project has been completed by her.','The project was completed by her.','The project is completed by her.','The project have been completed.'], a:0, exp:'Present Perfect Passive: has/have + been + V3।' },
+  { q:'Passive of: "She can solve the problem."', o:['The problem can solved by her.','The problem can be solved by her.','The problem could be solved.','The problem is solved by her.'], a:1, exp:'Modal Passive: modal + be + V3।' },
+  { q:'Passive of: "Can she solve the problem?"', o:['Can the problem be solved by her?','Can be the problem solved by her?','Is the problem solved by her?','The problem can be solved?'], a:0, exp:'Question में Can पहले, फिर Object, फिर be + V3।' },
+  { q:'Passive of: "I will help you."', o:['You will helped by me.','You will be helped by me.','You are helped by me.','You would be helped by me.'], a:1, exp:'Simple Future Passive: will be + V3।' },
+  { q:'Passive of: "We had locked the door."', o:['The door had been locked by us.','The door was locked by us.','The door has been locked by us.','The door had locked by us.'], a:0, exp:'Past Perfect Passive: had been + V3।' },
+  { q:'Passive of: "Open the door."', o:['The door is opened.','Let the door be opened.','Let open the door.','The door be opened.'], a:1, exp:'आदेश (Imperative) का Passive: Let + O + be + V3।' },
+  { q:'Which tense has NO common Passive form?', o:['Simple Present','Present Perfect','Present Perfect Continuous','Simple Past'], a:2, exp:'सभी तीनों Perfect Continuous और Future Continuous का Passive नहीं बनता।' },
+  { q:'Passive of: "Who broke the glass?"', o:['By whom was the glass broken?','By who the glass broke?','The glass is broken by who?','Who was broken the glass?'], a:0, exp:'Who वाले Passive प्रश्न "By whom + HV + O + V3?" से बनते हैं।' },
+  { q:'Passive of: "He was reading a novel."', o:['A novel was being read by him.','A novel is being read by him.','A novel was read by him.','A novel had been read by him.'], a:0, exp:'Past Continuous Passive: was/were + being + V3।' },
+  { q:'Passive of: "They will have finished the task."', o:['The task will have been finished by them.','The task will be finished.','The task has been finished.','The task had been finished.'], a:0, exp:'Future Perfect Passive: will have been + V3।' },
+  { q:'Passive of: "You must follow the rules."', o:['The rules must followed.','The rules must be followed.','The rules should be followed.','The rules are followed.'], a:1, exp:'must + be + V3 (followed)।'},
+  { q:'In Passive Voice, the object pronoun of "We" is:', o:['our','us','ours','them'], a:1, exp:'We (Subject) → us (Object) बन जाता है।' },
+];
+
+// 3.8 Linking Words & Connectors (56 curated connectors)
+DATA.LINKING_WORDS = [
+  ['Furthermore','इसके अलावा','Addition','Professional','Furthermore, we need to reduce costs.','इसके अलावा, हमें खर्च कम करने की ज़रूरत है।'],
+  ['Moreover','इसके अतिरिक्त','Addition','Professional','The plan is simple. Moreover, it is affordable.','योजना सरल है। इसके अतिरिक्त, यह किफायती है।'],
+  ['In addition','इसके साथ ही','Addition','Formal','In addition, we offer free support.','इसके साथ ही, हम मुफ्त सहायता प्रदान करते हैं।'],
+  ['Besides','इसके अलावा','Addition','Daily','Besides English, she speaks Hindi.','अंग्रेज़ी के अलावा, वह हिंदी बोलती है।'],
+  ['Also','भी','Addition','Daily','I also like coffee.','मुझे कॉफी भी पसंद है।'],
+  ['As well as','के साथ-साथ','Addition','Daily','He plays cricket as well as football.','वह क्रिकेट के साथ-साथ फुटबॉल भी खेलता है।'],
+  ['Not only... but also','न केवल... बल्कि... भी','Addition','Professional','She is not only smart but also hardworking.','वह न केवल होशियार है बल्कि मेहनती भी है।'],
+  ['However','हालाँकि / फिर भी','Contrast','Professional','It was raining. However, we went out.','बारिश हो रही थी। फिर भी हम बाहर गए।'],
+  ['Although','यद्यपि / हालाँकि','Contrast','Professional','Although he was tired, he finished the task.','हालाँकि वह थका था, उसने काम पूरा किया।'],
+  ['Even though','भले ही','Contrast','Daily','Even though it is late, I will finish this.','भले ही देर हो गई है, मैं इसे पूरा करूंगा।'],
+  ['Though','हालाँकि','Contrast','Daily','It is expensive. It is good, though.','यह महंगा है। हालाँकि यह अच्छा है।'],
+  ['On the other hand','दूसरी ओर','Contrast','Professional','City life is busy; on the other hand, villages are calm.','शहर का जीवन व्यस्त है; दूसरी ओर गांव शांत हैं।'],
+  ['Whereas','जबकि','Contrast','Formal','I prefer tea, whereas my friend prefers coffee.','मुझे चाय पसंद है, जबकि मेरे दोस्त को कॉफी।'],
+  ['While','जबकि / के दौरान','Contrast','Daily','While I agree with you, we need more time.','मैं आपसे सहमत हूँ, जबकि हमें और समय चाहिए।'],
+  ['Despite','के बावजूद (NO "of")','Contrast','Professional','Despite the rain, the match continued.','बारिश के बावजूद मैच जारी रहा।'],
+  ['In spite of','के बावजूद','Contrast','Formal','In spite of the delay, we launched on time.','देरी के बावजूद हमने समय पर लॉन्च किया।'],
+  ['Nevertheless','फिर भी','Contrast','Formal','It is risky; nevertheless, we must try.','यह जोखिम भरा है; फिर भी हमें कोशिश करनी चाहिए।'],
+  ['Yet','फिर भी / अभी तक','Contrast','Daily','The problem is tough, yet solvable.','समस्या कठिन है, फिर भी हल हो सकती है।'],
+  ['Because','क्योंकि','Cause','Daily','I stayed home because it rained.','मैं घर पर रहा क्योंकि बारिश हुई।'],
+  ['Since','चूँकि / जब से','Cause','Professional','Since everyone is here, let\'s start.','चूँकि सभी यहाँ हैं, चलो शुरू करें।'],
+  ['As','चूँकि / जैसे कि','Cause','Professional','As it is urgent, please prioritize this.','चूँकि यह ज़रूरी है, कृपया इसे प्राथमिकता दें।'],
+  ['Due to','के कारण (Noun)','Cause','Professional','The flight was delayed due to fog.','कोहरे के कारण उड़ान में देरी हुई।'],
+  ['Owing to','के कारण','Cause','Formal','Owing to technical issues, the site was down.','तकनीकी कारणों से साइट बंद थी।'],
+  ['Because of','के कारण','Cause','Daily','We won because of teamwork.','हम टीमवर्क के कारण जीते।'],
+  ['Given that','यह देखते हुए कि','Cause','Formal','Given that time is short, let\'s be brief.','समय कम है, इसे देखते हुए संक्षिप्त रहें।'],
+  ['Therefore','इसलिए / अतः','Result','Professional','He worked hard; therefore, he succeeded.','उसने कड़ी मेहनत की; इसलिए वह सफल हुआ।'],
+  ['Thus','इस प्रकार','Result','Formal','Sales grew, thus boosting profits.','बिक्री बढ़ी, इस प्रकार मुनाफा बढ़ा।'],
+  ['Consequently','परिणामस्वरूप','Result','Formal','He missed the bus. Consequently, he was late.','उसकी बस छूट गई। परिणामस्वरूप, वह देर से पहुँचा।'],
+  ['Hence','अतः / इसलिए','Result','Formal','The file was corrupted; hence, we re-uploaded it.','फाइल खराब थी; अतः हमने इसे फिर से अपलोड किया।'],
+  ['As a result','नतीजतन','Result','Professional','We tested early. As a result, fewer bugs appeared.','हमने पहले टेस्ट किया। नतीजतन, कम बग आए।'],
+  ['So','इसलिए','Result','Daily','I was hungry, so I ate lunch.','मुझे भूख लगी थी, इसलिए मैंने खाना खाया।'],
+  ['That\'s why','इसीलिए','Result','Daily','I missed the alarm; that\'s why I am late.','अलार्म छूट गया; इसीलिए मुझे देर हुई।'],
+  ['Firstly','सबसे पहले','Sequence','Professional','Firstly, let\'s review the agenda.','सबसे पहले, चलो एजेंडा देखते हैं।'],
+  ['Secondly','दूसरी बात','Sequence','Professional','Secondly, we need client approval.','दूसरी बात, हमें क्लाइंट की मंज़ूरी चाहिए।'],
+  ['Then','फिर / तब','Sequence','Daily','Finish the code, then push it.','कोड पूरा करो, फिर उसे पुश करो।'],
+  ['Next','अगला','Sequence','Daily','Next, open the settings menu.','अगला, सेटिंग्स मेनू खोलें।'],
+  ['Meanwhile','इसी बीच','Sequence','Professional','Fix the bug; meanwhile, I will test the API.','बग ठीक करो; इसी बीच मैं API टेस्ट करूंगा।'],
+  ['Eventually','अंततः','Sequence','Daily','Eventually, everything worked out.','अंततः सब ठीक हो गया।'],
+  ['Finally','अंत में','Sequence','Daily','Finally, we deployed the app.','अंत में, हमने ऐप डिप्लॉय कर दिया।'],
+  ['For example','उदाहरण के लिए','Examples','Daily','I like fruits, for example, mangoes.','मुझे फल पसंद हैं, उदाहरण के लिए आम।'],
+  ['For instance','उदाहरणार्थ','Examples','Professional','For instance, we can automate this step.','उदाहरणार्थ, हम इस चरण को स्वचालित कर सकते हैं।'],
+  ['Such as','जैसे कि','Examples','Daily','We use tools such as Git and Jira.','हम Git और Jira जैसे टूल उपयोग करते हैं।'],
+  ['In other words','दूसरे शब्दों में','Examples','Professional','In other words, we need one more week.','दूसरे शब्दों में, हमें एक और सप्ताह चाहिए।'],
+  ['Indeed','वास्तव में','Emphasis','Formal','It was indeed a great presentation.','वह वास्तव में एक शानदार प्रस्तुति थी।'],
+  ['In fact','असल में','Emphasis','Daily','In fact, I already sent the email.','असल में, मैंने ईमेल पहले ही भेज दिया।'],
+  ['Above all','सबसे बढ़कर','Emphasis','Formal','Above all, quality matters most.','सबसे बढ़कर, गुणवत्ता सबसे ज़रूरी है।'],
+  ['Unless','जब तक... नहीं','Condition','Professional','We can\'t launch unless testing passes.','जब तक टेस्टिंग पास नहीं होती, हम लॉन्च नहीं कर सकते।'],
+  ['Provided that','बशर्ते कि','Condition','Formal','You can leave early provided that work is done.','तुम जल्दी जा सकते हो बशर्ते काम पूरा हो।'],
+  ['As long as','जब तक','Condition','Daily','As long as we stay focused, we will win.','जब तक हम केंद्रित हैं, हम जीतेंगे।'],
+  ['In case','अगर ऐसा हो तो','Condition','Daily','Take an umbrella in case it rains.','छाता ले लो, अगर बारिश हो तो।'],
+  ['Otherwise','वरना / अन्यथा','Condition','Daily','Hurry up, otherwise we will be late.','जल्दी करो, वरना हम देर हो जाएंगे।'],
+  ['In conclusion','निष्कर्षतः','Conclusion','Formal','In conclusion, this approach saves time.','निष्कर्षतः, यह तरीका समय बचाता है।'],
+  ['To sum up','संक्षेप में','Conclusion','Professional','To sum up, we have three action items.','संक्षेप में, हमारे पास तीन कार्य बिंदु हैं।'],
+  ['Overall','कुल मिलाकर','Conclusion','Professional','Overall, the feedback was positive.','कुल मिलाकर, प्रतिक्रिया सकारात्मक थी।'],
+  ['Regarding','के संबंध में','Professional','Formal','I am writing regarding the invoice.','मैं इनवॉइस के संबंध में लिख रहा हूँ।'],
+  ['Moving forward','आगे से','Professional','Professional','Moving forward, let\'s sync every Monday.','आगे से, चलो हर सोमवार बात करेंगे।'],
+];
+
+DATA.LINKING_QUIZ = [
+  { q:'_____ it was raining, the match continued.', o:['Despite','Although','Because','Therefore'], a:1, exp:'पूरा वाक्य (it was raining) हो तो Although लगता है।' },
+  { q:'_____ the rain, the match continued.', o:['Although','Despite','Because','However'], a:1, exp:'केवल Noun (the rain) हो तो Despite (बिना "of")।' },
+  { q:'He worked hard; _____, he got promoted.', o:['however','therefore','although','unless'], a:1, exp:'परिणाम (result) दिखाने के लिए therefore।' },
+  { q:'We cannot launch _____ QA approves it.', o:['unless','moreover','despite','so'], a:0, exp:'शर्त ("जब तक नहीं") के लिए unless।' },
+  { q:'I am writing _____ your recent email.', o:['regarding','however','besides','unless'], a:0, exp:'औपचारिक ईमेल में "के संबंध में" के लिए regarding।' },
+  { q:'She is _____ smart but also very polite.', o:['although','not only','despite','hence'], a:1, exp:'"not only ... but also" की सही जोड़ी।' },
+  { q:'The flight was delayed _____ heavy fog.', o:['due to','although','however','whereas'], a:0, exp:'कारण (Noun phrase) के लिए due to।' },
+  { q:'Take a jacket _____ it gets cold.', o:['in case','therefore','besides','finally'], a:0, exp:'सावधानी ("अगर ऐसा हो तो") के लिए in case।' },
+  { q:'Hurry up, _____ you will miss the bus.', o:['moreover','otherwise','despite','whereas'], a:1, exp:'"वरना" के लिए otherwise।' },
+  { q:'Fix the bug; _____, I will update the docs.', o:['meanwhile','unless','due to','whereas'], a:0, exp:'"इसी बीच" के लिए meanwhile।' },
+];
+
+// 3.9 Daily Life & Meeting Phrases (60+ real phrases)
+DATA.PHRASES = [
+  ['How\'s it going?','क्या हाल है?','Small Talk','Casual','Hey Rahul, how\'s it going?'],
+  ['Long time no see!','बहुत दिनों बाद दिखे!','Small Talk','Casual','Hey! Long time no see!'],
+  ['Could you repeat that, please?','क्या आप इसे दोहरा सकते हैं?','Small Talk','Polite','Sorry, I missed that. Could you repeat that, please?'],
+  ['I\'ll get back to you.','मैं आपको वापस बताता हूँ।','Small Talk','Neutral','Let me check and I\'ll get back to you.'],
+  ['Fair enough.','ठीक है, बात सही है।','Small Talk','Casual','That makes sense, fair enough.'],
+  ['Sounds good to me.','मुझे यह ठीक लग रहा है।','Small Talk','Neutral','Friday at 3 PM? Sounds good to me.'],
+  ['No worries!','कोई बात नहीं!','Small Talk','Casual','Thanks for fixing it. — No worries!'],
+  ['Take your time.','अपना समय लो, कोई जल्दी नहीं।','Small Talk','Friendly','No rush, take your time.'],
+  ['Keep me posted.','मुझे अपडेट देते रहना।','Small Talk','Neutral','Please keep me posted on the progress.'],
+  ['That makes sense.','यह बात समझ में आती है।','Small Talk','Neutral','Oh, I see. That makes sense.'],
+  ['I\'m currently working on...','मैं अभी इस पर काम कर रहा हूँ...','Office','Professional','I\'m currently working on the login API.'],
+  ['I\'ll share the update by EOD.','मैं आज दिन के अंत तक अपडेट भेज दूँगा।','Office','Professional','Don\'t worry, I\'ll share the update by EOD.'],
+  ['Just a quick reminder.','बस एक छोटा-सा रिमाइंडर।','Office','Professional','Just a quick reminder about the 4 PM call.'],
+  ['Let me double-check and confirm.','मैं एक बार फिर जाँचकर कन्फर्म करता हूँ।','Office','Professional','Let me double-check the numbers and confirm.'],
+  ['I\'m blocked on...','मैं इसकी वजह से रुका हुआ हूँ...','Office','Professional','I\'m blocked on the API credentials.'],
+  ['Could we prioritize this?','क्या हम इसे प्राथमिकता दे सकते हैं?','Office','Professional','The client is waiting; could we prioritize this?'],
+  ['I\'ll loop you in.','मैं आपको इस ईमेल/चैट में जोड़ दूँगा।','Office','Professional','I\'ll loop you in once they reply.'],
+  ['Thanks for flagging this.','इस मुद्दे की तरफ ध्यान दिलाने के लिए धन्यवाद।','Office','Professional','Thanks for flagging this bug early.'],
+  ['Please take a look when you get a chance.','जब मौका मिले कृपया देख लें।','Office','Polite','I shared the doc — please take a look when you get a chance.'],
+  ['Shall we get started?','क्या हम शुरू करें?','Meetings','Professional','Everyone is here. Shall we get started?'],
+  ['Am I audible?','क्या मेरी आवाज़ आ रही है?','Meetings','Online','Hello team, am I audible?'],
+  ['Can you see my screen?','क्या आपको मेरी स्क्रीन दिख रही है?','Meetings','Online','I\'m sharing my window — can you see my screen?'],
+  ['You\'re on mute.','आप म्यूट पर हैं।','Meetings','Online','Sorry Rahul, you\'re on mute.'],
+  ['Your voice is breaking up.','आपकी आवाज़ कट रही है।','Meetings','Online','Could you repeat? Your voice is breaking up.'],
+  ['Could you zoom in a bit?','क्या आप थोड़ा ज़ूम इन कर सकते हैं?','Meetings','Online','The text is small — could you zoom in a bit?'],
+  ['If I may jump in here...','अगर मैं यहाँ अपनी बात जोड़ सकूँ...','Meetings','Polite','If I may jump in here, we tried this earlier.'],
+  ['To build on that point...','उसी बात को आगे बढ़ाते हुए...','Meetings','Professional','To build on that point, we can automate reports.'],
+  ['I see your point, however...','मैं आपकी बात समझता हूँ, लेकिन...','Meetings','Professional','I see your point, however our timeline is tight.'],
+  ['Could you clarify what you mean by...?','क्या आप स्पष्ट कर सकते हैं कि आपका मतलब क्या है?','Meetings','Polite','Could you clarify what you mean by "Phase 1"?'],
+  ['Let\'s park this for now.','चलो इस विषय को अभी रोकते हैं।','Meetings','Professional','Great question, let\'s park this for now and revisit later.'],
+  ['Let\'s stick to the agenda.','चलो एजेंडा पर टिके रहें।','Meetings','Professional','We have 10 minutes left; let\'s stick to the agenda.'],
+  ['To recap the action items...','मुख्य कार्यों को संक्षेप में दोहराएँ तो...','Meetings','Professional','To recap the action items, I will send the notes.'],
+  ['I have a hard stop at...','मुझे ठीक इस समय निकलना होगा...','Meetings','Professional','I have a hard stop at 5 PM for a client call.'],
+  ['Thanks everyone for joining.','जुड़ने के लिए सभी का धन्यवाद।','Meetings','Professional','Thanks everyone for joining today\'s sync!'],
+  ['Walk me through...','मुझे विस्तार से समझाइए...','Interviews','Professional','Could you walk me through your last project?'],
+  ['Thank you for taking my call.','मेरा कॉल लेने के लिए धन्यवाद।','Interviews','Polite','Hi, thank you for taking my call today.'],
+  ['Could you please spell that out?','क्या आप इसकी स्पेलिंग बता सकते हैं?','Interviews','Polite','Could you please spell that out for me?'],
+  ['One moment, please.','कृपया एक क्षण रुकें।','Interviews','Polite','One moment, please, let me pull up your file.'],
+  ['I hope you\'re doing well.','उम्मीद है आप ठीक होंगे।','Emails','Formal','Hi Priya, I hope you\'re doing well.'],
+  ['Please find attached...','कृपया संलग्न (attach) फ़ाइल देखें...','Emails','Formal','Please find attached the updated proposal.'],
+  ['As discussed earlier...','जैसा कि पहले चर्चा हुई थी...','Emails','Formal','As discussed earlier, we are extending the deadline.'],
+  ['Gentle follow-up on...','एक विनम्र फ़ॉलो-अप...','Emails','Polite','Hi, just a gentle follow-up on the approval.'],
+  ['Looking forward to your response.','आपके जवाब का इंतज़ार रहेगा।','Emails','Formal','Looking forward to your response. Best regards.'],
+  ['How much does this cost?','इसकी कीमत कितनी है?','Everyday','Casual','Excuse me, how much does this cost?'],
+  ['Could I get the bill, please?','क्या मुझे बिल मिल सकता है?','Everyday','Polite','Waiter, could I get the bill, please?'],
+  ['Excuse me, where is...?','माफ़ कीजिए, ... कहाँ है?','Everyday','Polite','Excuse me, where is the metro station?'],
+  ['I\'m sorry for the delay.','देरी के लिए माफ़ी चाहता हूँ।','Everyday','Polite','I\'m sorry for the delay in replying.'],
+];
+
+DATA.POLITE_UPGRADES = [
+  ['Give me the file.','Could you please share the file?','आदेश की जगह विनम्र निवेदन'],
+  ['You are wrong.','I see it a bit differently.','टकराव से बचने के लिए'],
+  ['I don\'t understand.','Could you clarify that point?','पेशेवर और स्पष्ट तरीका'],
+  ['Send me ASAP.','Could you share this when convenient?','दबाव के बिना अनुरोध'],
+  ['No, we can\'t do it.','That might be challenging with our current timeline.','सकारात्मक असहमति'],
+  ['Tell me why.','Could you share the reason behind this?','सम्मानजनक प्रश्न'],
+  ['What did you say?','Sorry, could you repeat that, please?','शिष्ट बातचीत'],
+  ['I\'m busy.','I have a few things on my plate right now; can we connect at 4?','स्पष्ट विकल्प देना'],
+  ['Wait.','Just a moment, please.','फ़ोन या मीटिंग के लिए'],
+  ['Fix this bug.','Could you please look into this issue?','टीम सहयोग के लिए'],
+];
+
+// 3.10 All 12 Tenses
+DATA.TENSES = [
+  { id:'simple-present', group:'Present', num:1, name:'Simple Present Tense', hiName:'सामान्य वर्तमान काल',
+    what:'रोज़मर्रा की आदतें, दिनचर्या, पसंद और सार्वभौमिक सत्य बताने के लिए।', when:'Habits, routines, general facts, timetables.',
+    identify:'हिंदी अंत: ता है, ती है, ते हैं, ता हूँ। Clues: always, usually, often, daily, every day.',
+    specialRule:'<b>He/She/It + Does Rule:</b> Positive में <code>He plays</code> (s/es लगता है)। Negative/Question में <code>does</code> आते ही क्रिया V1 बन जाती है: <code>He does not play</code> / <code>Does he play?</code>',
+    formulas:[['Positive (+)','S + V1(s/es) + O','She writes a letter.','वह एक पत्र लिखती है।'],['Negative (-)','S + do/does + not + V1 + O','She does not write a letter.','वह एक पत्र नहीं लिखती है।'],['Question I (?)','Do/Does + S + V1 + O?','Does she write a letter?','क्या वह एक पत्र लिखती है?'],['Question II (WH)','WH + do/does + S + V1 + O?','Where does she live?','वह कहाँ रहती है?']],
+    examples:[['I play cricket.','मैं क्रिकेट खेलता हूँ।','I + V1'],['She goes to school.','वह स्कूल जाती है।','She + V1+es'],['They work every day.','वे हर दिन काम करते हैं।','They + V1'],['He does not eat meat.','वह मांस नहीं खाता है।','does not + V1'],['Do you speak English?','क्या तुम अंग्रेज़ी बोलते हो?','Do + S + V1'],['The sun rises in the east.','सूर्य पूर्व में उगता है।','Universal fact']],
+    mistakes:[['He go to school.','He goes to school.','He/She/It के साथ (+) में s/es लगता है।'],['He does not goes.','He does not go.','does के बाद V1 ही आती है।']] },
+  { id:'present-continuous', group:'Present', num:2, name:'Present Continuous Tense', hiName:'अपूर्ण वर्तमान काल',
+    what:'जो काम बोलने के समय ठीक अभी चल रहा है या अस्थायी रूप से जारी है।', when:'Actions happening right now or temporarily.',
+    identify:'हिंदी अंत: रहा है, रही है, रहे हैं। Clues: now, right now, at this moment, currently.',
+    specialRule:'I → <code>am</code> | He/She/It → <code>is</code> | We/You/They → <code>are</code> + <b>V1+ing</b>.',
+    formulas:[['Positive (+)','S + am/is/are + V-ing + O','I am reading a book.','मैं एक किताब पढ़ रहा हूँ।'],['Negative (-)','S + am/is/are + not + V-ing + O','I am not reading a book.','मैं एक किताब नहीं पढ़ रहा हूँ।'],['Question I (?)','Am/Is/Are + S + V-ing + O?','Are you reading a book?','क्या तुम किताब पढ़ रहे हो?'],['Question II (WH)','WH + am/is/are + S + V-ing + O?','What is she reading?','वह क्या पढ़ रही है?']],
+    examples:[['I am learning English.','मैं अंग्रेज़ी सीख रहा हूँ।','I + am + V-ing'],['They are playing football.','वे फुटबॉल खेल रहे हैं।','They + are + V-ing'],['He is not watching TV.','वह टीवी नहीं देख रहा है।','is not + V-ing'],['Are you coming tomorrow?','क्या तुम कल आ रहे हो?','Are + S + V-ing'],['It is raining outside.','बाहर बारिश हो रही है।','It + is + V-ing'],['Why are they shouting?','वे क्यों चिल्ला रहे हैं?','WH + are + S + V-ing']],
+    mistakes:[['She playing now.','She is playing now.','am/is/are के बिना ing नहीं लगता।'],['I am know him.','I know him.','Stative verbs (know, love, want) में ing नहीं।']] },
+  { id:'present-perfect', group:'Present', num:3, name:'Present Perfect Tense', hiName:'पूर्ण वर्तमान काल',
+    what:'काम जो अभी पूरा हुआ है और जिसका असर वर्तमान से जुड़ा है।', when:'Recently completed actions, life experiences.',
+    identify:'हिंदी अंत: चुका है, चुकी है, लिया है, गया है। Clues: just, already, yet, ever, never.',
+    specialRule:'I/We/You/They → <code>have + V3</code> | He/She/It → <code>has + V3</code>.',
+    formulas:[['Positive (+)','S + has/have + V3 + O','We have finished our homework.','हमने अपना होमवर्क पूरा कर लिया है।'],['Negative (-)','S + has/have + not + V3 + O','He has not called yet.','उसने अभी तक कॉल नहीं किया है।'],['Question I (?)','Has/Have + S + V3 + O?','Have you visited Goa?','क्या तुम गोवा गए हो?'],['Question II (WH)','WH + has/have + S + V3 + O?','Where has he gone?','वह कहाँ गया है?']],
+    examples:[['I have eaten lunch.','मैंने दोपहर का खाना खा लिया है।','have + V3'],['She has written a letter.','उसने एक पत्र लिखा है।','has + V3'],['They have gone home.','वे घर जा चुके हैं।','have + gone'],['We have just arrived.','हम अभी-अभी पहुँचे हैं।','just + V3'],['He has not called yet.','उसने अभी तक कॉल नहीं किया।','yet'],['Have you ever seen snow?','क्या तुमने कभी बर्फ देखी है?','ever + V3']],
+    mistakes:[['I have went there.','I have gone there.','has/have के बाद V3 आती है।'],['I saw him yesterday vs I have seen him yesterday.','I saw him yesterday.','yesterday के साथ Simple Past लगता है।']] },
+  { id:'present-perfect-continuous', group:'Present', num:4, name:'Present Perfect Continuous', hiName:'पूर्ण अपूर्ण वर्तमान काल',
+    what:'काम जो भूतकाल में शुरू हुआ और अभी भी लगातार चल रहा है।', when:'Ongoing actions with duration (since/for).',
+    identify:'हिंदी अंत: से रहा है, से रही है, से रहे हैं। Clues: since + exact time, for + duration.',
+    specialRule:'<code>has/have + been + V-ing + since/for + Time</code>.',
+    formulas:[['Positive (+)','S + has/have + been + V-ing + O + Time','She has been studying for 3 hours.','वह 3 घंटे से पढ़ रही है।'],['Negative (-)','S + has/have + not + been + V-ing + O + Time','He has not been working since morning.','वह सुबह से काम नहीं कर रहा है।'],['Question I (?)','Has/Have + S + been + V-ing + O + Time?','Have you been waiting for long?','क्या तुम लंबे समय से इंतजार कर रहे हो?'],['Question II (WH)','WH + has/have + S + been + V-ing + O?','How long have you been living here?','तुम यहाँ कब से रह रहे हो?']],
+    examples:[['It has been raining since morning.','सुबह से बारिश हो रही है।','since morning'],['I have been learning English for 3 months.','मैं 3 महीनों से अंग्रेज़ी सीख रहा हूँ।','for 3 months'],['He has been working here since 2021.','वह 2021 से यहाँ काम कर रहा है।','since 2021'],['They have been playing since 4 PM.','वे 4 बजे से खेल रहे हैं।','since 4 PM'],['We have not been talking for a week.','हम एक हफ्ते से बात नहीं कर रहे हैं।','for a week'],['Have you been exercising daily?','क्या तुम रोज़ कसरत करते आ रहे हो?','Have + S + been']],
+    mistakes:[['I am living here since 2020.','I have been living here since 2020.','since/for आने पर Present Perfect Continuous।'],['since 2 hours','for 2 hours','2 hours अवधि है → for।']] },
+  { id:'simple-past', group:'Past', num:5, name:'Simple Past Tense', hiName:'सामान्य भूतकाल',
+    what:'भूतकाल में किसी निश्चित समय पर पूरा हो चुका काम।', when:'Completed past actions & stories.',
+    identify:'हिंदी अंत: आया, गया, खाया, पढ़ा। Clues: yesterday, ago, last week, last year.',
+    specialRule:'Positive में <b>V2</b> | Negative/Question में <code>did</code> के बाद हमेशा <b>V1</b>।',
+    formulas:[['Positive (+)','S + V2 + O','He visited the park yesterday.','वह कल पार्क गया।'],['Negative (-)','S + did + not + V1 + O','He did not go yesterday.','वह कल नहीं गया।'],['Question I (?)','Did + S + V1 + O?','Did you eat food?','क्या तुमने खाना खाया?'],['Question II (WH)','WH + did + S + V1 + O?','When did she arrive?','वह कब आई?']],
+    examples:[['I met him yesterday.','मैं कल उससे मिला।','V2: met'],['She cooked delicious food.','उसने स्वादिष्ट खाना बनाया।','V2: cooked'],['They did not come.','वे नहीं आए।','did not + V1'],['Did you watch the match?','क्या तुमने मैच देखा?','Did + S + V1'],['We bought a new phone.','हमने एक नया फोन खरीदा।','V2: bought'],['Why did she cry?','वह क्यों रोई?','WH + did + V1']],
+    mistakes:[['I did not went there.','I did not go there.','did के बाद हमेशा V1।'],['Did you ate?','Did you eat?','Did + V1।']] },
+  { id:'past-continuous', group:'Past', num:6, name:'Past Continuous Tense', hiName:'अपूर्ण भूतकाल',
+    what:'भूतकाल में किसी समय लगातार चल रहा काम।', when:'Background ongoing action in the past.',
+    identify:'हिंदी अंत: रहा था, रही थी, रहे थे। Clues: while, when, at that time.',
+    specialRule:'I/He/She/It → <code>was</code> | We/You/They → <code>were</code> + <b>V-ing</b>.',
+    formulas:[['Positive (+)','S + was/were + V-ing + O','They were playing football at 5 PM.','वे शाम 5 बजे फुटबॉल खेल रहे थे।'],['Negative (-)','S + was/were + not + V-ing + O','He was not listening to me.','वह मेरी बात नहीं सुन रहा था।'],['Question I (?)','Was/Were + S + V-ing + O?','Were you calling me?','क्या तुम मुझे कॉल कर रहे थे?'],['Question II (WH)','WH + was/were + S + V-ing + O?','What were you doing?','तुम क्या कर रहे थे?']],
+    examples:[['I was sleeping at 10 PM.','मैं रात 10 बजे सो रहा था।','I + was'],['She was writing a letter.','वह एक पत्र लिख रही थी।','She + was'],['We were playing in the rain.','हम बारिश में खेल रहे थे।','We + were'],['He was not listening.','वह सुन नहीं रहा था।','was not + ing'],['Were you waiting?','क्या तुम इंतजार कर रहे थे?','Were + S + ing'],['While I was cooking, he arrived.','जब मैं खाना बना रहा था, वह आया।','While clause']],
+    mistakes:[['They was playing.','They were playing.','They → were।'],['I were sleeping.','I was sleeping.','I → was।']] },
+  { id:'past-perfect', group:'Past', num:7, name:'Past Perfect Tense', hiName:'पूर्ण भूतकाल',
+    what:'भूतकाल में दो कामों में से जो पहले पूरा हो चुका था।', when:'Earlier of two past actions (before/after).',
+    identify:'हिंदी अंत: चुका था, चुकी थी, चुके थे। Clues: before, after, already.',
+    specialRule:'All subjects take <code>had + V3</code>.',
+    formulas:[['Positive (+)','S + had + V3 + O','She had left before I arrived.','मेरे पहुँचने से पहले वह जा चुकी थी।'],['Negative (-)','S + had + not + V3 + O','She had not studied for the test.','उसने टेस्ट के लिए पढ़ाई नहीं की थी।'],['Question I (?)','Had + S + V3 + O?','Had you locked the door?','क्या तुमने दरवाज़ा बंद किया था?'],['Question II (WH)','WH + had + S + V3 + O?','Where had they gone?','वे कहाँ गए थे?']],
+    examples:[['The train had left before I arrived.','मेरे पहुँचने से पहले ट्रेन जा चुकी थी।','had + left'],['I had already seen that movie.','मैं वह फिल्म पहले ही देख चुका था।','already + V3'],['They had eaten before we came.','हमारे आने से पहले वे खा चुके थे।','had + eaten'],['She had not told me.','उसने मुझे नहीं बताया था।','had not + V3'],['Had you seen him before?','क्या तुमने उसे पहले देखा था?','Had + S + V3'],['The patient had died before the doctor came.','डॉक्टर के आने से पहले मरीज़ मर चुका था।','Classic example']],
+    mistakes:[['He had went home.','He had gone home.','had के बाद V3 (gone)।']] },
+  { id:'past-perfect-continuous', group:'Past', num:8, name:'Past Perfect Continuous', hiName:'पूर्ण अपूर्ण भूतकाल',
+    what:'भूतकाल में किसी समय से शुरू होकर दूसरे समय तक चलता काम।', when:'Duration before another past moment.',
+    identify:'हिंदी अंत: से रहा था, से रही थी, से रहे थे। Clues: since/for + past time.',
+    specialRule:'All subjects take <code>had been + V-ing + since/for + Time</code>.',
+    formulas:[['Positive (+)','S + had been + V-ing + O + Time','They had been waiting for 2 hours.','वे 2 घंटे से प्रतीक्षा कर रहे थे।'],['Negative (-)','S + had not been + V-ing + O + Time','He had not been sleeping well.','वह ठीक से नहीं सो रहा था।'],['Question I (?)','Had + S + been + V-ing + O + Time?','Had you been waiting for me?','क्या तुम मेरा इंतजार कर रहे थे?'],['Question II (WH)','WH + had + S + been + V-ing + O?','Why had you been crying?','तुम क्यों रो रहे थे?']],
+    examples:[['I had been studying for 3 hours.','मैं 3 घंटे से पढ़ रहा था।','for 3 hours'],['She had been living there since 2018.','वह 2018 से वहाँ रह रही थी।','since 2018'],['It had been raining all night.','पूरी रात बारिश होती रही थी।','all night'],['They had been playing since 5 PM.','वे 5 बजे से खेल रहे थे।','since 5 PM'],['He had not been sleeping well.','वह ठीक से नहीं सो रहा था।','had not been'],['Had you been working long?','क्या तुम लंबे समय से काम कर रहे थे?','Had + S + been']],
+    mistakes:[['She had been read.','She had been reading.','been के बाद V-ing।']] },
+  { id:'simple-future', group:'Future', num:9, name:'Simple Future Tense', hiName:'सामान्य भविष्य काल',
+    what:'आने वाले समय (भविष्य) में होने वाला काम।', when:'Predictions, promises, quick decisions.',
+    identify:'हिंदी अंत: गा, गे, गी। Clues: tomorrow, next week, soon, later.',
+    specialRule:'Modern English uses <code>will + V1</code> for all subjects (Shall for suggestions: Shall we go?).',
+    formulas:[['Positive (+)','S + will/shall + V1 + O','We will go to the market tomorrow.','हम कल बाजार जाएंगे।'],['Negative (-)','S + will/shall + not + V1 + O','He will not tell a lie.','वह झूठ नहीं बोलेगा।'],['Question I (?)','Will/Shall + S + V1 + O?','Will it rain today?','क्या आज बारिश होगी?'],['Question II (WH)','WH + will/shall + S + V1 + O?','When will you come?','तुम कब आओगे?']],
+    examples:[['I will learn English.','मैं अंग्रेज़ी सीखूँगा।','will + V1'],['She will visit us soon.','वह जल्द ही हमसे मिलने आएगी।','will + V1'],['They will win the match.','वे मैच जीतेंगे।','Prediction'],['He will not go.','वह नहीं जाएगा।','won\'t = will not'],['Will you help me?','क्या तुम मेरी मदद करोगे?','Will + S + V1'],['Where will you stay?','तुम कहाँ ठहरोगे?','WH + will']],
+    mistakes:[['He will goes.','He will go.','will के बाद हमेशा V1।']] },
+  { id:'future-continuous', group:'Future', num:10, name:'Future Continuous Tense', hiName:'अपूर्ण भविष्य काल',
+    what:'भविष्य में किसी समय लगातार चल रहा होगा।', when:'Ongoing action at a specific future time.',
+    identify:'हिंदी अंत: रहा होगा, रही होगी, रहे होंगे। Clues: at this time tomorrow.',
+    specialRule:'All subjects take <code>will be + V-ing</code>.',
+    formulas:[['Positive (+)','S + will/shall + be + V-ing + O','She will be reading a book at 9 PM.','वह रात 9 बजे किताब पढ़ रही होगी।'],['Negative (-)','S + will/shall + not + be + V-ing + O','He will not be working at 8 PM.','वह रात 8 बजे काम नहीं कर रहा होगा।'],['Question I (?)','Will/Shall + S + be + V-ing + O?','Will you be joining us?','क्या तुम हमारे साथ जुड़ रहे होंगे?'],['Question II (WH)','WH + will/shall + S + be + V-ing + O?','What will you be doing?','तुम क्या कर रहे होंगे?']],
+    examples:[['I will be traveling tomorrow.','मैं कल यात्रा कर रहा होऊँगा।','will be + ing'],['She will be cooking dinner.','वह खाना बना रही होगी।','will be + ing'],['They will be playing cricket.','वे क्रिकेट खेल रहे होंगे।','will be + ing'],['We will not be waiting.','हम इंतजार नहीं कर रहे होंगे।','will not be'],['Will you be joining us?','क्या तुम जुड़ रहे होंगे?','Will + S + be'],['At 5 PM, he will be studying.','शाम 5 बजे वह पढ़ रहा होगा।','Specific time']],
+    mistakes:[['I will be wait.','I will be waiting.','will be के बाद V-ing।']] },
+  { id:'future-perfect', group:'Future', num:11, name:'Future Perfect Tense', hiName:'पूर्ण भविष्य काल',
+    what:'भविष्य में किसी निश्चित समय तक काम पूरा हो चुका होगा।', when:'Actions completed before a future deadline.',
+    identify:'हिंदी अंत: चुका होगा, चुकी होगी, चुके होंगे। Clues: by tomorrow, by next week.',
+    specialRule:'All subjects (including He/She/It) take <code>will have + V3</code> (NEVER has!).',
+    formulas:[['Positive (+)','S + will/shall + have + V3 + O','They will have finished the project by next week.','वे अगले सप्ताह तक प्रोजेक्ट पूरा कर चुके होंगे।'],['Negative (-)','S + will/shall + not + have + V3 + O','He will not have left yet.','वह अभी तक नहीं गया होगा।'],['Question I (?)','Will/Shall + S + have + V3 + O?','Will she have cooked dinner?','क्या वह खाना बना चुकी होगी?'],['Question II (WH)','WH + will/shall + S + have + V3 + O?','When will they have arrived?','वे कब तक पहुँच चुके होंगे?']],
+    examples:[['She will have reached home by 6.','वह 6 बजे तक घर पहुँच चुकी होगी।','by 6'],['They will have built the house.','वे घर बना चुके होंगे।','V3: built'],['I will have read this book.','मैं यह किताब पढ़ चुका होऊँगा।','V3: read'],['He will not have left yet.','वह अभी तक नहीं गया होगा।','will not have'],['Will she have cooked dinner?','क्या वह खाना बना चुकी होगी?','Will + S + have'],['By 2027, I will have learned English.','2027 तक मैं अंग्रेज़ी सीख चुका होऊँगा।','Future goal']],
+    mistakes:[['He will has finished.','He will have finished.','will के बाद कभी has नहीं आता।']] },
+  { id:'future-perfect-continuous', group:'Future', num:12, name:'Future Perfect Continuous', hiName:'पूर्ण अपूर्ण भविष्य काल',
+    what:'भविष्य में किसी समय तक काम लगातार चलता आ रहा होगा।', when:'Duration continuing up to a future point.',
+    identify:'हिंदी अंत: से रहा होगा, से रही होगी, से रहे होंगे। Clues: by evening + for/since.',
+    specialRule:'All subjects take <code>will have been + V-ing + since/for + Time</code>.',
+    formulas:[['Positive (+)','S + will/shall + have been + V-ing + O + Time','He will have been working for 5 hours by evening.','वह शाम तक 5 घंटे से काम कर रहा होगा।'],['Negative (-)','S + will/shall + not + have been + V-ing + O + Time','He will not have been waiting long.','वह लंबे समय से इंतजार नहीं कर रहा होगा।'],['Question I (?)','Will/Shall + S + have been + V-ing + O + Time?','Will you have been studying for 2 hours?','क्या तुम 2 घंटे से पढ़ रहे होंगे?'],['Question II (WH)','WH + will/shall + S + have been + V-ing + O?','How long will you have been living here?','तुम यहाँ कब से रह रहे होंगे?']],
+    examples:[['By 5 PM, I will have been reading for 3 hours.','शाम 5 बजे तक मैं 3 घंटे से पढ़ रहा होऊँगा।','for 3 hours'],['She will have been teaching for 10 years.','वह 10 सालों से पढ़ा रही होगी।','for 10 years'],['They will have been playing since morning.','वे सुबह से खेल रहे होंगे।','since morning'],['He will have been driving for 6 hours.','वह 6 घंटे से गाड़ी चला रहा होगा।','for 6 hours'],['We will not have been waiting long.','हम लंबे समय से इंतजार नहीं कर रहे होंगे।','not have been'],['Will he have been working since 9 AM?','क्या वह सुबह 9 बजे से काम कर रहा होगा?','Will + S + have been']],
+    mistakes:[['He will has been working.','He will have been working.','will के बाद हमेशा have been।']] },
+];
+
+// 3.11 120 Verbs (V1, V2, V3, Hindi, Pronunciation, Type, Example)
+DATA.VERBS = [
+  ['go','went','gone','जाना','go / went / gawn','I','I go to school.'],
+  ['eat','ate','eaten','खाना','eet / ayt / ee-tun','I','She eats an apple.'],
+  ['write','wrote','written','लिखना','ryte / roht / rit-un','I','He wrote a letter.'],
+  ['read','read','read','पढ़ना','reed / red / red','I','I read every day.'],
+  ['drink','drank','drunk','पीना','drink / drank / drunk','I','Drink clean water.'],
+  ['come','came','come','आना','kum / kaym / kum','I','Please come here.'],
+  ['see','saw','seen','देखना','see / saw / seen','I','I saw a bird.'],
+  ['take','took','taken','लेना','tayk / tuk / tay-kun','I','Take this book.'],
+  ['give','gave','given','देना','giv / gayv / giv-un','I','He gave me a pen.'],
+  ['make','made','made','बनाना','mayk / mayd / mayd','I','She made tea.'],
+  ['do','did','done','करना','doo / did / dun','I','I did my work.'],
+  ['have','had','had','रखना/होना','hav / had / had','I','I have a car.'],
+  ['say','said','said','कहना','say / sed / sed','I','He said hello.'],
+  ['tell','told','told','बताना','tel / tohld / tohld','I','Tell me the truth.'],
+  ['speak','spoke','spoken','बोलना','speek / spohk / spoh-kun','I','Speak slowly please.'],
+  ['know','knew','known','जानना','noh / nyoo / nohn','I','I know him well.'],
+  ['think','thought','thought','सोचना','think / thawt / thawt','I','I think so.'],
+  ['buy','bought','bought','खरीदना','bye / bawt / bawt','I','She bought a bag.'],
+  ['sell','sold','sold','बेचना','sel / sohld / sohld','I','He sold his bike.'],
+  ['get','got','got','पाना/मिलना','get / got / got','I','I got a job.'],
+  ['run','ran','run','दौड़ना','run / ran / run','I','They run fast.'],
+  ['sit','sat','sat','बैठना','sit / sat / sat','I','Please sit down.'],
+  ['stand','stood','stood','खड़ा होना','stand / stud / stud','I','Stand up now.'],
+  ['sleep','slept','slept','सोना','sleep / slept / slept','I','Baby slept well.'],
+  ['wake','woke','woken','जागना','wayk / wohk / woh-kun','I','I wake up at 6.'],
+  ['meet','met','met','मिलना','meet / met / met','I','We met yesterday.'],
+  ['leave','left','left','छोड़ना','leev / left / left','I','The bus left.'],
+  ['bring','brought','brought','लाना','bring / brawt / brawt','I','Bring a glass.'],
+  ['find','found','found','खोजना/पाना','fynd / fownd / fownd','I','I found my key.'],
+  ['lose','lost','lost','खोना/हारना','looz / lawst / lawst','I','He lost his phone.'],
+  ['pay','paid','paid','भुगतान करना','pay / payd / payd','I','I paid the bill.'],
+  ['put','put','put','रखना','put / put / put','I','Put it here.'],
+  ['cut','cut','cut','काटना','kut / kut / kut','I','Cut the fruit.'],
+  ['begin','began','begun','शुरू करना','bi-gin / bi-gan / bi-gun','I','Let us begin.'],
+  ['break','broke','broken','तोड़ना','brayk / brohk / broh-kun','I','Who broke it?'],
+  ['build','built','built','निर्माण करना','bild / bilt / bilt','I','They built a home.'],
+  ['catch','caught','caught','पकड़ना','kach / kawt / kawt','I','Catch the ball.'],
+  ['choose','chose','chosen','चुनना','chooz / chohz / choh-zun','I','Choose one option.'],
+  ['draw','drew','drawn','चित्र बनाना','draw / droo / drawn','I','She drew a tree.'],
+  ['drive','drove','driven','चलाना','dryv / drohv / driv-un','I','He drives safely.'],
+  ['fall','fell','fallen','गिरना','fawl / fel / faw-lun','I','Leaves fall down.'],
+  ['feel','felt','felt','महसूस करना','feel / felt / felt','I','I feel happy.'],
+  ['fight','fought','fought','लड़ना','fyte / fawt / fawt','I','Do not fight.'],
+  ['fly','flew','flown','उड़ना','fly / floo / flohn','I','Birds fly high.'],
+  ['forget','forgot','forgotten','भूलना','for-get / for-got','I','Do not forget me.'],
+  ['grow','grew','grown','बढ़ना/उगाना','groh / groo / grohn','I','Plants grow fast.'],
+  ['hear','heard','heard','सुनना','heer / hurd / hurd','I','I heard a song.'],
+  ['hold','held','held','पकड़े रहना','hohld / held / held','I','Hold my hand.'],
+  ['keep','kept','kept','रखना','keep / kept / kept','I','Keep it clean.'],
+  ['lead','led','led','नेतृत्व करना','leed / led / led','I','She led the team.'],
+  ['ride','rode','ridden','सवारी करना','ryde / rohd / rid-un','I','He rode a bike.'],
+  ['rise','rose','risen','उगना/उठना','ryze / rohz / riz-un','I','Sun rises early.'],
+  ['send','sent','sent','भेजना','send / sent / sent','I','I sent an email.'],
+  ['show','showed','shown','दिखाना','shoh / shohd / shohn','I','Show your ID.'],
+  ['sing','sang','sung','गाना','sing / sang / sung','I','She sings well.'],
+  ['spend','spent','spent','खर्च करना','spend / spent / spent','I','Save your money.'],
+  ['swim','swam','swum','तैरना','swim / swam / swum','I','We swim in summer.'],
+  ['teach','taught','taught','पढ़ाना','teech / tawt / tawt','I','He teaches math.'],
+  ['understand','understood','understood','समझना','un-der-stand','I','I understand now.'],
+  ['wear','wore','worn','पहनना','wair / wor / worn','I','Wear clean clothes.'],
+  ['win','won','won','जीतना','win / wun / wun','I','India won!'],
+  ['play','played','played','खेलना','play / playd','R','Kids play outside.'],
+  ['work','worked','worked','काम करना','wurk / wurkt','R','She works hard.'],
+  ['study','studied','studied','अध्ययन करना','stud-ee / stud-eed','R','Study daily.'],
+  ['learn','learned','learned','सीखना','lurn / lurnd','R','I learn English.'],
+  ['cook','cooked','cooked','पकाना','kuk / kukt','R','Mom cooked rice.'],
+  ['watch','watched','watched','देखना(TV)','woch / wocht','R','Watch this video.'],
+  ['wash','washed','washed','धोना','wosh / wosht','R','Wash your hands.'],
+  ['clean','cleaned','cleaned','साफ़ करना','kleen / kleend','R','Clean your room.'],
+  ['open','opened','opened','खोलना','oh-pun / oh-pund','R','Open the door.'],
+  ['close','closed','closed','बंद करना','klohz / klohzd','R','Close the window.'],
+  ['call','called','called','बुलाना/फ़ोन','kawl / kawld','R','Call me later.'],
+  ['ask','asked','asked','पूछना','ask / askt','R','Ask a question.'],
+  ['answer','answered','answered','उत्तर देना','an-sur / an-surd','R','Answer politely.'],
+  ['help','helped','helped','मदद करना','help / helpt','R','Help the poor.'],
+  ['walk','walked','walked','टहलना','wawk / wawkt','R','Walk every morning.'],
+  ['talk','talked','talked','बात करना','tawk / tawkt','R','Talk softly.'],
+  ['listen','listened','listened','सुनना','lis-un / lis-und','R','Listen carefully.'],
+  ['look','looked','looked','देखना','luk / lukt','R','Look at the board.'],
+  ['wait','waited','waited','इंतज़ार करना','wayt / way-tid','R','Wait a minute.'],
+  ['want','wanted','wanted','चाहना','wont / won-tid','R','I want water.'],
+  ['need','needed','needed','ज़रूरत होना','need / nee-did','R','I need help.'],
+  ['like','liked','liked','पसंद करना','lyk / lykt','R','I like music.'],
+  ['love','loved','loved','प्यार करना','luv / luvd','R','I love India.'],
+  ['live','lived','lived','रहना','liv / livd','R','I live in Pune.'],
+  ['start','started','started','शुरू करना','start / star-tid','R','Start reading now.'],
+  ['stop','stopped','stopped','रुकना/रोकना','stop / stopt','R','Stop the car.'],
+  ['finish','finished','finished','समाप्त करना','fin-ish / fin-isht','R','Finish your food.'],
+  ['try','tried','tried','कोशिश करना','try / tryd','R','Try again.'],
+  ['use','used','used','उपयोग करना','yooz / yoozd','R','Use your brain.'],
+  ['change','changed','changed','बदलना','chaynj / chaynjd','R','Time changed.'],
+  ['smile','smiled','smiled','मुस्कुराना','smyl / smyld','R','Keep smiling.'],
+  ['laugh','laughed','laughed','हँसना','laf / laft','R','They laughed loud.'],
+  ['cry','cried','cried','रोना','kry / kryd','R','Do not cry.'],
+  ['reach','reached','reached','पहुँचना','reech / reecht','R','We reached home.'],
+  ['visit','visited','visited','मिलने जाना','viz-it / viz-it-id','R','Visit our village.'],
+  ['travel','traveled','traveled','यात्रा करना','trav-ul / trav-uld','R','I love to travel.'],
+  ['stay','stayed','stayed','ठहरना','stay / stayd','R','Stay safe.'],
+  ['enjoy','enjoyed','enjoyed','आनंद लेना','en-joy / en-joyd','R','Enjoy your day.'],
+  ['plan','planned','planned','योजना बनाना','plan / pland','R','Plan your study.'],
+  ['join','joined','joined','जुड़ना','joyn / joynd','R','Join this class.'],
+  ['follow','followed','followed','पालन करना','fol-oh / fol-ohd','R','Follow the rules.'],
+  ['remember','remembered','remembered','याद रखना','ri-mem-bur','R','Remember this rule.'],
+  ['invite','invited','invited','आमंत्रित करना','in-vyte','R','He invited us.'],
+  ['prepare','prepared','prepared','तैयारी करना','pri-pair','R','Prepare for test.'],
+  ['practice','practiced','practiced','अभ्यास करना','prak-tis','R','Practice daily.'],
+  ['improve','improved','improved','सुधारना','im-proov','R','English improved.'],
+  ['check','checked','checked','जाँचना','chek / chekt','R','Check your answer.'],
+  ['fix','fixed','fixed','ठीक करना','fiks / fikst','R','Fix this bug.'],
+  ['agree','agreed','agreed','सहमत होना','uh-gree / uh-greed','R','I agree with you.'],
+];
+
+// Question banks
+DATA.MCQS = [
+  { t:'simple-present', q:'She _____ English every day.', o:['study','studies','studying','is study'], a:1, exp:'She एकवचन है → consonant+y बदलकर studies।' },
+  { t:'simple-present', q:'He does not _____ coffee.', o:['drinks','drinking','drank','drink'], a:3, exp:'does not के बाद हमेशा V1 (drink)।' },
+  { t:'simple-present', q:'_____ you live in Pune?', o:['Does','Do','Are','Is'], a:1, exp:'You के साथ Do लगता है।' },
+  { t:'simple-present', q:'The sun _____ in the east.', o:['rise','rises','rising','rose'], a:1, exp:'Universal truth → rises।' },
+  { t:'present-continuous', q:'Look! It _____ outside.', o:['rain','rains','is raining','raining'], a:2, exp:'अभी हो रहा काम → is raining।' },
+  { t:'present-continuous', q:'I _____ a book right now.', o:['am reading','is reading','read','reads'], a:0, exp:'I → am + V-ing।' },
+  { t:'present-continuous', q:'They _____ football now.', o:['is playing','are playing','plays','play'], a:1, exp:'They → are playing।' },
+  { t:'present-continuous', q:'Why _____ the baby crying?', o:['are','is','am','do'], a:1, exp:'The baby एकवचन → is।' },
+  { t:'present-perfect', q:'I have _____ my homework.', o:['finish','finished','finishing','finishes'], a:1, exp:'have के बाद V3 (finished)।' },
+  { t:'present-perfect', q:'She _____ gone to Delhi.', o:['have','has','is','was'], a:1, exp:'She → has + V3।' },
+  { t:'present-perfect', q:'They have already _____ dinner.', o:['eat','ate','eaten','eating'], a:2, exp:'eat की V3 फॉर्म eaten।' },
+  { t:'present-perfect', q:'Have you ever _____ Goa?', o:['visit','visited','visiting','visits'], a:1, exp:'Have + S + V3।' },
+  { t:'present-perfect-continuous', q:'I have been _____ since morning.', o:['study','studied','studying','studies'], a:2, exp:'have been + V-ing।' },
+  { t:'present-perfect-continuous', q:'He has been working _____ 2 hours.', o:['since','for','from','in'], a:1, exp:'2 hours अवधि है → for।' },
+  { t:'present-perfect-continuous', q:'It has been raining _____ Monday.', o:['for','since','at','on'], a:1, exp:'Monday निश्चित दिन → since।' },
+  { t:'present-perfect-continuous', q:'They _____ been waiting long.', o:['has','are','have','were'], a:2, exp:'They → have been।' },
+  { t:'simple-past', q:'I _____ him yesterday.', o:['meet','meets','met','meeting'], a:2, exp:'yesterday → V2 (met)।' },
+  { t:'simple-past', q:'Did you _____ to school?', o:['went','go','going','gone'], a:1, exp:'Did के साथ हमेशा V1 (go)।' },
+  { t:'simple-past', q:'She did not _____ the movie.', o:['watch','watched','watches','watching'], a:0, exp:'did not + V1 (watch)।' },
+  { t:'simple-past', q:'They _____ a house last year.', o:['buy','bought','buys','buying'], a:1, exp:'last year → V2 (bought)।' },
+  { t:'past-continuous', q:'I _____ sleeping at 10 PM.', o:['were','was','am','is'], a:1, exp:'I → was।' },
+  { t:'past-continuous', q:'They _____ playing football.', o:['was','were','are','have'], a:1, exp:'They → were।' },
+  { t:'past-continuous', q:'While I was _____, he called.', o:['cook','cooked','cooking','cooks'], a:2, exp:'While के बाद जारी कार्य (cooking)।' },
+  { t:'past-continuous', q:'What _____ you doing?', o:['was','were','did','are'], a:1, exp:'You → were।' },
+  { t:'past-perfect', q:'The train had _____ before I reached.', o:['leave','left','leaving','leaves'], a:1, exp:'had + V3 (left)।' },
+  { t:'past-perfect', q:'Had you _____ that movie before?', o:['see','saw','seen','seeing'], a:2, exp:'see की V3 फॉर्म seen।' },
+  { t:'past-perfect', q:'She _____ already eaten.', o:['has','have','had','was'], a:2, exp:'Past Perfect → had।' },
+  { t:'past-perfect', q:'He had not _____ me.', o:['tell','told','telling','tells'], a:1, exp:'tell → told (V3)।' },
+  { t:'past-perfect-continuous', q:'I had been _____ for 2 hours.', o:['study','studied','studying','studies'], a:2, exp:'had been + V-ing।' },
+  { t:'past-perfect-continuous', q:'She had been living there _____ 2018.', o:['for','since','from','by'], a:1, exp:'2018 निश्चित वर्ष → since।' },
+  { t:'simple-future', q:'I will _____ you tomorrow.', o:['call','calls','called','calling'], a:0, exp:'will + V1।' },
+  { t:'simple-future', q:'They will not _____ today.', o:['comes','came','come','coming'], a:2, exp:'will not + V1।' },
+  { t:'future-continuous', q:'I will be _____ tomorrow at 5 PM.', o:['travel','traveled','traveling','travels'], a:2, exp:'will be + V-ing।' },
+  { t:'future-continuous', q:'She will _____ cooking dinner.', o:['be','been','being','is'], a:0, exp:'Future Continuous → will be।' },
+  { t:'future-perfect', q:'I will have _____ my work by 5 PM.', o:['finish','finished','finishing','finishes'], a:1, exp:'will have + V3।' },
+  { t:'future-perfect', q:'She will _____ reached home.', o:['has','have','had','be'], a:1, exp:'will के साथ कभी has नहीं आता।' },
+  { t:'future-perfect-continuous', q:'I will have been _____ here for 3 years.', o:['work','worked','working','works'], a:2, exp:'will have been + V-ing।' },
+  { t:'future-perfect-continuous', q:'They will have been playing _____ morning.', o:['for','since','at','on'], a:1, exp:'morning निश्चित समय → since।' },
+];
+
+DATA.TRANS_EH = [
+  { t:'simple-present', d:'Beginner', en:'She writes a letter.', hi:['वह एक पत्र लिखती है','वह पत्र लिखती है'], hint:'ती है', st:'She + V1(s) + O' },
+  { t:'simple-present', d:'Beginner', en:'I play cricket.', hi:['मैं क्रिकेट खेलता हूँ','मैं क्रिकेट खेलती हूँ'], hint:'ता हूँ', st:'I + V1 + O' },
+  { t:'present-continuous', d:'Beginner', en:'I am reading a book.', hi:['मैं एक किताब पढ़ रहा हूँ','मैं किताब पढ़ रहा हूँ'], hint:'पढ़ रहा हूँ', st:'I + am + V-ing + O' },
+  { t:'present-perfect', d:'Beginner', en:'We have finished our homework.', hi:['हमने अपना होमवर्क पूरा कर लिया है','हम अपना होमवर्क पूरा कर चुके हैं'], hint:'पूरा कर लिया है', st:'We + have + V3 + O' },
+  { t:'present-perfect-continuous', d:'Intermediate', en:'She has been studying for 3 hours.', hi:['वह 3 घंटे से पढ़ रही है','वह तीन घंटे से पढ़ रही है'], hint:'3 घंटे से', st:'She + has been + V-ing + for 3 hours' },
+  { t:'simple-past', d:'Beginner', en:'He visited the park yesterday.', hi:['वह कल पार्क गया','वह कल पार्क गया था'], hint:'कल गया', st:'He + V2 + O + yesterday' },
+  { t:'past-continuous', d:'Beginner', en:'They were playing football at 5 PM.', hi:['वे शाम 5 बजे फुटबॉल खेल रहे थे','वे 5 बजे फुटबॉल खेल रहे थे'], hint:'खेल रहे थे', st:'They + were + V-ing + O' },
+  { t:'past-perfect', d:'Intermediate', en:'She had left before I arrived.', hi:['मेरे पहुँचने से पहले वह जा चुकी थी','मेरे पहुंचने से पहले वह जा चुकी थी'], hint:'पहुँचने से पहले', st:'She + had + V3 + before + S + V2' },
+  { t:'past-perfect-continuous', d:'Intermediate', en:'They had been waiting for 2 hours.', hi:['वे 2 घंटे से प्रतीक्षा कर रहे थे','वे दो घंटे से इंतजार कर रहे थे'], hint:'2 घंटे से...रहे थे', st:'They + had been + V-ing + for 2 hours' },
+  { t:'simple-future', d:'Beginner', en:'We will go to the market tomorrow.', hi:['हम कल बाजार जाएंगे','हम कल बाज़ार जाएंगे'], hint:'जाएंगे', st:'We + will + V1 + O' },
+  { t:'future-continuous', d:'Intermediate', en:'She will be reading a book at 9 PM.', hi:['वह रात 9 बजे एक किताब पढ़ रही होगी','वह 9 बजे किताब पढ़ रही होगी'], hint:'पढ़ रही होगी', st:'She + will be + V-ing + O' },
+  { t:'future-perfect', d:'Advanced', en:'They will have finished the project by next week.', hi:['वे अगले सप्ताह तक प्रोजेक्ट पूरा कर चुके होंगे'], hint:'पूरा कर चुके होंगे', st:'They + will have + V3 + O' },
+  { t:'future-perfect-continuous', d:'Advanced', en:'He will have been working for 5 hours by evening.', hi:['वह शाम तक 5 घंटे से काम कर रहा होगा'], hint:'5 घंटे से काम कर रहा होगा', st:'He + will have been + V-ing + Time' },
+];
+DATA.TRANS_HE = DATA.TRANS_EH.map(x => ({ t:x.t, d:x.d, hi:x.hi[0] + '।', en:x.en, exp:`${x.st}` }));
+
+DATA.CORRECTIONS = [
+  ['She go to school.','She goes to school.','He/She/It के साथ (+) में s/es लगता है।'],
+  ['He does not plays cricket.','He does not play cricket.','does के बाद हमेशा V1 (play)।'],
+  ['I did not went there.','I did not go there.','did not के बाद हमेशा V1 (go)।'],
+  ['She cans sing well.','She can sing well.','Modal verb "can" में s नहीं लगता।'],
+  ['He is an university student.','He is a university student.','university = "यूनिवर्सिटी" (व्यंजन ध्वनि) → a।'],
+  ['He is a honest man.','He is an honest man.','honest = "ऑनेस्ट" (स्वर ध्वनि) → an।'],
+  ['She is good in English.','She is good at English.','सही प्रयोग: good at।'],
+  ['Despite of the rain, we went out.','Despite the rain, we went out.','Despite के बाद "of" नहीं लगता।'],
+  ['We discussed about the project.','We discussed the project.','discuss के बाद about नहीं आता।'],
+  ['I will has finished by 5 PM.','I will have finished by 5 PM.','will के बाद कभी has नहीं आता।'],
+  ['They was playing cricket.','They were playing cricket.','They बहुवचन → were।'],
+  ['The problem can solved by her.','The problem can be solved by her.','Modal Passive में "be + V3"।'],
+];
+
+DATA.ROADMAP = [
+  { level:'Level 1 — Beginner', color:'emerald', doNow:'Start with Pronouns, Sentence Builder, Articles/Prepositions, and the 3 Simple Tenses.', skipNow:'Hold off on Perfect Continuous, Passive Voice, and Mixed Timed Tests for now.',
+    steps:[['r1_1','Subject & Object Pronouns',`openFoundation('pronouns')`],['r1_2','Articles (A, An, The)',`openAP('articles')`],['r1_3','Simple Present Tense',`openTense('simple-present')`],['r1_4','Simple Past Tense',`openTense('simple-past')`],['r1_5','Simple Future Tense',`openTense('simple-future')`],['r1_6','Top Verb Forms',`navigate('verbs')`]] },
+  { level:'Level 2 — Elementary', color:'indigo', doNow:'Master all 19 Helping Verbs, Modal Verbs (can, could, should, must), Continuous Tenses, and Spelling Rules.', skipNow:'Finish individual tense quizzes before trying the full timed test.',
+    steps:[['r2_1','19 Primary Helping Verbs',`navigate('helping-verbs')`],['r2_2','Modal Verbs & Modern Helpers',`navigate('modals')`],['r2_3','Prepositions (At, In, On)',`openAP('prepositions')`],['r2_4','Present Continuous',`openTense('present-continuous')`],['r2_5','Past Continuous',`openTense('past-continuous')`],['r2_6','Spelling & Plural Rules',`openFoundation('spelling')`]] },
+  { level:'Level 3 — Intermediate', color:'amber', doNow:'Conquer Perfect & Perfect Continuous Tenses, Active vs Passive Voice, and Linking Words.', skipNow:'Read every Hindi rule explanation when you miss a question.',
+    steps:[['r3_1','Present Perfect',`openTense('present-perfect')`],['r3_2','Past Perfect',`openTense('past-perfect')`],['r3_3','Since vs For Guide',`openFoundation('since-for')`],['r3_4','Active & Passive Voice',`navigate('voice')`],['r3_5','Linking Words & Connectors',`navigate('linking')`],['r3_6','E → H / H → E Translation',`navigate('trans-eh')`]] },
+  { level:'Level 4 — Fluency & Mastery', color:'rose', doNow:'Practice real Meeting Phrases, Polite Upgrades, Sentence Correction, and Timed Mixed Tests.', skipNow:'Nothing to skip — you are ready for full fluency!',
+    steps:[['r4_1','Daily & Meeting Phrases',`navigate('phrases')`],['r4_2','Polite Upgrades',`openPhrases('upgrades')`],['r4_3','Sentence Correction',`navigate('correction')`],['r4_4','Tense Identification',`navigate('identify')`],['r4_5','Mixed Timed Test',`navigate('timed-test')`]] },
+];
+
+/* ==========================================================================
+   4. ROUTER & SIDEBAR
+   ========================================================================== */
+let currentView = 'dashboard';
+let currentTenseId = 'simple-present';
+let currentTenseTab = 'theory';
+let currentFoundationTab = 'pronouns';
+let modalTab = 'guide';
+let modalFilter = 'All';
+let apTab = 'articles';
+let voiceTab = 'formulas';
+let voiceMode = 'compare';
+let linkTab = 'cards';
+let linkCat = 'All';
+let linkQuery = '';
+let phraseTab = 'library';
+let phraseCat = 'All';
+let phraseQuery = '';
+let phraseSavedOnly = false;
+let phraseFlashIdx = 0;
+let phraseFlashFlip = false;
+
+function buildSidebar() {
+  const nav = document.getElementById('navMenu');
+  const btn = (id, label, icon, badge = '') => `
+    <button onclick="navigate('${id}')" data-nav="${id}" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left font-medium text-[13px] transition hover:bg-slate-100 dark:hover:bg-slate-800">
+      <span class="flex items-center gap-2.5 truncate">${icon}<span class="truncate">${label}</span></span>
+      ${badge}
+    </button>`;
+  const hdr = (txt) => `<div class="px-3 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">${txt}</div>`;
+  const newBadge = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">NEW</span>`;
+
+  let html = '';
+  html += hdr('Learn');
+  html += btn('dashboard', 'Dashboard', ICONS.home);
+  html += btn('roadmap', 'Learning Roadmap', ICONS.map);
+  html += btn('foundation', 'Foundation Lab', ICONS.layers);
+  html += btn('helping-verbs', 'Helping Verbs', ICONS.cog);
+  html += btn('modals', 'Modal Verbs', ICONS.bolt, newBadge);
+  html += btn('articles-prep', 'Articles & Prepositions', ICONS.compass, newBadge);
+  html += btn('voice', 'Active & Passive Voice', ICONS.swap, newBadge);
+  html += btn('tenses-hub', 'All 12 Tenses', ICONS.clock);
+
+  html += hdr('Fluency');
+  html += btn('linking', 'Linking Words', ICONS.link, newBadge);
+  html += btn('phrases', 'Daily & Meeting Phrases', ICONS.chat, newBadge);
+  html += btn('verbs', 'Verb Forms & Vocab', ICONS.book);
+
+  html += hdr('Practice');
+  html += btn('trans-eh', 'E → H Translation', ICONS.globe);
+  html += btn('trans-he', 'H → E Translation', ICONS.globe);
+  html += btn('fill-blanks', 'Fill in the Blanks', ICONS.edit);
+  html += btn('correction', 'Sentence Correction', ICONS.check);
+  html += btn('identify', 'Tense Identification', ICONS.target);
+  html += btn('timed-test', 'Mixed Timed Test', ICONS.clock);
+
+  html += hdr('Insights');
+  html += btn('report', 'Progress Report', ICONS.chart);
+
+  nav.innerHTML = html;
+  highlightNav();
+  updateSidebarProgress();
+}
+
+function highlightNav() {
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    const key = b.getAttribute('data-nav');
+    const active = key === currentView || (currentView === 'tense' && key === 'tenses-hub');
+    b.classList.toggle('bg-indigo-50', active);
+    b.classList.toggle('dark:bg-indigo-950/60', active);
+    b.classList.toggle('text-indigo-700', active);
+    b.classList.toggle('dark:text-indigo-300', active);
+    b.classList.toggle('font-bold', active);
+  });
+}
+
+function getOverallProgress() {
+  const tPart = (state.completedTenses.length / 12) * 50;
+  const vPart = (Math.min(state.masteredVerbs.length, DATA.VERBS.length) / DATA.VERBS.length) * 20;
+  const pPart = (Math.min(state.savedPhrases.length, 20) / 20) * 15;
+  const qPart = (Math.min(state.totalCorrect, 40) / 40) * 15;
+  return Math.round(tPart + vPart + pPart + qPart);
+}
+function getUserLevel() {
+  const p = getOverallProgress();
+  if (p >= 75) return 'Advanced';
+  if (p >= 50) return 'Intermediate';
+  if (p >= 25) return 'Elementary';
+  return 'Beginner';
+}
+function updateSidebarProgress() {
+  const p = getOverallProgress();
+  const bar = document.getElementById('sidebarProgressBar');
+  const txt = document.getElementById('sidebarProgressText');
+  if (bar) bar.style.width = `${p}%`;
+  if (txt) txt.textContent = `${p}%`;
+}
+
+function navigate(view) { currentView = view; closeSidebar(); highlightNav(); renderView(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function openTense(id, tab = 'theory') { currentTenseId = id; currentTenseTab = tab; currentView = 'tense'; closeSidebar(); highlightNav(); renderView(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function openFoundation(tab) { currentFoundationTab = tab; navigate('foundation'); }
+function openAP(tab) { apTab = tab; navigate('articles-prep'); }
+function openPhrases(tab) { phraseTab = tab; navigate('phrases'); }
+function closeSidebar() { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebarOverlay').classList.add('hidden'); }
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('-translate-x-full');
+  document.getElementById('sidebarOverlay').classList.remove('hidden');
+});
+
+/* ==========================================================================
+   5. REUSABLE QUIZ ENGINE
+   ========================================================================== */
+const quizState = {};
+function renderQuizBox(key, questions, scoreField, onDone) {
+  if (!quizState[key]) quizState[key] = { idx:0, ans:{}, score:0 };
+  const qs = quizState[key];
+  if (qs.idx >= questions.length) qs.idx = 0;
+  const q = questions[qs.idx];
+  const chosen = qs.ans[qs.idx];
+  return `
+    <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+        <span>Question ${qs.idx + 1} of ${questions.length}</span>
+        <span class="text-emerald-600 dark:text-emerald-400">Score: ${qs.score} / ${questions.length}</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div class="h-full bg-indigo-600 transition-all" style="width:${((qs.idx+1)/questions.length)*100}%"></div>
+      </div>
+      <h3 class="text-base sm:text-lg font-bold">${q.q}</h3>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        ${q.o.map((opt, i) => {
+          let cls = 'border-slate-200 dark:border-slate-800 hover:border-indigo-400';
+          if (chosen !== undefined) {
+            if (i === q.a) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200';
+            else if (i === chosen) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200';
+          }
+          return `<button ${chosen !== undefined ? 'disabled' : ''} onclick="answerQuiz('${key}',${i},'${scoreField}',${questions.length})" class="p-3 rounded-xl border-2 text-left text-sm font-semibold transition ${cls}">${['A','B','C','D'][i]}. ${opt}</button>`;
+        }).join('')}
+      </div>
+      ${chosen !== undefined ? `<div class="p-4 rounded-xl text-sm ${chosen===q.a ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800'}">
+        <div class="font-bold">${chosen===q.a ? 'Correct!' : 'Incorrect — Correct Answer: ' + q.o[q.a]}</div>
+        <div class="hi-text text-xs sm:text-sm mt-1 text-slate-700 dark:text-slate-300">${q.exp}</div>
+      </div>` : ''}
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button onclick="stepQuiz('${key}',-1,${questions.length})" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Previous</button>
+        <div class="flex gap-2">
+          <button onclick="resetQuiz('${key}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Restart</button>
+          <button onclick="stepQuiz('${key}',1,${questions.length})" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Next Question</button>
+        </div>
+      </div>
+    </div>`;
+}
+function getQuizList(key) {
+  if (key === 'modal') return DATA.MODAL_QUIZ;
+  if (key === 'ap') return DATA.AP_QUIZ;
+  if (key === 'voice') return DATA.VOICE_QUIZ;
+  if (key === 'linking') return DATA.LINKING_QUIZ;
+  if (key.startsWith('tense:')) return DATA.MCQS.filter(q => q.t === key.slice(6));
+  return DATA.MCQS;
+}
+function answerQuiz(key, chosen, scoreField, len) {
+  const qs = quizState[key];
+  const list = getQuizList(key);
+  const q = list[qs.idx];
+  qs.ans[qs.idx] = chosen;
+  if (chosen === q.a) { qs.score++; state.totalCorrect++; if (state[scoreField] !== undefined) state[scoreField]++; }
+  else state.totalWrong++;
+  if (key.startsWith('tense:')) {
+    const tid = key.slice(6);
+    const pct = Math.round((qs.score / len) * 100);
+    if (!state.tenseScores[tid] || pct > state.tenseScores[tid].best) state.tenseScores[tid] = { best: pct };
+  }
+  saveState(); renderView();
+}
+function stepQuiz(key, dir, len) { quizState[key].idx = (quizState[key].idx + dir + len) % len; renderView(); }
+function resetQuiz(key) { quizState[key] = { idx:0, ans:{}, score:0 }; renderView(); }
+
+/* ==========================================================================
+   6. VIEW RENDERERS
+   ========================================================================== */
+function renderView() {
+  const el = document.getElementById('appView');
+  el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in');
+  switch (currentView) {
+    case 'dashboard': return renderDashboard(el);
+    case 'roadmap': return renderRoadmap(el);
+    case 'foundation': return renderFoundation(el);
+    case 'helping-verbs': return renderHelpingVerbs(el);
+    case 'modals': return renderModals(el);
+    case 'articles-prep': return renderArticlesPrep(el);
+    case 'voice': return renderVoice(el);
+    case 'tenses-hub': return renderTensesHub(el);
+    case 'tense': return renderTenseChapter(el);
+    case 'linking': return renderLinking(el);
+    case 'phrases': return renderPhrases(el);
+    case 'verbs': return renderVerbs(el);
+    case 'trans-eh': return renderTransEH(el);
+    case 'trans-he': return renderTransHE(el);
+    case 'fill-blanks': return renderFillBlanks(el);
+    case 'correction': return renderCorrection(el);
+    case 'identify': return renderIdentify(el);
+    case 'timed-test': return renderTimedTest(el);
+    case 'report': return renderReport(el);
+  }
+}
+
+// --- DASHBOARD ---
+function renderDashboard(el) {
+  const pct = getOverallProgress();
+  const lvl = getUserLevel();
+  const totalQ = state.totalCorrect + state.totalWrong;
+  const acc = totalQ ? Math.round((state.totalCorrect / totalQ) * 100) : 0;
+  const nextT = DATA.TENSES.find(t => !state.completedTenses.includes(t.id)) || DATA.TENSES[0];
+
+  el.innerHTML = `<div class="space-y-6">
+    <div class="bg-gradient-to-r from-indigo-600 to-emerald-600 rounded-2xl p-6 text-white shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="pill bg-white/20 text-white">${lvl} Level</span>
+            <button onclick="state.freeMode=!state.freeMode;saveState();renderView();" class="pill bg-white/15 hover:bg-white/25 text-white cursor-pointer transition">${state.freeMode ? 'Free Mode: ON' : 'Guided Mode: ON'}</button>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome back to TenseGuru</h2>
+          <p class="text-indigo-50 text-sm mt-1">Master English grammar, tenses, modals, connectors, and real meeting fluency — explained clearly for Hindi speakers.</p>
+        </div>
+        <button onclick="openTense('${nextT.id}')" class="shrink-0 px-5 py-3 rounded-xl bg-white text-indigo-700 font-bold text-sm shadow hover:bg-indigo-50 transition">
+          Continue: ${nextT.name} →
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      ${[
+        ['Overall Progress', pct + '%', 'text-indigo-600 dark:text-indigo-400'],
+        ['Completed Tenses', `${state.completedTenses.length}/12`, 'text-emerald-600 dark:text-emerald-400'],
+        ['Quiz Accuracy', acc + '%', 'text-amber-600 dark:text-amber-400'],
+        ['Daily Streak', state.streak + ' Days', 'text-rose-500'],
+        ['Verbs Learned', `${state.masteredVerbs.length}/${DATA.VERBS.length}`, 'text-indigo-600 dark:text-indigo-400'],
+        ['Saved Phrases', `${state.savedPhrases.length}/${DATA.PHRASES.length}`, 'text-emerald-600 dark:text-emerald-400'],
+      ].map(([l,v,c]) => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${l}</div>
+        <div class="text-xl font-extrabold mt-1 ${c}">${v}</div>
+      </div>`).join('')}
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold mb-3">Quick Access Modules</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        ${[
+          ['roadmap','Learning Roadmap','0 to Advanced Path','bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'],
+          ['modals','Modal Verbs','Can, Could, Should, Must','bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'],
+          ['articles-prep','Articles & Prep','A/An/The & At/In/On','bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'],
+          ['voice','Active & Passive','12-Tense Master Chart','bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300'],
+          ['linking','Linking Words',`${DATA.LINKING_WORDS.length} Connectors`,'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'],
+          ['phrases','Meeting Phrases',`${DATA.PHRASES.length} Real Phrases`,'bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'],
+          ['tenses-hub','All 12 Tenses','Full Curriculum','bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'],
+          ['helping-verbs','Helping Verbs','19 Core Verbs','bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'],
+          ['verbs','Verb Forms',`${DATA.VERBS.length} V1-V2-V3`,'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'],
+          ['timed-test','Mixed Timed Test','Full Exam Mode','bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'],
+        ].map(([v,t,s,cls]) => `<button onclick="navigate('${v}')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-left shadow-sm transition hover:-translate-y-0.5">
+          <div class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold mb-2 ${cls}">Open</div>
+          <div class="font-bold text-sm">${t}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${s}</div>
+        </button>`).join('')}
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold text-sm mb-3">Tense Group Progress</h3>
+        <div class="h-52 flex items-center justify-center"><canvas id="dashChart"></canvas></div>
+        <div id="dashChartFallback" class="hidden space-y-2 text-xs"></div>
+      </div>
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold text-sm mb-3">4 Core Tense Aspect Rules</h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>Simple Tenses:</b> General facts, habits, routines, or completed actions.</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>Continuous Tenses:</b> Ongoing actions in progress at a specific time.</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>Perfect Tenses:</b> Actions completed before or connected to a point in time.</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>Perfect Continuous:</b> Actions started earlier and continuing up to a point (since/for).</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  drawGroupChart('dashChart', 'dashChartFallback');
+}
+
+function drawGroupChart(canvasId, fallbackId) {
+  const counts = ['Present','Past','Future'].map(g => DATA.TENSES.filter(t => t.group === g && state.completedTenses.includes(t.id)).length);
+  const canvas = document.getElementById(canvasId);
+  const fb = document.getElementById(fallbackId);
+  if (typeof Chart === 'undefined' || !canvas) {
+    if (canvas) canvas.classList.add('hidden');
+    if (fb) {
+      fb.classList.remove('hidden');
+      fb.innerHTML = ['Present','Past','Future'].map((g,i) => `<div><div class="flex justify-between mb-1"><span>${g}</span><b>${counts[i]}/4</b></div><div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-indigo-600 rounded-full" style="width:${(counts[i]/4)*100}%"></div></div></div>`).join('');
+    }
+    return;
+  }
+  try {
+    const dark = state.theme === 'dark';
+    new Chart(canvas, {
+      type: 'bar',
+      data: { labels: ['Present (4)', 'Past (4)', 'Future (4)'], datasets: [{ data: counts, backgroundColor: ['#4f46e5','#059669','#d97706'], borderRadius: 8 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero:true, max:4, ticks:{ stepSize:1, color:dark?'#cbd5e1':'#475569' } }, x: { ticks:{ color:dark?'#cbd5e1':'#475569' } } } }
+    });
+  } catch (e) {}
+}
+
+// --- ROADMAP ---
+function renderRoadmap(el) {
+  el.innerHTML = `<div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div><h2 class="text-2xl font-extrabold">Learning Roadmap (0 to Advanced)</h2><p class="text-sm text-slate-500 dark:text-slate-400">Step-by-step path showing what to learn first and what to skip for later.</p></div>
+      <button onclick="state.freeMode=!state.freeMode;saveState();renderView();" class="px-4 py-2 rounded-xl text-xs font-bold ${state.freeMode ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}">${state.freeMode ? 'Free Mode: ON' : 'Guided Mode: ON'}</button>
+    </div>
+    ${DATA.ROADMAP.map(lvl => `<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <h3 class="text-lg font-extrabold text-${lvl.color}-600 dark:text-${lvl.color}-400">${lvl.level}</h3>
+      <div class="grid md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900"><b>Focus Now:</b> ${lvl.doNow}</div>
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900"><b>Skip for Later:</b> ${lvl.skipNow}</div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        ${lvl.steps.map(([id, title, action]) => {
+          const done = state.completedRoadmap.includes(id);
+          return `<div class="p-3 rounded-xl border ${done ? 'border-emerald-400 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800'} flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold"><input type="checkbox" ${done?'checked':''} onchange="toggleRoadmap('${id}')" class="accent-emerald-600 w-4 h-4"/><span>${title}</span></label>
+            <button onclick="${action}" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">Open</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+function toggleRoadmap(id) {
+  if (state.completedRoadmap.includes(id)) state.completedRoadmap = state.completedRoadmap.filter(x => x !== id);
+  else state.completedRoadmap.push(id);
+  saveState(); renderView();
+}
+
+// --- FOUNDATION LAB ---
+function renderFoundation(el) {
+  const tabs = [['pronouns','Pronouns'],['wh','WH-Words'],['spelling','Spelling & Plurals'],['since-for','Since vs For'],['builder','Sentence Builder']];
+  let body = '';
+  if (currentFoundationTab === 'pronouns') {
+    body = `<div class="space-y-5">
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Pronoun</th><th class="p-3">Person / Number</th><th class="p-3">Hindi Meaning</th><th class="p-3">Verb Rule</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.SUBJECT_PRONOUNS.map(r => `<tr><td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${r.p}</td><td class="p-3 text-xs">${r.person}<br><span class="text-slate-500">${r.num}</span></td><td class="p-3 hi-text font-semibold">${r.hi}</td><td class="p-3 text-xs">${r.rule}</td></tr>`).join('')}</tbody></table>
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Subject → Object Pronouns</div>
+        <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Subject</th><th class="p-3">Object</th><th class="p-3">Example</th><th class="p-3">Hindi</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.SUBJ_OBJ_PAIRS.map(r => `<tr><td class="p-3 font-mono font-bold">${r[0]}</td><td class="p-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">${r[1]}</td><td class="p-3">${r[2]}</td><td class="p-3 hi-text text-xs text-slate-600 dark:text-slate-300">${r[3]}</td></tr>`).join('')}</tbody></table>
+      </div>
+    </div>`;
+  } else if (currentFoundationTab === 'wh') {
+    body = `<div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">WH Word</th><th class="p-3">Hindi Meaning</th><th class="p-3">English Example</th><th class="p-3">Hindi Translation</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.WH_WORDS.map(w => `<tr><td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${w.w}</td><td class="p-3 hi-text font-semibold">${w.hi}</td><td class="p-3">${w.ex}</td><td class="p-3 hi-text text-xs text-slate-500">${w.hiEx}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else if (currentFoundationTab === 'spelling') {
+    body = `<div class="space-y-5">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
+        <h3 class="font-bold">Verb Spelling Rules (-s, -es, -ies, -ing, -ed)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+          <li><b>Add -s:</b> Most verbs (play → plays, read → reads).</li>
+          <li><b>Add -es:</b> Ends with s, sh, ch, x, o, z (go → goes, watch → watches, wash → washes).</li>
+          <li><b>y → -ies:</b> Consonant + y (study → studies, cry → cries). Vowel + y keeps y (play → plays).</li>
+          <li><b>-ing:</b> Drop silent e (write → writing). Double final consonant in CVC words (run → running, sit → sitting).</li>
+          <li><b>-ed:</b> Add -ed (work → worked). Drop -e (love → loved). Consonant + y → -ied (try → tried).</li>
+        </ul>
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Plural Noun Spelling Rules</div>
+        <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Rule</th><th class="p-3">Condition</th><th class="p-3">Examples</th><th class="p-3">Hindi Note</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.PLURAL_RULES.map(r => `<tr><td class="p-3 font-bold text-indigo-600 dark:text-indigo-400">${r.rule}</td><td class="p-3 text-xs">${r.cond}</td><td class="p-3 font-mono text-xs">${r.ex}</td><td class="p-3 hi-text text-xs">${r.note}</td></tr>`).join('')}</tbody></table>
+      </div>
+    </div>`;
+  } else if (currentFoundationTab === 'since-for') {
+    body = `<div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-indigo-200 dark:border-indigo-900"><h3 class="font-bold text-indigo-600 dark:text-indigo-400 mb-3">SINCE (Exact Point of Time)</h3><div class="space-y-2 text-sm">${DATA.SINCE_FOR.filter(x=>x[0]==='since').map(x=>`<div class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span class="font-mono font-semibold">${x[1]}</span><span class="hi-text text-xs text-slate-500">${x[2]}</span></div>`).join('')}</div></div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900"><h3 class="font-bold text-emerald-600 dark:text-emerald-400 mb-3">FOR (Duration / Length of Time)</h3><div class="space-y-2 text-sm">${DATA.SINCE_FOR.filter(x=>x[0]==='for').map(x=>`<div class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1"><span class="font-mono font-semibold">${x[1]}</span><span class="hi-text text-xs text-slate-500">${x[2]}</span></div>`).join('')}</div></div>
+    </div>`;
+  } else {
+    body = `<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <h3 class="font-bold">Interactive Sentence Builder</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <select id="bSubj" onchange="updateBuilder()" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">${['I','We','You','They','He','She','It'].map(s=>`<option>${s}</option>`).join('')}</select>
+        <select id="bTense" onchange="updateBuilder()" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">${DATA.TENSES.map(t=>`<option value="${t.id}">${t.num}. ${t.name}</option>`).join('')}</select>
+        <select id="bType" onchange="updateBuilder()" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"><option value="pos">Positive (+)</option><option value="neg">Negative (-)</option><option value="q">Question (?)</option></select>
+        <select id="bVerb" onchange="updateBuilder()" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">${['play','go','eat','read','write','work','learn','cook'].map(v=>`<option>${v}</option>`).join('')}</select>
+      </div>
+      <div id="builderOut" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></div>
+    </div>`;
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Foundation Lab</h2>
+    <div class="flex flex-wrap gap-2">${tabs.map(([id,l])=>`<button onclick="openFoundation('${id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${currentFoundationTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+  </div>`;
+  if (currentFoundationTab === 'builder') updateBuilder();
+}
+function updateBuilder() {
+  const s = document.getElementById('bSubj')?.value || 'He';
+  const tid = document.getElementById('bTense')?.value || 'simple-present';
+  const type = document.getElementById('bType')?.value || 'pos';
+  const v = document.getElementById('bVerb')?.value || 'play';
+  const out = document.getElementById('builderOut'); if (!out) return;
+  const isSg = ['He','She','It'].includes(s);
+  const vm = { play:['plays','played','played','playing','cricket'], go:['goes','went','gone','going','to school'], eat:['eats','ate','eaten','eating','food'], read:['reads','read','read','reading','a book'], write:['writes','wrote','written','writing','a letter'], work:['works','worked','worked','working','hard'], learn:['learns','learned','learned','learning','English'], cook:['cooks','cooked','cooked','cooking','dinner'] };
+  const [vs,v2,v3,ving,obj] = vm[v];
+  const t = DATA.TENSES.find(x => x.id === tid);
+  const f = t.formulas[type==='pos'?0:type==='neg'?1:2][1];
+  let en = `${s} ${isSg?vs:v} ${obj}.`;
+  if (tid === 'simple-present') { const hv=isSg?'does':'do'; en = type==='pos'?`${s} ${isSg?vs:v} ${obj}.`:type==='neg'?`${s} ${hv} not ${v} ${obj}.`:`${hv[0].toUpperCase()+hv.slice(1)} ${s==='I'?'I':s.toLowerCase()} ${v} ${obj}?`; }
+  else if (tid === 'present-continuous') { const hv=s==='I'?'am':isSg?'is':'are'; en = type==='pos'?`${s} ${hv} ${ving} ${obj}.`:type==='neg'?`${s} ${hv} not ${ving} ${obj}.`:`${hv[0].toUpperCase()+hv.slice(1)} ${s==='I'?'I':s.toLowerCase()} ${ving} ${obj}?`; }
+  else if (tid === 'present-perfect') { const hv=isSg?'has':'have'; en = type==='pos'?`${s} ${hv} ${v3} ${obj}.`:type==='neg'?`${s} ${hv} not ${v3} ${obj}.`:`${hv[0].toUpperCase()+hv.slice(1)} ${s==='I'?'I':s.toLowerCase()} ${v3} ${obj}?`; }
+  else if (tid === 'simple-past') { en = type==='pos'?`${s} ${v2} ${obj} yesterday.`:type==='neg'?`${s} did not ${v} ${obj} yesterday.`:`Did ${s==='I'?'I':s.toLowerCase()} ${v} ${obj} yesterday?`; }
+  else if (tid === 'simple-future') { en = type==='pos'?`${s} will ${v} ${obj} tomorrow.`:type==='neg'?`${s} will not ${v} ${obj} tomorrow.`:`Will ${s==='I'?'I':s.toLowerCase()} ${v} ${obj} tomorrow?`; }
+  else if (tid === 'past-continuous') { const hv=(s==='I'||isSg)?'was':'were'; en = type==='pos'?`${s} ${hv} ${ving} ${obj}.`:type==='neg'?`${s} ${hv} not ${ving} ${obj}.`:`${hv[0].toUpperCase()+hv.slice(1)} ${s==='I'?'I':s.toLowerCase()} ${ving} ${obj}?`; }
+  else if (tid === 'past-perfect') { en = type==='pos'?`${s} had ${v3} ${obj}.`:type==='neg'?`${s} had not ${v3} ${obj}.`:`Had ${s==='I'?'I':s.toLowerCase()} ${v3} ${obj}?`; }
+  else { en = `${s} — follow formula: ${f}`; }
+  out.innerHTML = `<div class="formula-box text-indigo-600 dark:text-indigo-400 mb-2">${f}</div><div class="flex items-center gap-2"><span class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">${en}</span>${speakBtn(en)}</div>`;
+}
+
+// --- HELPING VERBS ---
+function renderHelpingVerbs(el) {
+  el.innerHTML = `<div class="space-y-6">
+    <div><h2 class="text-2xl font-extrabold">Primary Helping Verbs (19)</h2><p class="text-sm text-slate-500 dark:text-slate-400">Core auxiliary verbs with Hindi meanings, matching subjects, and common mistakes.</p></div>
+    <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Tense-to-Helping-Verb Summary</div>
+      <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Tense Group</th><th class="p-3">Helping Verbs</th><th class="p-3">Examples</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tr><td class="p-3 font-bold">Present</td><td class="p-3 font-mono text-xs">do/does, am/is/are, have/has</td><td class="p-3 text-xs">I do my work. / He has a car.</td></tr>
+        <tr><td class="p-3 font-bold">Past</td><td class="p-3 font-mono text-xs">did, was/were, had</td><td class="p-3 text-xs">I did my work. / She was happy.</td></tr>
+        <tr><td class="p-3 font-bold">Future</td><td class="p-3 font-mono text-xs">will / shall</td><td class="p-3 text-xs">I will go to school.</td></tr>
+      </tbody></table>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${DATA.HELPING_VERBS.map(h => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="flex items-center justify-between"><span class="font-mono text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${h.v}</span><span class="pill hi-text bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">${h.hi}</span></div>
+        <div class="text-xs"><b>Tense:</b> ${h.tense}</div>
+        <div class="text-xs"><b>Subjects:</b> ${h.subj}</div>
+        <div class="font-mono text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-800">${h.ex}</div>
+        <div class="text-xs text-rose-600 dark:text-rose-400 font-semibold">${h.err}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// --- MODAL VERBS (NEW) ---
+function renderModals(el) {
+  const tabs = [['guide','Modal Guide'],['formulas','Formulas (Active & Passive)'],['compare','Comparisons'],['quiz','Practice Quiz']];
+  let body = '';
+  if (modalTab === 'guide') {
+    const list = modalFilter === 'All' ? DATA.MODALS : DATA.MODALS.filter(m => m.cat === modalFilter);
+    body = `<div class="space-y-4">
+      <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs sm:text-sm">
+        <b>Key Modal Rules:</b> Pure modals are ALWAYS followed by <b>V1 (base form)</b> — never add 's', 'es', 'ed', or 'to' (✅ She can sing | ❌ She cans sing / She can to sing). Perfect modals take <b>have + V3</b>.
+      </div>
+      <div class="flex flex-wrap gap-2">${['All','Core','Semi','Perfect'].map(c => `<button onclick="modalFilter='${c}';renderView();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${modalFilter===c?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${c==='All'?'All Modals':c==='Semi'?'Semi-Modals & Modern':c==='Perfect'?'Perfect / Past Modals':'Core Modals (12)'}</button>`).join('')}</div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${list.map(m => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-lg font-extrabold text-indigo-600 dark:text-indigo-400">${m.v}</span><span class="pill hi-text bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">${m.hi}</span></div>
+          <div class="text-xs text-slate-500 dark:text-slate-400"><b>Uses:</b> ${m.uses}</div>
+          <div class="space-y-1.5">${m.ex.map(([en,hi])=>`<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs"><div class="font-semibold flex items-center justify-between gap-2"><span>${en}</span>${speakBtn(en)}</div><div class="hi-text text-slate-500 dark:text-slate-400">${hi}</div></div>`).join('')}</div>
+          <div class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">${m.err}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (modalTab === 'formulas') {
+    body = `<div class="space-y-5">
+      <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 text-xs sm:text-sm">
+        <b>Worked Example:</b> Active: <code>She can solve the problem.</code> → Passive: <code>The problem can be solved by her.</code><br>
+        Q-I: <code>Can she solve the problem?</code> → <code>Can the problem be solved by her?</code> | Q-II: <code>Why can she solve the problem?</code> → <code>Why can the problem be solved by her?</code>
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Active Voice Modal Formulas</div>
+        <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Modal</th><th class="p-3">Positive / Negative</th><th class="p-3">Question I (Yes/No)</th><th class="p-3">Question II (WH)</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">${DATA.MODAL_FORMULAS_ACTIVE.map(r=>`<tr><td class="p-3 font-bold text-indigo-600 dark:text-indigo-400 font-sans">${r[0]}</td><td class="p-3">${r[1]}</td><td class="p-3">${r[2]}</td><td class="p-3">${r[3]}</td></tr>`).join('')}</tbody></table>
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Passive Voice Modal Formulas</div>
+        <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Modal</th><th class="p-3">Passive Statement</th><th class="p-3">Question I</th><th class="p-3">Question II (WH)</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">${DATA.MODAL_FORMULAS_PASSIVE.map(r=>`<tr><td class="p-3 font-bold text-emerald-600 dark:text-emerald-400 font-sans">${r[0]}</td><td class="p-3">${r[1]}</td><td class="p-3">${r[2]}</td><td class="p-3">${r[3]}</td></tr>`).join('')}</tbody></table>
+      </div>
+    </div>`;
+  } else if (modalTab === 'compare') {
+    const comps = [
+      ['Can vs Could','Can = वर्तमान क्षमता/दोस्ताना अनुमति। Could = भूतकाल की क्षमता या विनम्र निवेदन (Could you help me?)।'],
+      ['May vs Might','May = ज़्यादा संभावना (~50%) या औपचारिक अनुमति। Might = कम संभावना (~20%)।'],
+      ['Should vs Must vs Ought to','Should = हल्की सलाह। Ought to = नैतिक कर्तव्य। Must = अनिवार्य नियम/ज़रूरी काम।'],
+      ['Will vs Would','Will = भविष्य का पक्का काम। Would = विनम्र निवेदन, काल्पनिक बात, या पुरानी आदत।'],
+      ['Must vs Have to','Must = खुद का फैसला या सख्त नियम। Have to = बाहरी मजबूरी या ऑफिस नियम।'],
+      ['Should vs Should have','Should = अभी करना चाहिए (V1)। Should have = पहले करना चाहिए था (V3)।'],
+    ];
+    body = `<div class="grid md:grid-cols-2 gap-4">${comps.map(([t,d])=>`<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800"><h3 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">${t}</h3><p class="hi-text text-sm text-slate-600 dark:text-slate-300">${d}</p></div>`).join('')}</div>`;
+  } else {
+    body = renderQuizBox('modal', DATA.MODAL_QUIZ, 'modalScore');
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Modal Verbs & Modern Helping Verbs</h2>
+    <div class="flex flex-wrap gap-2">${tabs.map(([id,l])=>`<button onclick="modalTab='${id}';renderView();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${modalTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+  </div>`;
+}
+
+// --- ARTICLES & PREPOSITIONS (NEW) ---
+function renderArticlesPrep(el) {
+  const tabs = [['articles','Articles (A, An, The)'],['prepositions','Prepositions (At, In, On + More)'],['traps','Common Traps'],['quiz','Practice Quiz']];
+  let body = '';
+  if (apTab === 'articles') {
+    body = `<div class="space-y-5">
+      <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 text-sm">
+        <b>Golden Sound Rule:</b> Choose <b>A</b> vs <b>An</b> by the <b>opening sound</b> (स्वर ध्वनि vs व्यंजन ध्वनि), NOT just the first letter!
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Article</th><th class="p-3">Sound Type</th><th class="p-3">Examples</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.ARTICLES_SOUND.map(r=>`<tr><td class="p-3 font-mono font-extrabold text-lg text-indigo-600 dark:text-indigo-400">${r[0]}</td><td class="p-3 font-semibold">${r[1]}</td><td class="p-3 font-mono text-xs">${r[2]}</td></tr>`).join('')}</tbody></table>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold text-emerald-600 dark:text-emerald-400">When to Use "THE"</h3><ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm hi-text"><li>विशिष्ट या पहले बताई जा चुकी चीज़ (I bought a pen. The pen is blue.)</li><li>दुनिया की अद्वितीय चीज़ें (the sun, the moon, the sky)</li><li>नदियाँ, सागर, पर्वत श्रृंखला, अखबार (the Ganga, the Himalayas, the Hindu)</li><li>Superlatives & Ordinals (the best, the first)</li><li>वाद्य यंत्र (the guitar), दिशाएं (the east), Plural देश (the USA, the UK)</li></ul></div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold text-rose-600 dark:text-rose-400">Zero Article (No Article)</h3><ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm hi-text"><li>व्यक्तियों, शहरों, सामान्य देशों के नाम (India, Pune, Rahul)</li><li>भाषाएँ और खेल (English, Hindi, cricket)</li><li>सामान्य भोजन (breakfast, lunch, dinner)</li><li>सामान्य रूप से uncountable चीज़ें (Water is essential.)</li></ul></div>
+      </div>
+    </div>`;
+  } else if (apTab === 'prepositions') {
+    body = `<div class="space-y-5">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold text-sm mb-3 text-center">Visual IN / ON / AT Pyramid</h3>
+        <div class="max-w-lg mx-auto space-y-2 text-center text-white font-bold text-xs sm:text-sm">
+          <div class="mx-auto w-2/3 sm:w-1/2 p-3 rounded-xl bg-rose-500">AT — Exact Time / Point / Address (at 7 PM, at the door)</div>
+          <div class="mx-auto w-5/6 sm:w-3/4 p-3 rounded-xl bg-amber-500">ON — Days / Dates / Surfaces / Bus-Train (on Monday, on the table)</div>
+          <div class="w-full p-3 rounded-xl bg-indigo-600">IN — Months / Years / Seasons / Enclosed Spaces (in 2026, in Pune, in the car)</div>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold">TIME Prepositions</h3><p><b>IN:</b> centuries, years, months, seasons, morning/afternoon/evening</p><p><b>ON:</b> days, dates, festivals, Monday morning</p><p><b>AT:</b> clock time (at 7 PM), noon, midnight, night, sunrise</p><p class="text-rose-600 font-semibold">No preposition before: today, tomorrow, yesterday, every day, next week, last night.</p></div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold">PLACE Prepositions</h3><p><b>IN:</b> countries, cities, rooms, cars/taxis, books</p><p><b>ON:</b> surfaces, walls, floors, roads, bus/train/flight/bike, TV/screens</p><p><b>AT:</b> exact address, bus stop, station, desk, events (at a meeting), at home/work</p></div>
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Pair</th><th class="p-3">Rule & Example (Hindi)</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+          <tr><td class="p-3 font-bold">Between vs Among</td><td class="p-3 hi-text">दो के बीच: between | दो से ज़्यादा के बीच: among</td></tr>
+          <tr><td class="p-3 font-bold">In vs Into</td><td class="p-3 hi-text">अंदर स्थिर: in | बाहर से अंदर गति: into (jumped into the pool)</td></tr>
+          <tr><td class="p-3 font-bold">By vs Until</td><td class="p-3 hi-text">Deadline (तक): by Friday | लगातार समय तक: until Friday</td></tr>
+          <tr><td class="p-3 font-bold">Beside vs Besides</td><td class="p-3 hi-text">बगल में: beside | के अलावा: besides</td></tr>
+          <tr><td class="p-3 font-bold">Over/Above vs Under/Below</td><td class="p-3 hi-text">ऊपर: over/above | नीचे: under/below</td></tr>
+        </tbody></table>
+      </div>
+    </div>`;
+  } else if (apTab === 'traps') {
+    body = `<div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Wrong</th><th class="p-3">Correct</th><th class="p-3">Why (Hindi)</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.ARTICLES_TRAPS.map(r=>`<tr><td class="p-3 font-mono text-xs text-rose-600 font-bold">❌ ${r[0]}</td><td class="p-3 font-mono text-xs text-emerald-600 font-bold">✅ ${r[1]}</td><td class="p-3 hi-text text-xs">${r[2]}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else {
+    body = renderQuizBox('ap', DATA.AP_QUIZ, 'apScore');
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Articles & Prepositions</h2>
+    <div class="flex flex-wrap gap-2">${tabs.map(([id,l])=>`<button onclick="apTab='${id}';renderView();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${apTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+  </div>`;
+}
+
+// --- ACTIVE & PASSIVE VOICE (NEW) ---
+function renderVoice(el) {
+  const tabs = [['formulas','General Formulas'],['chart','12-Tense Master Chart'],['quiz','Practice Quiz']];
+  let body = '';
+  if (voiceTab === 'formulas') {
+    body = `<div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 space-y-2">
+        <h3 class="font-bold text-indigo-600 dark:text-indigo-400">Active Voice Pattern</h3>
+        <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Statement: S + HV + (not) + V + O</div>
+        <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-I (Yes/No): HV + (not) + S + V + O + ?</div>
+        <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-II (WH): WH + HV + (not) + S + V + O + ?</div>
+        <p class="hi-text text-xs text-slate-500 pt-1">नोट: जब "Who" खुद कर्ता (subject) हो, जैसे "Who writes a letter?", तो Positive प्रश्न में do/does नहीं लगता।</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900 space-y-2">
+        <h3 class="font-bold text-emerald-600 dark:text-emerald-400">Passive Voice Pattern</h3>
+        <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Statement: O + HV + (not) + be/been/being + V3 + (by + S)</div>
+        <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-I (Yes/No): HV + O + be/been/being + V3 + (by + S) + ?</div>
+        <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-II (WH): WH + HV + O + be/been/being + V3 + (by + S) + ?</div>
+      </div>
+    </div>`;
+  } else if (voiceTab === 'chart') {
+    body = `<div class="space-y-4">
+      <div class="flex flex-wrap gap-2">${[['compare','Side-by-Side'],['active','Active Only'],['passive','Passive Only']].map(([m,l])=>`<button onclick="voiceMode='${m}';renderView();" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${voiceMode===m?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Tense</th>${voiceMode!=='passive'?'<th class="p-3">Active (+)</th><th class="p-3">Active Q-I</th>':''}${voiceMode!=='active'?'<th class="p-3">Passive (+)</th><th class="p-3">Passive Q-I</th>':''}<th class="p-3">Example</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.VOICE_CHART.map(r=>`<tr>
+          <td class="p-3 font-bold whitespace-nowrap">${r.t}</td>
+          ${voiceMode!=='passive'?`<td class="p-3 font-mono">${r.avPos}</td><td class="p-3 font-mono">${r.avQ1}</td>`:''}
+          ${voiceMode!=='active'?`<td class="p-3 font-mono text-emerald-700 dark:text-emerald-400">${r.pvPos}</td><td class="p-3 font-mono text-emerald-700 dark:text-emerald-400">${r.pvQ1}</td>`:''}
+          <td class="p-3"><div><b>A:</b> ${r.exA}</div><div><b>P:</b> ${r.exP}</div><div class="hi-text text-[11px] text-slate-500">${r.exH}</div></td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+    </div>`;
+  } else {
+    body = renderQuizBox('voice', DATA.VOICE_QUIZ, 'voiceScore');
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Active & Passive Voice</h2>
+    <div class="flex flex-wrap gap-2">${tabs.map(([id,l])=>`<button onclick="voiceTab='${id}';renderView();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${voiceTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+  </div>`;
+}
+
+// --- ALL 12 TENSES HUB & CHAPTER ---
+function renderTensesHub(el) {
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">All 12 Tenses — Master Chart & Chapters</h2>
+    <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">#</th><th class="p-3">Tense</th><th class="p-3">Hindi Name</th><th class="p-3">Structure (+)</th><th class="p-3">Example</th><th class="p-3">Action</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.TENSES.map(t => {
+        const done = state.completedTenses.includes(t.id);
+        return `<tr><td class="p-3 font-bold">${t.num}</td><td class="p-3 font-bold whitespace-nowrap">${t.name} ${done?'<span class="text-emerald-500">✓</span>':''}</td><td class="p-3 hi-text">${t.hiName}</td><td class="p-3 font-mono">${t.formulas[0][1]}</td><td class="p-3"><div>${t.formulas[0][2]}</div><div class="hi-text text-slate-500">${t.formulas[0][3]}</div></td><td class="p-3"><button onclick="openTense('${t.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold whitespace-nowrap">Open</button></td></tr>`;
+      }).join('')}</tbody></table>
+    </div>
+  </div>`;
+}
+
+function renderTenseChapter(el) {
+  const t = DATA.TENSES.find(x => x.id === currentTenseId) || DATA.TENSES[0];
+  const done = state.completedTenses.includes(t.id);
+  const idx = DATA.TENSES.findIndex(x => x.id === t.id);
+  const prevT = DATA.TENSES[idx-1]; const nextT = DATA.TENSES[idx+1];
+  let body = '';
+  if (currentTenseTab === 'theory') {
+    body = `<div class="space-y-4">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-sm"><h3 class="font-bold text-indigo-600 dark:text-indigo-400">Overview</h3><p class="hi-text">${t.what}</p><p class="text-xs text-slate-500"><b>When to use:</b> ${t.when}</p></div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-sm"><h3 class="font-bold text-emerald-600 dark:text-emerald-400">Identification Clues</h3><p class="hi-text">${t.identify}</p><div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs hi-text">${t.specialRule}</div></div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-rose-200 dark:border-rose-900 space-y-2"><h3 class="font-bold text-rose-600 dark:text-rose-400">Common Mistakes</h3>${t.mistakes.map(m=>`<div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 text-xs"><div class="font-mono"><span class="text-rose-600 font-bold">❌ ${m[0]}</span> → <span class="text-emerald-600 font-bold">✅ ${m[1]}</span></div><div class="hi-text mt-1">${m[2]}</div></div>`).join('')}</div>
+    </div>`;
+  } else if (currentTenseTab === 'formulas') {
+    body = `<div class="grid md:grid-cols-2 gap-4">${t.formulas.map(f=>`<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><div class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">${f[0]}</div><div class="formula-box p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40">${f[1]}</div><div class="font-bold text-emerald-700 dark:text-emerald-400">${f[2]}</div><div class="hi-text text-xs text-slate-500">${f[3]}</div></div>`).join('')}</div>`;
+  } else if (currentTenseTab === 'examples') {
+    body = `<div class="grid md:grid-cols-2 gap-3">${t.examples.map(e=>`<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800"><div class="flex items-center justify-between gap-2"><span class="font-bold text-indigo-700 dark:text-indigo-300">${e[0]}</span>${speakBtn(e[0])}</div><div class="hi-text text-sm mt-1">${e[1]}</div><div class="font-mono text-[11px] text-amber-600 dark:text-amber-400 mt-1">${e[2]}</div></div>`).join('')}</div>`;
+  } else {
+    body = renderQuizBox(`tense:${t.id}`, DATA.MCQS.filter(q=>q.t===t.id), 'tenseScores');
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div><span class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">${t.group} Tense • Chapter ${t.num}/12</span><h2 class="text-2xl font-extrabold">${t.name}</h2><p class="hi-text text-sm text-slate-500">${t.hiName}</p></div>
+      <div class="flex gap-2">
+        <button onclick="navigate('tenses-hub')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">All 12 Tenses</button>
+        <button onclick="toggleTenseComplete('${t.id}')" class="px-4 py-2 rounded-xl text-xs font-bold ${done?'bg-emerald-600 text-white':'bg-indigo-600 text-white'}">${done?'Completed ✓':'Mark Complete'}</button>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2">${[['theory','Theory & Rules'],['formulas','Formulas'],['examples','Examples'],['quiz','Chapter Quiz']].map(([id,l])=>`<button onclick="currentTenseTab='${id}';renderView();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${currentTenseTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+    <div class="flex justify-between pt-2">${prevT?`<button onclick="openTense('${prevT.id}')" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">← ${prevT.name}</button>`:'<span></span>'}${nextT?`<button onclick="openTense('${nextT.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">${nextT.name} →</button>`:''}</div>
+  </div>`;
+}
+function toggleTenseComplete(id) {
+  if (state.completedTenses.includes(id)) state.completedTenses = state.completedTenses.filter(x => x !== id);
+  else { state.completedTenses.push(id); showToast('Chapter marked complete!'); }
+  saveState(); renderView();
+}
+
+// --- LINKING WORDS (NEW) ---
+function renderLinking(el) {
+  const cats = ['All','Addition','Contrast','Cause','Result','Sequence','Examples','Emphasis','Condition','Conclusion','Professional'];
+  const tabs = [['cards','All Connectors'],['table','Quick Table'],['quiz','Practice Quiz']];
+  let list = DATA.LINKING_WORDS.filter(x => (linkCat === 'All' || x[2] === linkCat) && (!linkQuery || x[0].toLowerCase().includes(linkQuery) || x[1].includes(linkQuery)));
+  let body = '';
+  if (linkTab === 'cards') {
+    body = `<div class="space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <input type="text" value="${esc(linkQuery)}" oninput="linkQuery=this.value.toLowerCase();renderView();" placeholder="Search connectors (English or Hindi)..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"/>
+      </div>
+      <div class="flex flex-wrap gap-1.5">${cats.map(c=>`<button onclick="linkCat='${c}';renderView();" class="px-3 py-1 rounded-full text-xs font-bold ${linkCat===c?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${c}</button>`).join('')}</div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(w=>`<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="flex items-center justify-between gap-2"><span class="font-bold text-indigo-600 dark:text-indigo-400">${w[0]}</span><div class="flex gap-1">${copyBtn(w[0])}${speakBtn(w[0])}</div></div>
+        <div class="flex items-center gap-1.5"><span class="pill bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${w[2]}</span><span class="pill bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">${w[3]}</span></div>
+        <div class="hi-text text-sm font-semibold">${w[1]}</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs"><div>${w[4]}</div><div class="hi-text text-slate-500 mt-0.5">${w[5]}</div></div>
+      </div>`).join('')}</div>
+    </div>`;
+  } else if (linkTab === 'table') {
+    body = `<div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Connector</th><th class="p-3">Hindi</th><th class="p-3">Category</th><th class="p-3">Example</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${list.map(w=>`<tr><td class="p-3 font-bold text-indigo-600 dark:text-indigo-400">${w[0]}</td><td class="p-3 hi-text">${w[1]}</td><td class="p-3">${w[2]}</td><td class="p-3">${w[4]}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else {
+    body = renderQuizBox('linking', DATA.LINKING_QUIZ, 'linkScore');
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Linking Words & Connectors (${DATA.LINKING_WORDS.length})</h2>
+    <div class="flex flex-wrap gap-2">${tabs.map(([id,l])=>`<button onclick="linkTab='${id}';renderView();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${linkTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+  </div>`;
+}
+
+// --- DAILY & MEETING PHRASES (NEW) ---
+function renderPhrases(el) {
+  const cats = ['All','Small Talk','Office','Meetings','Interviews','Emails','Everyday'];
+  const tabs = [['library','Phrase Library'],['upgrades','Polite Upgrades'],['flash','Flashcards']];
+  let list = DATA.PHRASES.filter(p => (phraseCat==='All' || p[2]===phraseCat) && (!phraseSavedOnly || state.savedPhrases.includes(p[0])) && (!phraseQuery || p[0].toLowerCase().includes(phraseQuery) || p[1].includes(phraseQuery)));
+  let body = '';
+  if (phraseTab === 'library') {
+    body = `<div class="space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <input type="text" value="${esc(phraseQuery)}" oninput="phraseQuery=this.value.toLowerCase();renderView();" placeholder="Search phrases..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"/>
+        <button onclick="phraseSavedOnly=!phraseSavedOnly;renderView();" class="px-3.5 py-2 rounded-xl text-xs font-bold ${phraseSavedOnly?'bg-emerald-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Saved Only (${state.savedPhrases.length})</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5">${cats.map(c=>`<button onclick="phraseCat='${c}';renderView();" class="px-3 py-1 rounded-full text-xs font-bold ${phraseCat===c?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${c}</button>`).join('')}</div>
+      <div class="grid md:grid-cols-2 gap-3">${list.map(p => {
+        const saved = state.savedPhrases.includes(p[0]);
+        return `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border ${saved?'border-emerald-400':'border-slate-200 dark:border-slate-800'} space-y-2">
+          <div class="flex items-start justify-between gap-2"><span class="font-bold text-indigo-700 dark:text-indigo-300 text-sm sm:text-base">${p[0]}</span><div class="flex gap-1 shrink-0">${copyBtn(p[0])}${speakBtn(p[0])}<button onclick="toggleSavedPhrase('${escAttr(p[0])}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${saved?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800'}">${saved?'Learned':'Save'}</button></div></div>
+          <div class="hi-text text-sm font-semibold">${p[1]}</div>
+          <div class="flex gap-1.5"><span class="pill bg-slate-100 dark:bg-slate-800">${p[2]}</span><span class="pill bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">${p[3]}</span></div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 italic">"${p[4]}"</div>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  } else if (phraseTab === 'upgrades') {
+    body = `<div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Basic / Blunt</th><th class="p-3">Polite Professional Upgrade</th><th class="p-3">Why</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${DATA.POLITE_UPGRADES.map(u=>`<tr><td class="p-3 text-rose-600 font-semibold">${u[0]}</td><td class="p-3 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-between gap-2"><span>${u[1]}</span>${copyBtn(u[1])}</td><td class="p-3 hi-text text-xs">${u[2]}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else {
+    const p = DATA.PHRASES[phraseFlashIdx % DATA.PHRASES.length];
+    body = `<div class="max-w-md mx-auto space-y-4 text-center">
+      <div class="flip-card h-60 cursor-pointer ${phraseFlashFlip?'flipped':''}" onclick="phraseFlashFlip=!phraseFlashFlip;renderView();">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute inset-0 bg-gradient-to-br from-indigo-600 to-sky-600 text-white rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg"><div class="text-[11px] uppercase opacity-75 mb-2">${p[2]} • Tap to flip</div><div class="text-2xl font-extrabold">${p[0]}</div></div>
+          <div class="flip-back absolute inset-0 bg-white dark:bg-slate-900 border-2 border-indigo-500 rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg"><div class="hi-text text-xl font-bold text-emerald-600 dark:text-emerald-400">${p[1]}</div><div class="text-xs text-slate-500 mt-3 italic">"${p[4]}"</div></div>
+        </div>
+      </div>
+      <div class="flex justify-center gap-3">
+        <button onclick="phraseFlashIdx=(phraseFlashIdx-1+DATA.PHRASES.length)%DATA.PHRASES.length;phraseFlashFlip=false;renderView();" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Previous</button>
+        <button onclick="toggleSavedPhrase('${escAttr(p[0])}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">${state.savedPhrases.includes(p[0])?'Learned ✓':'Mark Learned'}</button>
+        <button onclick="phraseFlashIdx=(phraseFlashIdx+1)%DATA.PHRASES.length;phraseFlashFlip=false;renderView();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Next</button>
+      </div>
+    </div>`;
+  }
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Daily & Meeting Phrases (${DATA.PHRASES.length})</h2>
+    <div class="flex flex-wrap gap-2">${tabs.map(([id,l])=>`<button onclick="phraseTab='${id}';renderView();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${phraseTab===id?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+    ${body}
+  </div>`;
+}
+function toggleSavedPhrase(p) {
+  if (state.savedPhrases.includes(p)) state.savedPhrases = state.savedPhrases.filter(x => x !== p);
+  else state.savedPhrases.push(p);
+  saveState(); renderView();
+}
+
+// --- VERBS ---
+let verbQuery = ''; let verbFilter = 'all';
+function renderVerbs(el) {
+  const list = DATA.VERBS.filter(v => (verbFilter==='all' || (verbFilter==='M' ? state.masteredVerbs.includes(v[0]) : v[5]===verbFilter)) && (!verbQuery || v[0].includes(verbQuery) || v[3].includes(verbQuery)));
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">Verb Forms & Vocabulary (${DATA.VERBS.length})</h2>
+    <div class="flex flex-wrap gap-2">
+      <input type="text" value="${esc(verbQuery)}" oninput="verbQuery=this.value.toLowerCase();renderView();" placeholder="Search verbs (English or Hindi)..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"/>
+      ${[['all','All'],['I','Irregular'],['R','Regular'],['M','Learned']].map(([k,l])=>`<button onclick="verbFilter='${k}';renderView();" class="px-3.5 py-2 rounded-xl text-xs font-bold ${verbFilter===k?'bg-indigo-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}
+    </div>
+    <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-h-[560px]">
+      <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 sticky top-0 uppercase"><tr><th class="p-3">V1</th><th class="p-3">V2</th><th class="p-3">V3</th><th class="p-3">Hindi</th><th class="p-3">Pronunciation</th><th class="p-3">Type</th><th class="p-3">Learned</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${list.map(v=>{
+        const m = state.masteredVerbs.includes(v[0]);
+        return `<tr><td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${v[0]}</td><td class="p-3 font-mono">${v[1]}</td><td class="p-3 font-mono">${v[2]}</td><td class="p-3 hi-text font-semibold">${v[3]}</td><td class="p-3 text-slate-500">${v[4]}</td><td class="p-3">${v[5]==='I'?'Irregular':'Regular'}</td><td class="p-3"><button onclick="toggleVerb('${v[0]}')" class="px-2.5 py-1 rounded-lg font-bold ${m?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800'}">${m?'✓':'+'}</button></td></tr>`;
+      }).join('')}</tbody></table>
+    </div>
+  </div>`;
+}
+function toggleVerb(v) { if(state.masteredVerbs.includes(v)) state.masteredVerbs=state.masteredVerbs.filter(x=>x!==v); else state.masteredVerbs.push(v); saveState(); renderView(); }
+
+// --- TRANSLATIONS & PRACTICE ---
+let ehIdx = 0, ehMsg = '', heIdx = 0, heMsg = '', corrIdx = 0, corrMsg = '';
+function renderTransEH(el) {
+  const item = DATA.TRANS_EH[ehIdx % DATA.TRANS_EH.length];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl"><h2 class="text-2xl font-extrabold">English → Hindi Translation</h2>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="text-xs font-bold text-slate-500">Question ${ehIdx+1}/${DATA.TRANS_EH.length} • ${item.d}</div>
+      <div class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center justify-between gap-2"><span>${item.en}</span>${speakBtn(item.en)}</div>
+      <input id="ehIn" type="text" placeholder="Type Hindi translation here..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"/>
+      <div class="flex flex-wrap gap-2"><button onclick="checkEH()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Submit Answer</button><button onclick="ehMsg='<div class=\\'p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-xs hi-text\\'><b>Hint:</b> ${item.hint} | ${item.st}</div>';renderView();" class="px-4 py-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-bold">Show Hint</button><button onclick="ehMsg='<div class=\\'p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm hi-text\\'><b>Suggested:</b> ${item.hi[0]}।</div>';renderView();" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Show Answer</button><button onclick="ehIdx=(ehIdx+1)%DATA.TRANS_EH.length;ehMsg='';renderView();" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Next</button></div>
+      <div>${ehMsg}</div>
+    </div></div>`;
+}
+function checkEH() {
+  const item = DATA.TRANS_EH[ehIdx]; const val = (document.getElementById('ehIn').value||'').replace(/[।.,!?]/g,'').trim();
+  const ok = item.hi.some(h => h.includes(val) && val.length > 3);
+  state.ehDone++; if(ok) state.totalCorrect++; else state.totalWrong++; saveState();
+  ehMsg = `<div class="p-4 rounded-xl text-sm hi-text ${ok?'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300':'bg-rose-50 dark:bg-rose-950/40 border border-rose-300'}"><b>${ok?'Great job!':'Suggested translation:'}</b> ${item.hi[0]}।<div class="font-mono text-xs text-slate-500 mt-1">${item.st}</div></div>`;
+  renderView();
+}
+
+function renderTransHE(el) {
+  const item = DATA.TRANS_HE[heIdx % DATA.TRANS_HE.length];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl"><h2 class="text-2xl font-extrabold">Hindi → English Translation</h2>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="text-xs font-bold text-slate-500">Question ${heIdx+1}/${DATA.TRANS_HE.length} • ${item.d}</div>
+      <div class="text-2xl font-bold hi-text text-emerald-700 dark:text-emerald-400">${item.hi}</div>
+      <input id="heIn" type="text" placeholder="Type English translation here..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-sm"/>
+      <div class="flex flex-wrap gap-2"><button onclick="checkHE()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Submit Answer</button><button onclick="heIdx=(heIdx+1)%DATA.TRANS_HE.length;heMsg='';renderView();" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Next</button></div>
+      <div>${heMsg}</div>
+    </div></div>`;
+}
+function normEn(s){ return (s||'').toLowerCase().replace(/[.!?,'"]/g,'').replace(/\s+/g,' ').trim(); }
+function checkHE() {
+  const item = DATA.TRANS_HE[heIdx]; const ok = normEn(document.getElementById('heIn').value) === normEn(item.en);
+  state.heDone++; if(ok) state.totalCorrect++; else state.totalWrong++; saveState();
+  heMsg = `<div class="p-4 rounded-xl text-sm ${ok?'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300':'bg-rose-50 dark:bg-rose-950/40 border border-rose-300'}"><b>${ok?'Correct!':'Correct English:'}</b> <span class="font-mono font-bold">${item.en}</span><div class="text-xs mt-1">${item.exp}</div></div>`;
+  renderView();
+}
+
+function renderFillBlanks(el) { el.innerHTML = `<div class="space-y-5 max-w-3xl"><h2 class="text-2xl font-extrabold">Fill in the Blanks</h2>${renderQuizBox('fb', DATA.MCQS.slice(0,20), 'fbScore')}</div>`; }
+function renderCorrection(el) {
+  const c = DATA.CORRECTIONS[corrIdx % DATA.CORRECTIONS.length];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl"><h2 class="text-2xl font-extrabold">Sentence Correction</h2>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="text-xs font-bold text-slate-500">Question ${corrIdx+1}/${DATA.CORRECTIONS.length}</div>
+      <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 font-mono font-bold text-rose-700 dark:text-rose-300">❌ ${c[0]}</div>
+      <input id="corrIn" type="text" placeholder="Type the corrected sentence..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-sm"/>
+      <div class="flex gap-2"><button onclick="checkCorr()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Check Fix</button><button onclick="corrIdx=(corrIdx+1)%DATA.CORRECTIONS.length;corrMsg='';renderView();" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Next</button></div>
+      <div>${corrMsg}</div>
+    </div></div>`;
+}
+function checkCorr() {
+  const c = DATA.CORRECTIONS[corrIdx]; const ok = normEn(document.getElementById('corrIn').value) === normEn(c[1]);
+  if(ok){state.corrScore++;state.totalCorrect++;}else state.totalWrong++; saveState();
+  corrMsg = `<div class="p-4 rounded-xl text-sm ${ok?'bg-emerald-50 dark:bg-emerald-950/40':'bg-rose-50 dark:bg-rose-950/40'}"><b>${ok?'Correct!':'Corrected:'}</b> <span class="font-mono font-bold">${c[1]}</span><div class="hi-text text-xs mt-1">${c[2]}</div></div>`;
+  renderView();
+}
+function renderIdentify(el) {
+  const qs = DATA.TENSES.map(t => ({ q:`Identify the tense: "${t.examples[0][0]}"`, o:[t.name, ...DATA.TENSES.filter(x=>x.id!==t.id).slice(0,3).map(x=>x.name)].sort(), a:0, exp:`${t.name} (${t.hiName}) — ${t.examples[0][2]}` }));
+  qs.forEach((item,i) => { item.a = item.o.indexOf(DATA.TENSES[i].name); });
+  el.innerHTML = `<div class="space-y-5 max-w-3xl"><h2 class="text-2xl font-extrabold">Tense Identification</h2>${renderQuizBox('identify', qs, 'idScore')}</div>`;
+}
+
+// --- MIXED TIMED TEST ---
+let testQs = [], testAns = {}, testActive = false, testFinished = false, testSec = 0, testTimer = null;
+function renderTimedTest(el) {
+  if (!testActive && !testFinished) {
+    el.innerHTML = `<div class="max-w-xl mx-auto bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-4">
+      <h2 class="text-2xl font-extrabold">Mixed Timed Grammar Test</h2>
+      <p class="text-sm text-slate-500">Randomized questions across Tenses, Modals, Articles/Prepositions, Active/Passive, and Linking Words.</p>
+      <div class="flex justify-center gap-3 pt-2">${[10,15,20].map(n=>`<button onclick="startTimedTest(${n})" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700">${n} Questions</button>`).join('')}</div>
+    </div>`; return;
+  }
+  if (testFinished) {
+    let r = 0; testQs.forEach((q,i)=>{ if(testAns[i]===q.a) r++; });
+    el.innerHTML = `<div class="max-w-3xl mx-auto space-y-4"><div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center"><h2 class="text-2xl font-extrabold">Score: ${r} / ${testQs.length} (${Math.round(r/testQs.length*100)}%)</h2><button onclick="testFinished=false;renderView();" class="mt-4 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Take Another Test</button></div>${testQs.map((q,i)=>`<div class="p-4 rounded-xl bg-white dark:bg-slate-900 border ${testAns[i]===q.a?'border-emerald-400':'border-rose-400'} text-sm"><div class="font-bold">${i+1}. ${q.q}</div><div class="hi-text text-xs mt-1">${testAns[i]===q.a?'Correct':'Correct: '+q.o[q.a]} — ${q.exp}</div></div>`).join('')}</div>`; return;
+  }
+  const mm = String(Math.floor(testSec/60)).padStart(2,'0'), ss = String(testSec%60).padStart(2,'0');
+  el.innerHTML = `<div class="max-w-3xl mx-auto space-y-4"><div class="sticky top-14 lg:top-4 z-20 flex items-center justify-between p-4 rounded-2xl bg-indigo-600 text-white shadow"><span class="font-bold">Timed Test (${testQs.length} Qs)</span><span class="font-mono font-extrabold">${mm}:${ss}</span><button onclick="finishTimedTest()" class="px-4 py-1.5 rounded-xl bg-white text-indigo-700 font-bold text-xs">Submit Test</button></div>${testQs.map((q,i)=>`<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><div class="font-bold text-sm">${i+1}. ${q.q}</div><div class="grid sm:grid-cols-2 gap-2">${q.o.map((opt,oi)=>`<button onclick="testAns[${i}]=${oi};renderView();" class="p-2.5 rounded-xl border-2 text-left text-xs font-semibold ${testAns[i]===oi?'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50':'border-slate-200 dark:border-slate-800'}">${opt}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
+function startTimedTest(n) {
+  const pool = [...DATA.MCQS, ...DATA.MODAL_QUIZ, ...DATA.AP_QUIZ, ...DATA.VOICE_QUIZ, ...DATA.LINKING_QUIZ];
+  testQs = pool.sort(()=>0.5-Math.random()).slice(0,n);
+  testAns = {}; testSec = n*60; testActive = true; testFinished = false;
+  clearInterval(testTimer);
+  testTimer = setInterval(()=>{ testSec--; if(testSec<=0) finishTimedTest(); else if(currentView==='timed-test') renderView(); }, 1000);
+  renderView();
+}
+function finishTimedTest() { clearInterval(testTimer); testActive = false; testFinished = true; renderView(); }
+
+// --- PROGRESS REPORT ---
+function renderReport(el) {
+  const weak = DATA.TENSES.filter(t => !state.completedTenses.includes(t.id));
+  el.innerHTML = `<div class="space-y-5"><h2 class="text-2xl font-extrabold">Progress Report</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800"><h3 class="font-bold text-sm mb-3">Tense Completion by Group</h3><div class="h-52"><canvas id="repChart"></canvas></div><div id="repChartFb" class="hidden space-y-2 text-xs"></div></div>
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
+        <h3 class="font-bold mb-2">Learning Summary</h3>
+        <div class="flex justify-between"><span>Completed Tenses</span><b>${state.completedTenses.length} / 12</b></div>
+        <div class="flex justify-between"><span>Correct Answers</span><b class="text-emerald-600">${state.totalCorrect}</b></div>
+        <div class="flex justify-between"><span>Incorrect Answers</span><b class="text-rose-500">${state.totalWrong}</b></div>
+        <div class="flex justify-between"><span>Translations Completed</span><b>${state.ehDone + state.heDone}</b></div>
+        <div class="flex justify-between"><span>Verbs Learned</span><b>${state.masteredVerbs.length} / ${DATA.VERBS.length}</b></div>
+        <div class="flex justify-between"><span>Saved Phrases</span><b>${state.savedPhrases.length} / ${DATA.PHRASES.length}</b></div>
+        <div class="flex justify-between"><span>Daily Streak</span><b>${state.streak} Days</b></div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800"><h3 class="font-bold text-sm mb-3">Remaining Tense Chapters</h3><div class="flex flex-wrap gap-2">${weak.length ? weak.map(t=>`<button onclick="openTense('${t.id}')" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs font-bold">${t.name} →</button>`).join('') : '<span class="text-emerald-600 font-bold text-sm">All 12 tenses completed!</span>'}</div></div>
+  </div>`;
+  drawGroupChart('repChart', 'repChartFb');
+}
+
+/* ==========================================================================
+   7. INIT
+   ========================================================================== */
+window.onload = function () { applyTheme(); buildSidebar(); renderView(); };
+</script>
+</body>
+</html>

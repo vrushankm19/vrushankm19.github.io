@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="hi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TenseGuru Hindi — English Grammar & 12 Tenses Master</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; line-height: 1.7; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .flip-card { perspective: 1000px; }
+    .flip-inner { transition: transform 0.55s; transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .formula-pill { display: inline-flex; align-items: center; padding: 0.15rem 0.55rem; border-radius: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; margin: 0.12rem; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 antialiased">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-white/95 dark:bg-slate-800/95 backdrop-blur border-b border-slate-200 dark:border-slate-700">
+    <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="font-extrabold text-indigo-600 dark:text-indigo-400 text-lg tracking-tight">TenseGuru <span class="text-emerald-600 dark:text-emerald-400">Hindi</span></div>
+    <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Toggle Theme">
+      <span class="theme-icon text-lg">🌙</span>
+    </button>
+  </header>
+
+  <!-- Sidebar Overlay (Mobile) -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+        <div>
+          <h1 class="font-extrabold text-xl text-indigo-600 dark:text-indigo-400 tracking-tight">TenseGuru <span class="text-emerald-600 dark:text-emerald-400">Hindi</span></h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">English Grammar & 12 Tenses Master</p>
+        </div>
+        <button onclick="toggleTheme()" class="hidden lg:flex p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition" title="Light/Dark Mode">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button onclick="closeSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm" id="navMenu">
+        <!-- Populated by JS -->
+      </nav>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+          <span>कुल प्रगति</span>
+          <span id="sidebarProgressText" class="font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="sidebarProgressBar" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+        <button onclick="openResetModal()" class="w-full mt-1 py-2 px-3 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+          🔄 प्रगति रीसेट करें (Reset)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+      <div id="appView" class="fade-in"></div>
+    </main>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <h3 class="text-lg font-bold text-rose-600 dark:text-rose-400 mb-2">प्रगति रीसेट करें?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">क्या आप वाकई अपनी सभी सहेजी गई प्रगति, क्विज़ स्कोर, स्ट्रीक और याद किए गए शब्द मिटाना चाहते हैं? यह क्रिया वापस नहीं की जा सकती।</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600">रद्द करें</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">हाँ, रीसेट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white bg-slate-900 dark:bg-indigo-600 transition-all"></div>
+
+<script>
+/* ==========================================================================
+   SECTION 1: SAFE STORAGE & UTILITIES
+   ========================================================================== */
+const STORAGE_KEY = 'tenseguru_hindi_v1';
+
+const DEFAULT_STATE = {
+  theme: 'light',
+  freeMode: true,
+  completedTenses: [],
+  completedRoadmap: [],
+  tenseScores: {}, // { tenseId: { best: 0, attempted: 0, correct: 0 } }
+  totalCorrect: 0,
+  totalWrong: 0,
+  ehDone: 0,
+  heDone: 0,
+  fbScore: 0,
+  corrScore: 0,
+  idScore: 0,
+  verbQuizScore: 0,
+  masteredVerbs: [],
+  streak: 1,
+  lastVisit: new Date().toISOString().slice(0, 10)
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_STATE };
+    const parsed = JSON.parse(raw);
+    return { ...DEFAULT_STATE, ...parsed };
+  } catch (e) {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateSidebarProgress();
+}
+
+let state = loadState();
+
+// Update daily streak
+(function checkStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.lastVisit !== today) {
+    const prev = new Date(state.lastVisit);
+    const curr = new Date(today);
+    const diffDays = Math.round((curr - prev) / 86400000);
+    if (diffDays === 1) state.streak += 1;
+    else if (diffDays > 1) state.streak = 1;
+    state.lastVisit = today;
+    saveState();
+  }
+})();
+
+function showToast(msg, color = 'bg-emerald-600') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white ${color} fade-in`;
+  setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function applyTheme() {
+  const isDark = state.theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  saveState();
+  applyTheme();
+  if (currentView === 'dashboard' || currentView === 'report') renderView();
+}
+
+function openResetModal() {
+  const m = document.getElementById('resetModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeResetModal() {
+  const m = document.getElementById('resetModal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+function confirmResetProgress() {
+  const theme = state.theme;
+  state = { ...DEFAULT_STATE, theme, lastVisit: new Date().toISOString().slice(0, 10) };
+  saveState();
+  closeResetModal();
+  showToast('सभी प्रगति रीसेट हो गई।', 'bg-rose-600');
+  navigate('dashboard');
+}
+
+/* ==========================================================================
+   SECTION 2: DATA STORE (100% Complete Grammar Curriculum)
+   ========================================================================== */
+const SUBJECT_PRONOUNS = [
+  { p: 'I', person: '1st Person', num: 'Singular (एकवचन)', hi: 'मैं', obj: 'me', poss: 'my', rule: 'Simple Present में V1 (play), Continuous में am, Perfect में have, Past में was/did.' },
+  { p: 'We', person: '1st Person', num: 'Plural (बहुवचन)', hi: 'हम / हम लोग', obj: 'us', poss: 'our', rule: 'Simple Present में V1 (play), Continuous में are, Perfect में have, Past में were/did.' },
+  { p: 'You', person: '2nd Person', num: 'Singular / Plural', hi: 'तुम / आप', obj: 'you', poss: 'your', rule: 'हमेशा Plural क्रिया लगती है: are, were, do, have, V1.' },
+  { p: 'They', person: '3rd Person', num: 'Plural (बहुवचन)', hi: 'वे / वे लोग', obj: 'them', poss: 'their', rule: 'Plural क्रिया: V1, are, were, do, have.' },
+  { p: 'He', person: '3rd Person', num: 'Singular (पुल्लिंग)', hi: 'वह (लड़का)', obj: 'him', poss: 'his', rule: 'Simple Present (+) में V1+s/es (plays), (-) और (?) में does + V1। अन्य: is, was, has.' },
+  { p: 'She', person: '3rd Person', num: 'Singular (स्त्रीलिंग)', hi: 'वह (लड़की)', obj: 'her', poss: 'her', rule: 'Simple Present (+) में V1+s/es (plays), (-) और (?) में does + V1। अन्य: is, was, has.' },
+  { p: 'It', person: '3rd Person', num: 'Singular (वस्तु/जानवर)', hi: 'यह / वह', obj: 'it', poss: 'its', rule: 'Simple Present (+) में V1+s/es (rains), (-) और (?) में does + V1। अन्य: is, was, has.' },
+];
+
+const WH_WORDS = [
+  { w: 'What', hi: 'क्या', use: 'चीज़, काम या जानकारी पूछने के लिए', ex: 'What do you eat? (तुम क्या खाते हो?)' },
+  { w: 'Where', hi: 'कहाँ', use: 'जगह (Place) पूछने के लिए', ex: 'Where does he live? (वह कहाँ रहता है?)' },
+  { w: 'When', hi: 'कब', use: 'समय (Time) पूछने के लिए', ex: 'When did she come? (वह कब आई?)' },
+  { w: 'Why', hi: 'क्यों', use: 'कारण (Reason) पूछने के लिए', ex: 'Why are you crying? (तुम क्यों रो रहे हो?)' },
+  { w: 'Who', hi: 'कौन', use: 'व्यक्ति (Subject) पूछने के लिए', ex: 'Who broke the glass? (गिलास किसने तोड़ा?)' },
+  { w: 'Whom', hi: 'किसे / किसको', use: 'व्यक्ति (Object) पूछने के लिए', ex: 'Whom did you call? (तुमने किसे फोन किया?)' },
+  { w: 'Whose', hi: 'किसका / किसकी', use: 'अधिकार (Possession) पूछने के लिए', ex: 'Whose book is this? (यह किसकी किताब है?)' },
+  { w: 'Which', hi: 'कौन-सा / कौन-सी', use: 'चुनाव (Choice) के लिए', ex: 'Which color do you like? (तुम्हें कौन-सा रंग पसंद है?)' },
+  { w: 'How', hi: 'कैसे', use: 'तरीका या हाल पूछने के लिए', ex: 'How do you go to school? (तुम स्कूल कैसे जाते हो?)' },
+  { w: 'How much', hi: 'कितना (मात्रा)', use: 'Uncountable चीज़ों (पानी, समय, पैसा) के लिए', ex: 'How much water do you drink? (तुम कितना पानी पीते हो?)' },
+  { w: 'How many', hi: 'कितने (संख्या)', use: 'Countable चीज़ों (किताबें, दोस्त) के लिए', ex: 'How many friends do you have? (तुम्हारे कितने दोस्त हैं?)' },
+  { w: 'How long', hi: 'कितनी देर / कब से', use: 'समय की अवधि के लिए', ex: 'How long have you lived here? (तुम यहाँ कब से रह रहे हो?)' },
+  { w: 'How often', hi: 'कितनी बार', use: 'काम की आवृत्ति (Frequency) के लिए', ex: 'How often do you exercise? (तुम कितनी बार कसरत करते हो?)' },
+];
+
+const SPELLING_RULES = [
+  { title: '1. -s और -es जोड़ने के नियम (Simple Present)', badge: 'S / ES', color: 'indigo',
+    points: [
+      'अधिकतर क्रियाओं में केवल <b>-s</b> जोड़ें: play → plays, read → reads, eat → eats.',
+      'यदि शब्द के अंत में <b>s, sh, ch, x, o, z</b> हो तो <b>-es</b> जोड़ें: go → goes, watch → watches, wash → washes, fix → fixes, pass → passes.',
+      'यदि अंत में <b>Consonant + y</b> हो तो y हटाकर <b>-ies</b> लगाएं: study → studies, cry → cries, fly → flies.',
+      'यदि अंत में <b>Vowel (a,e,i,o,u) + y</b> हो तो केवल <b>-s</b> लगाएं: play → plays, enjoy → enjoys, buy → buys.'
+    ] },
+  { title: '2. -ing जोड़ने के नियम (Continuous Tenses)', badge: 'V1 + ING', color: 'emerald',
+    points: [
+      'सामान्य क्रियाओं में सीधे <b>-ing</b> जोड़ें: go → going, read → reading, play → playing.',
+      'अंत में अकेला <b>-e</b> हो तो उसे हटाकर <b>-ing</b> जोड़ें: write → writing, make → making, come → coming.',
+      'CVC नियम (Consonant-Vowel-Consonant) वाले छोटे शब्दों में आखिरी अक्षर डबल करें: run → running, sit → sitting, swim → swimming, stop → stopping.',
+      'अंत में <b>-ie</b> हो तो उसे बदलकर <b>-ying</b> करें: lie → lying, die → dying.'
+    ] },
+  { title: '3. -ed और Irregular Verb पैटर्न (V2 / V3)', badge: 'ED / V2 / V3', color: 'amber',
+    points: [
+      'Regular क्रियाओं में <b>-ed</b> जोड़ें: work → worked, play → played, clean → cleaned.',
+      'अंत में <b>-e</b> हो तो केवल <b>-d</b>: love → loved, close → closed, dance → danced.',
+      '<b>Consonant + y</b> होने पर y को <b>-ied</b> में बदलें: try → tried, study → studied.',
+      'Irregular पैटर्न: <b>A-A-A</b> (cut-cut-cut, put-put-put), <b>A-B-B</b> (buy-bought-bought, make-made-made), <b>A-B-C</b> (go-went-gone, eat-ate-eaten, write-wrote-written).'
+    ] }
+];
+
+const SINCE_FOR_DATA = [
+  { type: 'since', phrase: 'Since 2020', hi: '2020 से (निश्चित साल)' },
+  { type: 'since', phrase: 'Since morning', hi: 'सुबह से (निश्चित समय)' },
+  { type: 'since', phrase: 'Since Monday', hi: 'सोमवार से (निश्चित दिन)' },
+  { type: 'since', phrase: 'Since 5 o’clock', hi: '5 बजे से (निश्चित समय)' },
+  { type: 'since', phrase: 'Since January', hi: 'जनवरी से (निश्चित महीना)' },
+  { type: 'since', phrase: 'Since yesterday', hi: 'कल से' },
+  { type: 'since', phrase: 'Since childhood', hi: 'बचपन से' },
+  { type: 'since', phrase: 'Since last week', hi: 'पिछले हफ्ते से' },
+  { type: 'for', phrase: 'For 2 hours', hi: '2 घंटे से (अवधि)' },
+  { type: 'for', phrase: 'For 3 days', hi: '3 दिनों से' },
+  { type: 'for', phrase: 'For 5 years', hi: '5 सालों से' },
+  { type: 'for', phrase: 'For a long time', hi: 'लंबे समय से' },
+  { type: 'for', phrase: 'For 10 minutes', hi: '10 मिनट से' },
+  { type: 'for', phrase: 'For 2 weeks', hi: '2 हफ्तों से' },
+  { type: 'for', phrase: 'For 6 months', hi: '6 महीनों से' },
+  { type: 'for', phrase: 'For several days', hi: 'कई दिनों से' },
+];
+
+const HELPING_VERBS = [
+  { v: 'am', hi: 'हूँ', tense: 'Present Continuous / Simple', subj: 'केवल I', where: 'वर्तमान में चल रहे काम या परिचय के लिए', ex: '+ I am reading. | - I am not reading. | ? Am I reading?', err: '❌ I is a student. → ✅ I am a student.' },
+  { v: 'is', hi: 'है', tense: 'Present Continuous / Simple', subj: 'He, She, It, Singular Name', where: 'एकवचन कर्ता के साथ वर्तमान में', ex: '+ She is cooking. | - She is not cooking. | ? Is she cooking?', err: '❌ He are playing. → ✅ He is playing.' },
+  { v: 'are', hi: 'हैं / हो', tense: 'Present Continuous / Simple', subj: 'We, You, They, Plural', where: 'बहुवचन कर्ता और You के साथ', ex: '+ They are coming. | - They are not coming. | ? Are they coming?', err: '❌ You is late. → ✅ You are late.' },
+  { v: 'was', hi: 'था / थी', tense: 'Past Continuous / Simple', subj: 'I, He, She, It, Singular', where: 'भूतकाल में एकवचन कर्ता के साथ', ex: '+ He was sleeping. | - He was not sleeping. | ? Was he sleeping?', err: '❌ I were busy. → ✅ I was busy.' },
+  { v: 'were', hi: 'थे / थीं', tense: 'Past Continuous / Simple', subj: 'We, You, They, Plural', where: 'भूतकाल में बहुवचन कर्ता और You के साथ', ex: '+ We were playing. | - We were not playing. | ? Were we playing?', err: '❌ They was happy. → ✅ They were happy.' },
+  { v: 'do', hi: 'सहायक (नकारात्मक/प्रश्न)', tense: 'Simple Present', subj: 'I, We, You, They, Plural', where: 'Simple Present के (-) और (?) वाक्यों में', ex: '- I do not play. | ? Do you play?', err: '❌ He do not go. → ✅ He does not go.' },
+  { v: 'does', hi: 'सहायक (एकवचन)', tense: 'Simple Present', subj: 'He, She, It, Singular', where: 'Simple Present (-) और (?) में (V1 रहता है)', ex: '- He does not go. | ? Does she study?', err: '❌ Does he goes? → ✅ Does he go?' },
+  { v: 'did', hi: 'सहायक (भूतकाल)', tense: 'Simple Past', subj: 'सभी Subjects (I, We, You, They, He, She, It)', where: 'Simple Past (-) और (?) में (हमेशा V1 लगता है)', ex: '- I did not go. | ? Did you eat?', err: '❌ Did he went? → ✅ Did he go?' },
+  { v: 'has', hi: 'चुका है / पास है', tense: 'Present Perfect', subj: 'He, She, It, Singular', where: 'पूरे हो चुके काम के लिए (+ V3)', ex: '+ She has eaten. | - She has not eaten. | ? Has she eaten?', err: '❌ He have gone. → ✅ He has gone.' },
+  { v: 'have', hi: 'चुके हैं / पास है', tense: 'Present Perfect', subj: 'I, We, You, They, Plural', where: 'पूरे हो चुके काम के लिए (+ V3)', ex: '+ I have finished. | - I have not finished. | ? Have you finished?', err: '❌ I has done it. → ✅ I have done it.' },
+  { v: 'had', hi: 'चुका था / पास था', tense: 'Past Perfect', subj: 'सभी Subjects', where: 'भूतकाल में दूसरे काम से पहले पूरा हुआ काम (+ V3)', ex: '+ He had left. | - He had not left. | ? Had he left?', err: '❌ He had went. → ✅ He had gone.' },
+  { v: 'will', hi: 'गा / गे / गी', tense: 'Simple Future', subj: 'सभी Subjects (आधुनिक English)', where: 'भविष्य के फैसले/काम के लिए (+ V1)', ex: '+ I will go. | - I will not go. | ? Will you go?', err: '❌ He will goes. → ✅ He will go.' },
+  { v: 'shall', hi: 'गा / सुझाव', tense: 'Simple Future', subj: 'I, We (औपचारिक/सुझाव)', where: 'औपचारिक वाक्यों या सुझाव/अनुमति पूछने के लिए', ex: '? Shall we start? | + We shall overcome.', err: '❌ He shall go? → ✅ Will he go?' },
+  { v: 'will be', hi: 'रहा होगा', tense: 'Future Continuous', subj: 'सभी Subjects', where: 'भविष्य में किसी समय चल रहे काम के लिए (+ V-ing)', ex: '+ He will be working. | ? Will he be working?', err: '❌ He will be work. → ✅ He will be working.' },
+  { v: 'has been', hi: 'से रहा है', tense: 'Present Perfect Continuous', subj: 'He, She, It, Singular', where: 'भूतकाल से शुरू होकर अभी भी चल रहा काम (+ V-ing + since/for)', ex: '+ It has been raining since morning.', err: '❌ He have been studying. → ✅ He has been studying.' },
+  { v: 'have been', hi: 'से रहे हैं', tense: 'Present Perfect Continuous', subj: 'I, We, You, They, Plural', where: 'समय के साथ जारी काम (+ V-ing + since/for)', ex: '+ I have been learning for 2 months.', err: '❌ I am learning for 2 days. → ✅ I have been learning for 2 days.' },
+  { v: 'had been', hi: 'से रहा था', tense: 'Past Perfect Continuous', subj: 'सभी Subjects', where: 'भूतकाल में किसी समय से चल रहा काम (+ V-ing + since/for)', ex: '+ She had been waiting for an hour.', err: '❌ She was waiting for 2 hours. → ✅ She had been waiting for 2 hours.' },
+  { v: 'will have', hi: 'चुका होगा', tense: 'Future Perfect', subj: 'सभी Subjects', where: 'भविष्य के निश्चित समय तक पूरा काम (+ V3)', ex: '+ They will have reached by 5 PM.', err: '❌ He will have finish. → ✅ He will have finished.' },
+  { v: 'will have been', hi: 'से रहा होगा', tense: 'Future Perfect Continuous', subj: 'सभी Subjects', where: 'भविष्य में किसी समय तक लगातार चलता काम (+ V-ing + since/for)', ex: '+ I will have been working here for 3 years.', err: '❌ He will be working for 5 years. → ✅ He will have been working for 5 years.' },
+];
+
+const HV_MATRIX_SUBJECTS = ['I', 'You', 'We', 'They', 'He', 'She', 'It', 'Ram (Singular)', 'Boys (Plural)'];
+const HV_MATRIX_COLS = ['Simple Present (-/?)', 'Present Cont.', 'Present Perfect', 'Past Cont.', 'Simple Past (-/?)', 'Past Perfect', 'Simple Future'];
+
+function getMatrixCell(subj, col) {
+  const isSg = ['He', 'She', 'It', 'Ram (Singular)'].includes(subj);
+  const s = subj.split(' ')[0];
+  if (col === 'Simple Present (-/?)') return { hv: isSg ? 'does' : 'do', ex: isSg ? `${s} does not play.` : `${s} do not play.` };
+  if (col === 'Present Cont.') { const hv = subj === 'I' ? 'am' : (isSg ? 'is' : 'are'); return { hv, ex: `${s} ${hv} reading now.` }; }
+  if (col === 'Present Perfect') { const hv = isSg ? 'has' : 'have'; return { hv, ex: `${s} ${hv} finished work.` }; }
+  if (col === 'Past Cont.') { const hv = (subj === 'I' || isSg) ? 'was' : 'were'; return { hv, ex: `${s} ${hv} sleeping.` }; }
+  if (col === 'Simple Past (-/?)') return { hv: 'did', ex: `${s} did not go yesterday.` };
+  if (col === 'Past Perfect') return { hv: 'had', ex: `${s} had already eaten.` };
+  return { hv: 'will', ex: `${s} will learn English.` };
+}
+
+const ROADMAP = [
+  { level: 1, title: 'Level 1: Beginner (शुरुआत यहाँ से)', color: 'emerald',
+    doNow: 'Subject Pronouns (I/We/You/They/He/She/It), Sentence Formula (S+V+O), और 3 Simple Tenses सीखें।',
+    skipNow: 'अभी Perfect Continuous, कठिन WH-Questions और Advanced Error Detection छोड़ दें।',
+    steps: [
+      { id: 'r1_1', title: 'Subject Pronouns समझें', type: 'foundation', tab: 'pronouns' },
+      { id: 'r1_2', title: 'Sentence Formula (S + HV + V + O)', type: 'foundation', tab: 'builder' },
+      { id: 'r1_3', title: 'Simple Present Tense', type: 'tense', tid: 'simple-present' },
+      { id: 'r1_4', title: 'Simple Past Tense', type: 'tense', tid: 'simple-past' },
+      { id: 'r1_5', title: 'Simple Future Tense', type: 'tense', tid: 'simple-future' },
+      { id: 'r1_6', title: 'Top Verb Forms (V1-V2-V3) शुरू करें', type: 'view', view: 'verbs' },
+    ] },
+  { level: 2, title: 'Level 2: Elementary (नींव मजबूत करें)', color: 'indigo',
+    doNow: 'तीनों Continuous Tenses, सभी 19 Helping Verbs, do/does/did नियम और Spelling Rules।',
+    skipNow: 'अभी Mixed Timed Test से पहले हर एक टेंस के अलग अभ्यास पूरे करें।',
+    steps: [
+      { id: 'r2_1', title: 'Present Continuous Tense', type: 'tense', tid: 'present-continuous' },
+      { id: 'r2_2', title: 'Past Continuous Tense', type: 'tense', tid: 'past-continuous' },
+      { id: 'r2_3', title: 'Future Continuous Tense', type: 'tense', tid: 'future-continuous' },
+      { id: 'r2_4', title: '19 Helping Verbs & Matrix', type: 'view', view: 'helping-verbs' },
+      { id: 'r2_5', title: 'Spelling Rules (-s/-es/-ies/-ing/-ed)', type: 'foundation', tab: 'spelling' },
+      { id: 'r2_6', title: 'WH-Words Guide', type: 'foundation', tab: 'wh' },
+    ] },
+  { level: 3, title: 'Level 3: Intermediate (असली English)', color: 'amber',
+    doNow: 'Perfect और Perfect Continuous Tenses, since vs for का अंतर, और Translation अभ्यास।',
+    skipNow: 'जल्दबाजी न करें — हर गलत जवाब के हिंदी नियम को ध्यान से पढ़ें।',
+    steps: [
+      { id: 'r3_1', title: 'Present Perfect Tense', type: 'tense', tid: 'present-perfect' },
+      { id: 'r3_2', title: 'Past Perfect Tense', type: 'tense', tid: 'past-perfect' },
+      { id: 'r3_3', title: 'Future Perfect Tense', type: 'tense', tid: 'future-perfect' },
+      { id: 'r3_4', title: 'Since vs For Master Guide', type: 'foundation', tab: 'since-for' },
+      { id: 'r3_5', title: 'Present Perfect Continuous', type: 'tense', tid: 'present-perfect-continuous' },
+      { id: 'r3_6', title: 'Past Perfect Continuous', type: 'tense', tid: 'past-perfect-continuous' },
+      { id: 'r3_7', title: 'Future Perfect Continuous', type: 'tense', tid: 'future-perfect-continuous' },
+    ] },
+  { level: 4, title: 'Level 4: Advanced (मास्टरी)', color: 'rose',
+    doNow: 'Translation, Sentence Correction, Tense Identification और Timed Mixed Test।',
+    skipNow: 'कोई कुछ नहीं छोड़ना है — अब आप पूर्ण अभ्यास के लिए तैयार हैं!',
+    steps: [
+      { id: 'r4_1', title: 'English → Hindi Translation', type: 'view', view: 'trans-eh' },
+      { id: 'r4_2', title: 'Hindi → English Translation', type: 'view', view: 'trans-he' },
+      { id: 'r4_3', title: 'Sentence Correction Game', type: 'view', view: 'correction' },
+      { id: 'r4_4', title: 'Tense Identification Game', type: 'view', view: 'identify' },
+      { id: 'r4_5', title: 'Mixed Timed Grammar Test', type: 'view', view: 'timed-test' },
+    ] },
+];
+
+const TENSES = [
+  {
+    id: 'simple-present', group: 'Present', num: 1, name: 'Simple Present Tense', hiName: 'सामान्य वर्तमान काल',
+    what: 'जब हम रोज़मर्रा के काम, आदतें, पसंद-नापसंद या सार्वभौमिक सत्य (universal truth) बताते हैं, तो Simple Present Tense का उपयोग होता है।',
+    hiMeaning: 'आदत या नियमित कार्य जो वर्तमान में होता है (जैसे: मैं पढ़ता हूँ)।',
+    when: '1) रोज़ की आदतें (I wake up at 6 AM). 2) सामान्य सत्य (The sun rises in the east). 3) समय-सारिणी (The train leaves at 8 PM).',
+    identify: 'हिंदी अंत: ता है, ती है, ते हैं, ता हूँ। English संकेत: always, usually, often, every day, daily, never, sometimes.',
+    purpose: 'नियमित जीवन और तथ्यों को सबसे सरल रूप में व्यक्त करना।',
+    compare: { other: 'Present Continuous', rows: [['आदत / रोज़ का काम', 'अभी इस समय चल रहा काम'], ['I play cricket.', 'I am playing cricket now.'], ['मैं क्रिकेट खेलता हूँ।', 'मैं अभी क्रिकेट खेल रहा हूँ।']] },
+    mistakes: [
+      { wrong: 'He go to school.', right: 'He goes to school.', why: 'He/She/It के साथ Positive वाक्य में क्रिया में s या es लगता है।' },
+      { wrong: 'He does not goes.', right: 'He does not go.', why: 'does आने के बाद मुख्य क्रिया हमेशा अपने मूल रूप (V1) में लौट आती है।' },
+      { wrong: 'I am play cricket.', right: 'I play cricket.', why: 'Simple Present में am/is/are का प्रयोग नहीं होता।' }
+    ],
+    specialRule: '<b>⭐ सबसे ज़रूरी नियम (He/She/It और Does):</b><br>Positive: <code>He plays cricket.</code> (वह क्रिकेट खेलता है।) — यहाँ <b>s</b> लगा है।<br>Negative: <code>He does not play cricket.</code> (वह क्रिकेट नहीं खेलता है।) — <b>does</b> आते ही <b>plays → play</b> बन गया!<br>Question: <code>Does he play cricket?</code> (क्या वह क्रिकेट खेलता है?) — <b>does</b> ने ही "s/es" ले लिया, इसलिए मुख्य क्रिया V1 (play) रहती है।',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + V1(s/es) + O', ex: 'He plays cricket.', hi: 'वह क्रिकेट खेलता है।' },
+      { t: 'Negative (-)', f: 'S + do/does + not + V1 + O', ex: 'He does not play cricket.', hi: 'वह क्रिकेट नहीं खेलता है।' },
+      { t: 'Interrogative (?)', f: 'Do/Does + S + V1 + O?', ex: 'Does he play cricket?', hi: 'क्या वह क्रिकेट खेलता है?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Do/Does + S + not + V1 + O?', ex: 'Does he not play cricket?', hi: 'क्या वह क्रिकेट नहीं खेलता है?' },
+      { t: 'WH-Question (WH?)', f: 'WH + do/does + S + V1 + O?', ex: 'Where does he play cricket?', hi: 'वह क्रिकेट कहाँ खेलता है?' },
+    ],
+    examples: [
+      { en: 'I play cricket.', hi: 'मैं क्रिकेट खेलता हूँ।', br: 'I(S) + play(V1) + cricket(O)', exp: 'I के साथ क्रिया में s/es नहीं लगता।' },
+      { en: 'She goes to school.', hi: 'वह स्कूल जाती है।', br: 'She(S) + goes(V1+es) + to school(O)', exp: 'She एकवचन है और go के अंत में o है, इसलिए es जुड़ा।' },
+      { en: 'They work every day.', hi: 'वे हर दिन काम करते हैं।', br: 'They(S) + work(V1) + every day(Time)', exp: 'They बहुवचन है, इसलिए केवल V1 (work)।' },
+      { en: 'He does not eat meat.', hi: 'वह मांस नहीं खाता है।', br: 'He(S) + does not(HV) + eat(V1) + meat(O)', exp: 'does not के बाद eat (V1) ही आएगा।' },
+      { en: 'Do you speak English?', hi: 'क्या तुम अंग्रेज़ी बोलते हो?', br: 'Do(HV) + you(S) + speak(V1) + English(O)?', exp: 'You के साथ प्रश्न बनाने के लिए शुरू में Do लगता है।' },
+      { en: 'The sun rises in the east.', hi: 'सूर्य पूर्व में उगता है।', br: 'The sun(S) + rises(V1+s) + in the east(C)', exp: 'सार्वभौमिक सत्य हमेशा Simple Present में होता है।' }
+    ]
+  },
+  {
+    id: 'present-continuous', group: 'Present', num: 2, name: 'Present Continuous Tense', hiName: 'अपूर्ण वर्तमान काल',
+    what: 'जो काम बोलने के समय ठीक अभी चल रहा है या पूरा नहीं हुआ है, उसे Present Continuous कहते हैं।',
+    hiMeaning: 'वर्तमान में लगातार चल रहा कार्य (जैसे: मैं पढ़ रहा हूँ)।',
+    when: '1) अभी हो रहे काम (I am reading now). 2) अस्थायी कार्य (He is staying in Pune these days).',
+    identify: 'हिंदी अंत: रहा है, रही है, रहे हैं, रहा हूँ। English संकेत: now, right now, at this moment, currently, look!, listen!.',
+    purpose: 'वर्तमान की live action या गतिविधि दिखाना।',
+    compare: { other: 'Simple Present', rows: [['अभी इस क्षण हो रहा काम', 'रोज़ की आदत'], ['She is reading now.', 'She reads every day.'], ['वह अभी पढ़ रही है।', 'वह रोज़ पढ़ती है।']] },
+    mistakes: [
+      { wrong: 'She playing now.', right: 'She is playing now.', why: 'am/is/are Helping Verb के बिना V+ing नहीं लगता।' },
+      { wrong: 'I am go to market.', right: 'I am going to market.', why: 'am/is/are के बाद क्रिया में ing लगाना ज़रूरी है।' },
+      { wrong: 'I am knowing him.', right: 'I know him.', why: 'Stative verbs (know, love, want, like) में सामान्यतः ing नहीं लगता।' }
+    ],
+    specialRule: '<b>am / is / are नियम:</b><br>• <b>I</b> → <code>am</code><br>• <b>He / She / It / Singular</b> → <code>is</code><br>• <b>We / You / They / Plural</b> → <code>are</code><br>Spelling: write → writing, run → running, lie → lying.',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + am/is/are + V1+ing + O', ex: 'She is reading a book.', hi: 'वह किताब पढ़ रही है।' },
+      { t: 'Negative (-)', f: 'S + am/is/are + not + V1+ing + O', ex: 'She is not reading a book.', hi: 'वह किताब नहीं पढ़ रही है।' },
+      { t: 'Interrogative (?)', f: 'Am/Is/Are + S + V1+ing + O?', ex: 'Is she reading a book?', hi: 'क्या वह किताब पढ़ रही है?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Am/Is/Are + S + not + V1+ing + O?', ex: 'Is she not reading a book?', hi: 'क्या वह किताब नहीं पढ़ रही है?' },
+      { t: 'WH-Question (WH?)', f: 'WH + am/is/are + S + V1+ing + O?', ex: 'What is she reading?', hi: 'वह क्या पढ़ रही है?' },
+    ],
+    examples: [
+      { en: 'I am learning English.', hi: 'मैं अंग्रेज़ी सीख रहा हूँ।', br: 'I(S) + am(HV) + learning(V-ing) + English(O)', exp: 'I के साथ am और learn + ing।' },
+      { en: 'They are playing football.', hi: 'वे फुटबॉल खेल रहे हैं।', br: 'They(S) + are(HV) + playing(V-ing) + football(O)', exp: 'They बहुवचन है, इसलिए are।' },
+      { en: 'He is not watching TV.', hi: 'वह टीवी नहीं देख रहा है।', br: 'He(S) + is not(HV) + watching(V-ing) + TV(O)', exp: 'नकारात्मक में is के बाद not।' },
+      { en: 'Are you coming tomorrow?', hi: 'क्या तुम कल आ रहे हो?', br: 'Are(HV) + you(S) + coming(V-ing) + tomorrow', exp: 'You के साथ Are पहले आता है।' },
+      { en: 'It is raining outside.', hi: 'बाहर बारिश हो रही है।', br: 'It(S) + is(HV) + raining(V-ing) + outside', exp: 'मौसम के लिए It is का प्रयोग।' },
+      { en: 'Why are they shouting?', hi: 'वे क्यों चिल्ला रहे हैं?', br: 'Why(WH) + are(HV) + they(S) + shouting(V-ing)?', exp: 'WH शब्द के तुरंत बाद Helping Verb।' }
+    ]
+  },
+  {
+    id: 'present-perfect', group: 'Present', num: 3, name: 'Present Perfect Tense', hiName: 'पूर्ण वर्तमान काल',
+    what: 'वह काम जो अभी-अभी या हाल ही में पूरा हो चुका है और जिसका असर वर्तमान से जुड़ा है।',
+    hiMeaning: 'काम पूरा हो चुका है (जैसे: मैंने खाना खा लिया है)।',
+    when: '1) अभी पूरा हुआ काम (I have finished). 2) जीवन का अनुभव (I have visited Delhi). 3) जब समय न बताया हो।',
+    identify: 'हिंदी अंत: चुका है, चुकी है, चुके हैं, लिया है, दिया है, गया है। English संकेत: just, already, yet, ever, never, recently.',
+    purpose: 'भूतकाल में समाप्त लेकिन वर्तमान से जुड़े परिणाम बताना।',
+    compare: { other: 'Simple Past', rows: [['समय निश्चित नहीं / अभी असर है', 'बीते समय (yesterday, 2020) के साथ'], ['I have eaten food.', 'I ate food an hour ago.'], ['मैंने खाना खा लिया है।', 'मैंने एक घंटे पहले खाना खाया।']] },
+    mistakes: [
+      { wrong: 'I have went there.', right: 'I have gone there.', why: 'has/have के बाद हमेशा Verb की 3rd form (V3) आती है।' },
+      { wrong: 'She have finished work.', right: 'She has finished work.', why: 'She/He/It के साथ has लगता है, have नहीं।' },
+      { wrong: 'I have seen him yesterday.', right: 'I saw him yesterday.', why: 'yesterday जैसे बीते समय के साथ Present Perfect नहीं, Simple Past आता है।' }
+    ],
+    specialRule: '<b>has / have नियम (हमेशा V3 के साथ):</b><br>• <b>I, We, You, They, Plural</b> → <code>have + V3</code><br>• <b>He, She, It, Singular</b> → <code>has + V3</code>',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + has/have + V3 + O', ex: 'I have completed my work.', hi: 'मैंने अपना काम पूरा कर लिया है।' },
+      { t: 'Negative (-)', f: 'S + has/have + not + V3 + O', ex: 'I have not completed my work.', hi: 'मैंने अपना काम पूरा नहीं किया है।' },
+      { t: 'Interrogative (?)', f: 'Has/Have + S + V3 + O?', ex: 'Have you completed your work?', hi: 'क्या तुमने अपना काम पूरा कर लिया है?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Has/Have + S + not + V3 + O?', ex: 'Have you not seen this movie?', hi: 'क्या तुमने यह फिल्म नहीं देखी है?' },
+      { t: 'WH-Question (WH?)', f: 'WH + has/have + S + V3 + O?', ex: 'Where has he gone?', hi: 'वह कहाँ गया है?' },
+    ],
+    examples: [
+      { en: 'I have eaten lunch.', hi: 'मैंने दोपहर का खाना खा लिया है।', br: 'I(S) + have(HV) + eaten(V3) + lunch(O)', exp: 'eat की तीसरी फॉर्म eaten है।' },
+      { en: 'She has written a letter.', hi: 'उसने एक पत्र लिखा है।', br: 'She(S) + has(HV) + written(V3) + a letter(O)', exp: 'She के साथ has और write→written।' },
+      { en: 'They have gone home.', hi: 'वे घर जा चुके हैं।', br: 'They(S) + have(HV) + gone(V3) + home', exp: 'go की V3 फॉर्म gone होती है।' },
+      { en: 'He has not called yet.', hi: 'उसने अभी तक कॉल नहीं किया है।', br: 'He(S) + has not(HV) + called(V3) + yet', exp: 'yet अक्सर नकारात्मक वाक्यों के अंत में आता है।' },
+      { en: 'Have you ever visited Goa?', hi: 'क्या तुम कभी गोवा गए हो?', br: 'Have(HV) + you(S) + ever + visited(V3) + Goa?', exp: 'अनुभव पूछने के लिए ever का प्रयोग।' },
+      { en: 'We have just arrived.', hi: 'हम अभी-अभी पहुँचे हैं।', br: 'We(S) + have(HV) + just + arrived(V3)', exp: 'just का मतलब तुरंत पहले होता है।' }
+    ]
+  },
+  {
+    id: 'present-perfect-continuous', group: 'Present', num: 4, name: 'Present Perfect Continuous', hiName: 'पूर्ण अपूर्ण वर्तमान काल',
+    what: 'वह काम जो भूतकाल में किसी समय शुरू हुआ था और अभी भी लगातार चल रहा है।',
+    hiMeaning: 'किसी समय से लगातार चल रहा कार्य (जैसे: वह सुबह से पढ़ रहा है)।',
+    when: 'जब काम की शुरुआत का समय या अवधि (since/for) दी गई हो और काम अभी भी जारी हो।',
+    identify: 'हिंदी अंत: से रहा है, से रही है, से रहे हैं। English संकेत: since + निश्चित समय, for + अवधि।',
+    purpose: 'काम की अवधि (duration) पर ज़ोर देना।',
+    compare: { other: 'Present Continuous', rows: [['समय (since/for) बताया जाता है', 'समय नहीं बताया जाता'], ['I have been reading for 2 hours.', 'I am reading.'], ['मैं 2 घंटे से पढ़ रहा हूँ।', 'मैं पढ़ रहा हूँ।']] },
+    mistakes: [
+      { wrong: 'I am living here since 2020.', right: 'I have been living here since 2020.', why: 'since/for आने पर Present Continuous नहीं, Present Perfect Continuous आता है।' },
+      { wrong: 'He has been working since 2 hours.', right: 'He has been working for 2 hours.', why: '2 hours एक अवधि है, इसलिए for आएगा।' },
+      { wrong: 'They has been playing.', right: 'They have been playing.', why: 'They बहुवचन है, इसलिए have been।' }
+    ],
+    specialRule: '<b>Since vs For:</b> निश्चित समय (morning, 2020, Monday, 5 PM) → <code>since</code> | समय की अवधि (2 hours, 3 days, 5 years) → <code>for</code>.',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + has/have + been + V1+ing + O + since/for + Time', ex: 'She has been studying for 2 hours.', hi: 'वह 2 घंटे से पढ़ रही है।' },
+      { t: 'Negative (-)', f: 'S + has/have + not + been + V1+ing + O + since/for + Time', ex: 'She has not been studying since morning.', hi: 'वह सुबह से नहीं पढ़ रही है।' },
+      { t: 'Interrogative (?)', f: 'Has/Have + S + been + V1+ing + O + since/for + Time?', ex: 'Have you been waiting for long?', hi: 'क्या तुम लंबे समय से इंतजार कर रहे हो?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Has/Have + S + not + been + V1+ing + O + since/for + Time?', ex: 'Has it not been raining since morning?', hi: 'क्या सुबह से बारिश नहीं हो रही है?' },
+      { t: 'WH-Question (WH?)', f: 'WH + has/have + S + been + V1+ing + O + since/for + Time?', ex: 'How long have you been living here?', hi: 'तुम यहाँ कब से रह रहे हो?' },
+    ],
+    examples: [
+      { en: 'I have been learning English for 3 months.', hi: 'मैं 3 महीनों से अंग्रेज़ी सीख रहा हूँ।', br: 'I + have been + learning + English + for 3 months', exp: '3 months अवधि है इसलिए for।' },
+      { en: 'It has been raining since morning.', hi: 'सुबह से बारिश हो रही है।', br: 'It + has been + raining + since morning', exp: 'morning निश्चित समय है इसलिए since।' },
+      { en: 'He has been working here since 2021.', hi: 'वह 2021 से यहाँ काम कर रहा है।', br: 'He + has been + working + here + since 2021', exp: 'He के साथ has been।' },
+      { en: 'They have been playing since 4 PM.', hi: 'वे 4 बजे से खेल रहे हैं।', br: 'They + have been + playing + since 4 PM', exp: 'They के साथ have been।' },
+      { en: 'We have not been talking for a week.', hi: 'हम एक हफ्ते से बात नहीं कर रहे हैं।', br: 'We + have not been + talking + for a week', exp: 'not हमेशा have और been के बीच आता है।' },
+      { en: 'Have you been exercising daily?', hi: 'क्या तुम रोज़ कसरत करते आ रहे हो?', br: 'Have + you + been + exercising + daily?', exp: 'प्रश्न में Have शुरू में।' }
+    ]
+  },
+  {
+    id: 'simple-past', group: 'Past', num: 5, name: 'Simple Past Tense', hiName: 'सामान्य भूतकाल',
+    what: 'वह काम जो भूतकाल (past) में किसी निश्चित समय पर पूरा हो चुका है।',
+    hiMeaning: 'बीते समय में हुआ कार्य (जैसे: मैंने खाना खाया / मैं स्कूल गया)।',
+    when: 'कल, पिछले साल, एक घंटे पहले जैसी बीती घटनाएं और कहानियाँ सुनाने के लिए।',
+    identify: 'हिंदी अंत: आया, गया, खाया, था/थी/थे (क्रिया के बाद)। English संकेत: yesterday, ago, last week, last year, in 2019.',
+    purpose: 'बीते समय की समाप्त घटना को सीधे बताना।',
+    compare: { other: 'Present Perfect', rows: [['बीता समय बताया जाता है', 'समय नहीं बताया जाता'], ['I went yesterday.', 'I have gone.'], ['मैं कल गया था।', 'मैं जा चुका हूँ।']] },
+    mistakes: [
+      { wrong: 'I did not went there.', right: 'I did not go there.', why: 'did के बाद मुख्य क्रिया हमेशा V1 (base form) में आती है।' },
+      { wrong: 'Did you ate food?', right: 'Did you eat food?', why: 'Did के साथ V2 नहीं, V1 (eat) लगता है।' },
+      { wrong: 'I was went to school.', right: 'I went to school.', why: 'Simple Past के Positive में was/were नहीं आता, सीधे V2।' }
+    ],
+    specialRule: '<b>⭐ सबसे ज़रूरी नियम (Did + V1 Reset):</b><br>Positive: <code>He went to school.</code> (यहाँ <b>V2: went</b> है)<br>Negative: <code>He did not go to school.</code> (<b>did</b> आते ही <b>went → go</b> बन गया!)<br>Question: <code>Did he go to school?</code> (<b>did</b> के बाद हमेशा <b>V1: go</b> रहता है।)',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + V2 + O', ex: 'He played cricket yesterday.', hi: 'उसने कल क्रिकेट खेला।' },
+      { t: 'Negative (-)', f: 'S + did + not + V1 + O', ex: 'He did not play cricket yesterday.', hi: 'उसने कल क्रिकेट नहीं खेला।' },
+      { t: 'Interrogative (?)', f: 'Did + S + V1 + O?', ex: 'Did he play cricket yesterday?', hi: 'क्या उसने कल क्रिकेट खेला?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Did + S + not + V1 + O?', ex: 'Did he not play yesterday?', hi: 'क्या उसने कल नहीं खेला?' },
+      { t: 'WH-Question (WH?)', f: 'WH + did + S + V1 + O?', ex: 'When did he go home?', hi: 'वह घर कब गया?' },
+    ],
+    examples: [
+      { en: 'I met him yesterday.', hi: 'मैं कल उससे मिला।', br: 'I(S) + met(V2) + him(O) + yesterday', exp: 'meet की V2 फॉर्म met है।' },
+      { en: 'She cooked delicious food.', hi: 'उसने स्वादिष्ट खाना बनाया।', br: 'She(S) + cooked(V2) + delicious food(O)', exp: 'cook की V2 फॉर्म cooked।' },
+      { en: 'They did not come.', hi: 'वे नहीं आए।', br: 'They(S) + did not(HV) + come(V1)', exp: 'did not के बाद come (V1)।' },
+      { en: 'Did you watch the match?', hi: 'क्या तुमने मैच देखा?', br: 'Did(HV) + you(S) + watch(V1) + the match(O)?', exp: 'प्रश्न में Did पहले और V1।' },
+      { en: 'We bought a new phone.', hi: 'हमने एक नया फोन खरीदा।', br: 'We(S) + bought(V2) + a new phone(O)', exp: 'buy की V2 फॉर्म bought।' },
+      { en: 'Why did she cry?', hi: 'वह क्यों रोई?', br: 'Why(WH) + did(HV) + she(S) + cry(V1)?', exp: 'WH के बाद did + S + V1।' }
+    ]
+  },
+  {
+    id: 'past-continuous', group: 'Past', num: 6, name: 'Past Continuous Tense', hiName: 'अपूर्ण भूतकाल',
+    what: 'भूतकाल में किसी समय कोई काम लगातार चल रहा था।',
+    hiMeaning: 'बीते समय में जारी कार्य (जैसे: वह सो रहा था)।',
+    when: '1) कल किसी खास समय चल रहा काम। 2) जब एक काम चल रहा था और दूसरा अचानक हुआ (When I called, she was cooking)।',
+    identify: 'हिंदी अंत: रहा था, रही थी, रहे थे। English संकेत: while, when, at that time, yesterday at 5 PM.',
+    purpose: 'भूतकाल का चलता हुआ दृश्य दिखाना।',
+    compare: { other: 'Simple Past', rows: [['चल रहा काम (Background)', 'पूरा हुआ / अचानक काम'], ['I was reading.', 'He came in.'], ['मैं पढ़ रहा था।', 'वह अंदर आया।']] },
+    mistakes: [
+      { wrong: 'They was playing.', right: 'They were playing.', why: 'They बहुवचन है, इसके साथ were लगता है।' },
+      { wrong: 'I were sleeping.', right: 'I was sleeping.', why: 'I के साथ was का प्रयोग होता है।' },
+      { wrong: 'She was read a book.', right: 'She was reading a book.', why: 'was/were के बाद V1+ing लगता है।' }
+    ],
+    specialRule: '<b>was / were नियम:</b><br>• <b>I, He, She, It, Singular</b> → <code>was + V1+ing</code><br>• <b>We, You, They, Plural</b> → <code>were + V1+ing</code>',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + was/were + V1+ing + O', ex: 'They were watching a movie.', hi: 'वे फिल्म देख रहे थे।' },
+      { t: 'Negative (-)', f: 'S + was/were + not + V1+ing + O', ex: 'They were not watching a movie.', hi: 'वे फिल्म नहीं देख रहे थे।' },
+      { t: 'Interrogative (?)', f: 'Was/Were + S + V1+ing + O?', ex: 'Were they watching a movie?', hi: 'क्या वे फिल्म देख रहे थे?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Was/Were + S + not + V1+ing + O?', ex: 'Were they not studying?', hi: 'क्या वे पढ़ नहीं रहे थे?' },
+      { t: 'WH-Question (WH?)', f: 'WH + was/were + S + V1+ing + O?', ex: 'What were you doing?', hi: 'तुम क्या कर रहे थे?' },
+    ],
+    examples: [
+      { en: 'I was sleeping at 10 PM.', hi: 'मैं रात 10 बजे सो रहा था।', br: 'I + was + sleeping + at 10 PM', exp: 'I के साथ was + ing।' },
+      { en: 'She was writing a letter.', hi: 'वह एक पत्र लिख रही थी।', br: 'She + was + writing + a letter', exp: 'She एकवचन → was।' },
+      { en: 'We were playing in the rain.', hi: 'हम बारिश में खेल रहे थे।', br: 'We + were + playing + in the rain', exp: 'We बहुवचन → were।' },
+      { en: 'He was not listening to me.', hi: 'वह मेरी बात नहीं सुन रहा था।', br: 'He + was not + listening + to me', exp: 'was के बाद not।' },
+      { en: 'Were you calling me?', hi: 'क्या तुम मुझे कॉल कर रहे थे?', br: 'Were + you + calling + me?', exp: 'You के साथ Were।' },
+      { en: 'While I was cooking, he arrived.', hi: 'जब मैं खाना बना रहा था, वह आया।', br: 'While + Past Cont., Simple Past', exp: 'while के साथ जारी काम आता है।' }
+    ]
+  },
+  {
+    id: 'past-perfect', group: 'Past', num: 7, name: 'Past Perfect Tense', hiName: 'पूर्ण भूतकाल',
+    what: 'भूतकाल में दो काम हुए हों, तो उनमें से जो काम पहले पूरा हो चुका था, वह Past Perfect में होता है।',
+    hiMeaning: 'बीते समय से पहले ही पूरा हो चुका काम (जैसे: ट्रेन जा चुकी थी)।',
+    when: 'before/after वाले वाक्यों में पहला पूरा काम बताने के लिए।',
+    identify: 'हिंदी अंत: चुका था, चुकी थी, चुके थे, लिया था, गया था। English संकेत: before, after, already, by the time.',
+    purpose: 'भूतकाल की दो घटनाओं का सही क्रम दिखाना।',
+    compare: { other: 'Simple Past', rows: [['पहला काम (पहले पूरा हुआ)', 'दूसरा काम (बाद में हुआ)'], ['The train had left', 'before I reached.'], ['ट्रेन जा चुकी थी', 'मेरे पहुँचने से पहले।']] },
+    mistakes: [
+      { wrong: 'He had went home.', right: 'He had gone home.', why: 'had के बाद हमेशा V3 आती है।' },
+      { wrong: 'She had ate dinner.', right: 'She had eaten dinner.', why: 'eat की V3 फॉर्म eaten है।' },
+      { wrong: 'I reached before the train left.', right: 'I reached before the train had left.', why: 'पहले हुए काम में had + V3 लगाना बेहतर और स्पष्ट होता है।' }
+    ],
+    specialRule: 'सभी Subjects (I, We, You, They, He, She, It) के साथ एक ही Helping Verb: <code>had + V3</code>।',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + had + V3 + O', ex: 'She had finished her work.', hi: 'वह अपना काम पूरा कर चुकी थी।' },
+      { t: 'Negative (-)', f: 'S + had + not + V3 + O', ex: 'She had not finished her work.', hi: 'उसने अपना काम पूरा नहीं किया था।' },
+      { t: 'Interrogative (?)', f: 'Had + S + V3 + O?', ex: 'Had she finished her work?', hi: 'क्या वह अपना काम पूरा कर चुकी थी?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Had + S + not + V3 + O?', ex: 'Had he not told you?', hi: 'क्या उसने तुम्हें नहीं बताया था?' },
+      { t: 'WH-Question (WH?)', f: 'WH + had + S + V3 + O?', ex: 'Where had they gone?', hi: 'वे कहाँ चले गए थे?' },
+    ],
+    examples: [
+      { en: 'The train had left before I arrived.', hi: 'मेरे पहुँचने से पहले ट्रेन जा चुकी थी।', br: 'The train + had left(V3) + before + I arrived(V2)', exp: 'ट्रेन पहले गई इसलिए had left।' },
+      { en: 'I had already seen that movie.', hi: 'मैं वह फिल्म पहले ही देख चुका था।', br: 'I + had already + seen(V3) + that movie', exp: 'see की V3 फॉर्म seen।' },
+      { en: 'They had eaten before we came.', hi: 'हमारे आने से पहले वे खा चुके थे।', br: 'They + had eaten(V3) + before we came', exp: 'had + eaten (V3)।' },
+      { en: 'She had not studied for the test.', hi: 'उसने परीक्षा के लिए पढ़ाई नहीं की थी।', br: 'She + had not + studied(V3)', exp: 'study → studied।' },
+      { en: 'Had you locked the door?', hi: 'क्या तुमने दरवाज़ा बंद किया था?', br: 'Had + you + locked(V3) + the door?', exp: 'Had शुरू में प्रश्न के लिए।' },
+      { en: 'The patient had died before the doctor came.', hi: 'डॉक्टर के आने से पहले मरीज़ मर चुका था।', br: 'The patient + had died + before doctor came', exp: 'यह सबसे प्रसिद्ध उदाहरण है।' }
+    ]
+  },
+  {
+    id: 'past-perfect-continuous', group: 'Past', num: 8, name: 'Past Perfect Continuous', hiName: 'पूर्ण अपूर्ण भूतकाल',
+    what: 'भूतकाल में कोई काम एक समय से शुरू होकर दूसरे समय तक लगातार चल रहा था।',
+    hiMeaning: 'बीते समय में किसी अवधि से चल रहा काम (जैसे: वह दो घंटे से पढ़ रहा था)।',
+    when: 'भूतकाल के किसी काम की अवधि (since/for) दिखाने के लिए।',
+    identify: 'हिंदी अंत: से रहा था, से रही थी, से रहे थे। English संकेत: since/for + past time/event.',
+    purpose: 'भूतकाल में लगातार चली मेहनत या इंतजार की अवधि दिखाना।',
+    compare: { other: 'Past Continuous', rows: [['समय (since/for) होता है', 'समय नहीं होता'], ['He had been waiting for 2 hours.', 'He was waiting.'], ['वह 2 घंटे से इंतजार कर रहा था।', 'वह इंतजार कर रहा था।']] },
+    mistakes: [
+      { wrong: 'He was working for 3 hours before I came.', right: 'He had been working for 3 hours before I came.', why: 'for 3 hours के साथ Past Perfect Continuous सही है।' },
+      { wrong: 'She had been read since morning.', right: 'She had been reading since morning.', why: 'had been के बाद V1+ing लगता है।' },
+      { wrong: 'They had working here for years.', right: 'They had been working here for years.', why: 'been लगाना ज़रूरी है।' }
+    ],
+    specialRule: 'सभी Subjects के साथ: <code>had been + V1+ing + since/for + Time</code>।',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + had + been + V1+ing + O + since/for + Time', ex: 'He had been working for 2 hours.', hi: 'वह 2 घंटे से काम कर रहा था।' },
+      { t: 'Negative (-)', f: 'S + had + not + been + V1+ing + O + since/for + Time', ex: 'He had not been working since morning.', hi: 'वह सुबह से काम नहीं कर रहा था।' },
+      { t: 'Interrogative (?)', f: 'Had + S + been + V1+ing + O + since/for + Time?', ex: 'Had he been waiting for long?', hi: 'क्या वह लंबे समय से इंतजार कर रहा था?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Had + S + not + been + V1+ing + O + since/for + Time?', ex: 'Had she not been studying?', hi: 'क्या वह पढ़ नहीं रही थी?' },
+      { t: 'WH-Question (WH?)', f: 'WH + had + S + been + V1+ing + O + since/for + Time?', ex: 'Why had you been crying?', hi: 'तुम क्यों रो रहे थे?' },
+    ],
+    examples: [
+      { en: 'I had been studying for 3 hours.', hi: 'मैं 3 घंटे से पढ़ रहा था।', br: 'I + had been + studying + for 3 hours', exp: '3 hours अवधि के लिए for।' },
+      { en: 'She had been living there since 2018.', hi: 'वह 2018 से वहाँ रह रही थी।', br: 'She + had been + living + there + since 2018', exp: '2018 निश्चित साल है इसलिए since।' },
+      { en: 'It had been raining all night.', hi: 'पूरी रात बारिश होती रही थी।', br: 'It + had been + raining + all night', exp: 'all night भी अवधि दिखाता है।' },
+      { en: 'They had been playing since 5 PM.', hi: 'वे 5 बजे से खेल रहे थे।', br: 'They + had been + playing + since 5 PM', exp: 'सभी कर्ताओं के साथ had been।' },
+      { en: 'He had not been sleeping well.', hi: 'वह ठीक से नहीं सो रहा था।', br: 'He + had not been + sleeping + well', exp: 'had और been के बीच not।' },
+      { en: 'Had you been waiting for me?', hi: 'क्या तुम मेरा इंतजार कर रहे थे?', br: 'Had + you + been + waiting + for me?', exp: 'Had शुरू में।' }
+    ]
+  },
+  {
+    id: 'simple-future', group: 'Future', num: 9, name: 'Simple Future Tense', hiName: 'सामान्य भविष्य काल',
+    what: 'वह काम जो आने वाले समय (भविष्य) में होगा।',
+    hiMeaning: 'भविष्य में होने वाला कार्य (जैसे: मैं कल जाऊँगा)।',
+    when: 'भविष्य की योजनाएं, वादे, फैसले और पूर्वानुमान बताने के लिए।',
+    identify: 'हिंदी अंत: गा, गे, गी। English संकेत: tomorrow, next week, next year, soon, later.',
+    purpose: 'आने वाले समय का काम सरलता से बताना।',
+    compare: { other: 'Future Continuous', rows: [['काम होगा (सामान्य)', 'काम चल रहा होगा'], ['I will study tomorrow.', 'I will be studying at 8 PM.'], ['मैं कल पढ़ूँगा।', 'मैं रात 8 बजे पढ़ रहा होऊँगा।']] },
+    mistakes: [
+      { wrong: 'He will goes to school.', right: 'He will go to school.', why: 'will के बाद हमेशा V1 (base form) आती है।' },
+      { wrong: 'I will going tomorrow.', right: 'I will go tomorrow.', why: 'Simple Future में ing नहीं लगता।' },
+      { wrong: 'Will he comes?', right: 'Will he come?', why: 'will के साथ s/es नहीं लगता।' }
+    ],
+    specialRule: 'आधुनिक English में सभी Subjects के साथ <code>will + V1</code> का प्रयोग होता है। सुझाव के लिए I/We के साथ <code>shall</code> (जैसे: Shall we go?)।',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + will + V1 + O', ex: 'I will call you tomorrow.', hi: 'मैं तुम्हें कल कॉल करूँगा।' },
+      { t: 'Negative (-)', f: 'S + will + not + V1 + O', ex: 'I will not call you tomorrow.', hi: 'मैं तुम्हें कल कॉल नहीं करूँगा।' },
+      { t: 'Interrogative (?)', f: 'Will + S + V1 + O?', ex: 'Will you call me tomorrow?', hi: 'क्या तुम मुझे कल कॉल करोगे?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Will + S + not + V1 + O?', ex: 'Will you not come?', hi: 'क्या तुम नहीं आओगे?' },
+      { t: 'WH-Question (WH?)', f: 'WH + will + S + V1 + O?', ex: 'When will you come?', hi: 'तुम कब आओगे?' },
+    ],
+    examples: [
+      { en: 'I will learn English.', hi: 'मैं अंग्रेज़ी सीखूँगा।', br: 'I + will + learn(V1) + English', exp: 'will + V1।' },
+      { en: 'She will visit us soon.', hi: 'वह जल्द ही हमसे मिलने आएगी।', br: 'She + will + visit(V1) + us + soon', exp: 'She के साथ भी will + V1।' },
+      { en: 'They will win the match.', hi: 'वे मैच जीतेंगे।', br: 'They + will + win(V1) + the match', exp: 'भविष्य की संभावना।' },
+      { en: 'He will not tell a lie.', hi: 'वह झूठ नहीं बोलेगा।', br: 'He + will not + tell(V1) + a lie', exp: 'will not का संक्षिप्त रूप won’t है।' },
+      { en: 'Will it rain today?', hi: 'क्या आज बारिश होगी?', br: 'Will + it + rain(V1) + today?', exp: 'प्रश्न में Will सबसे पहले।' },
+      { en: 'Where will you stay?', hi: 'तुम कहाँ ठहरोगे?', br: 'Where + will + you + stay(V1)?', exp: 'WH के बाद will + S + V1।' }
+    ]
+  },
+  {
+    id: 'future-continuous', group: 'Future', num: 10, name: 'Future Continuous Tense', hiName: 'अपूर्ण भविष्य काल',
+    what: 'भविष्य में किसी निश्चित समय पर कोई काम लगातार चल रहा होगा।',
+    hiMeaning: 'आने वाले समय में जारी कार्य (जैसे: वह इस समय पढ़ रहा होगा)।',
+    when: 'कल शाम 6 बजे या अगले सोमवार को चल रहे किसी काम के लिए।',
+    identify: 'हिंदी अंत: रहा होगा, रही होगी, रहे होंगे। English संकेत: at this time tomorrow, next week at 5 PM.',
+    purpose: 'भविष्य में किसी समय पर चल रही गतिविधि का अनुमान।',
+    compare: { other: 'Simple Future', rows: [['जारी काम', 'सामान्य भविष्य कार्य'], ['She will be sleeping at 11.', 'She will sleep at 11.'], ['वह 11 बजे सो रही होगी।', 'वह 11 बजे सोएगी।']] },
+    mistakes: [
+      { wrong: 'I will be wait for you.', right: 'I will be waiting for you.', why: 'will be के बाद V1+ing आता है।' },
+      { wrong: 'She will playing tomorrow.', right: 'She will be playing tomorrow.', why: 'ing से पहले be लगाना ज़रूरी है।' },
+      { wrong: 'He will not be goes.', right: 'He will not be going.', why: 'go की ing फॉर्म going।' }
+    ],
+    specialRule: 'सभी Subjects के साथ: <code>will be + V1+ing</code>। Negative में: <code>will not be</code>।',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + will + be + V1+ing + O', ex: 'He will be working at 8 PM.', hi: 'वह रात 8 बजे काम कर रहा होगा।' },
+      { t: 'Negative (-)', f: 'S + will + not + be + V1+ing + O', ex: 'He will not be working at 8 PM.', hi: 'वह रात 8 बजे काम नहीं कर रहा होगा।' },
+      { t: 'Interrogative (?)', f: 'Will + S + be + V1+ing + O?', ex: 'Will he be working at 8 PM?', hi: 'क्या वह रात 8 बजे काम कर रहा होगा?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Will + S + not + be + V1+ing + O?', ex: 'Will she not be coming?', hi: 'क्या वह नहीं आ रही होगी?' },
+      { t: 'WH-Question (WH?)', f: 'WH + will + S + be + V1+ing + O?', ex: 'What will you be doing tomorrow?', hi: 'तुम कल क्या कर रहे होंगे?' },
+    ],
+    examples: [
+      { en: 'I will be traveling tomorrow.', hi: 'मैं कल यात्रा कर रहा होऊँगा।', br: 'I + will be + traveling + tomorrow', exp: 'will be + ing।' },
+      { en: 'She will be cooking dinner.', hi: 'वह रात का खाना बना रही होगी।', br: 'She + will be + cooking + dinner', exp: 'भविष्य में जारी काम।' },
+      { en: 'They will be playing cricket.', hi: 'वे क्रिकेट खेल रहे होंगे।', br: 'They + will be + playing + cricket', exp: 'They के साथ will be।' },
+      { en: 'We will not be waiting.', hi: 'हम इंतजार नहीं कर रहे होंगे।', br: 'We + will not be + waiting', exp: 'not हमेशा will के बाद आता है।' },
+      { en: 'Will you be joining us?', hi: 'क्या तुम हमारे साथ जुड़ रहे होंगे?', br: 'Will + you + be + joining + us?', exp: 'प्रश्न में Will पहले, be बाद में।' },
+      { en: 'At 5 PM, he will be studying.', hi: 'शाम 5 बजे वह पढ़ रहा होगा।', br: 'At 5 PM, he + will be + studying', exp: 'निश्चित समय के साथ प्रयोग।' }
+    ]
+  },
+  {
+    id: 'future-perfect', group: 'Future', num: 11, name: 'Future Perfect Tense', hiName: 'पूर्ण भविष्य काल',
+    what: 'भविष्य के किसी निश्चित समय तक कोई काम पूरी तरह समाप्त हो चुका होगा।',
+    hiMeaning: 'आने वाले समय तक पूरा हो चुका काम (जैसे: वह शाम तक आ चुका होगा)।',
+    when: 'जब by tomorrow, by 5 PM, by next week जैसे समय दिए हों।',
+    identify: 'हिंदी अंत: चुका होगा, चुकी होगी, चुके होंगे। English संकेत: by tomorrow, by then, by next year.',
+    purpose: 'भविष्य की deadline तक पूरा होने वाला कार्य बताना।',
+    compare: { other: 'Future Continuous', rows: [['काम समाप्त हो चुका होगा', 'काम चल रहा होगा'], ['I will have finished by 5.', 'I will be working at 5.'], ['मैं 5 बजे तक खत्म कर चुका होऊँगा।', 'मैं 5 बजे काम कर रहा होऊँगा।']] },
+    mistakes: [
+      { wrong: 'He will has finished.', right: 'He will have finished.', why: 'will के बाद कभी has नहीं आता, हमेशा have आता है।' },
+      { wrong: 'I will have finish my work.', right: 'I will have finished my work.', why: 'will have के बाद V3 (finished) आती है।' },
+      { wrong: 'She will have went.', right: 'She will have gone.', why: 'go की V3 फॉर्म gone है।' }
+    ],
+    specialRule: 'सभी Subjects (He/She/It सहित) के साथ: <code>will have + V3</code>। (यहाँ कभी has नहीं लगता!)',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + will + have + V3 + O', ex: 'I will have finished by 5 PM.', hi: 'मैं शाम 5 बजे तक पूरा कर चुका होऊँगा।' },
+      { t: 'Negative (-)', f: 'S + will + not + have + V3 + O', ex: 'I will not have finished by 5 PM.', hi: 'मैंने शाम 5 बजे तक पूरा नहीं किया होगा।' },
+      { t: 'Interrogative (?)', f: 'Will + S + have + V3 + O?', ex: 'Will you have finished by 5 PM?', hi: 'क्या तुम 5 बजे तक पूरा कर चुके होंगे?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Will + S + not + have + V3 + O?', ex: 'Will he not have reached?', hi: 'क्या वह नहीं पहुँच चुका होगा?' },
+      { t: 'WH-Question (WH?)', f: 'WH + will + S + have + V3 + O?', ex: 'When will they have arrived?', hi: 'वे कब तक पहुँच चुके होंगे?' },
+    ],
+    examples: [
+      { en: 'She will have reached home by 6.', hi: 'वह 6 बजे तक घर पहुँच चुकी होगी।', br: 'She + will have + reached(V3) + home + by 6', exp: 'by 6 deadline दिखाता है।' },
+      { en: 'They will have built the house.', hi: 'वे घर बना चुके होंगे।', br: 'They + will have + built(V3) + the house', exp: 'build की V3 फॉर्म built है।' },
+      { en: 'I will have read this book.', hi: 'मैं यह किताब पढ़ चुका होऊँगा।', br: 'I + will have + read(V3) + this book', exp: 'read की V3 spelling वही है (उच्चारण: रेड)।' },
+      { en: 'He will not have left yet.', hi: 'वह अभी तक नहीं गया होगा।', br: 'He + will not have + left(V3) + yet', exp: 'leave की V3 फॉर्म left।' },
+      { en: 'Will she have cooked dinner?', hi: 'क्या वह खाना बना चुकी होगी?', br: 'Will + she + have + cooked(V3) + dinner?', exp: 'Will शुरू में, have बाद में।' },
+      { en: 'By 2027, I will have learned English.', hi: '2027 तक मैं अंग्रेज़ी सीख चुका होऊँगा।', br: 'By 2027, I + will have + learned', exp: 'भविष्य का लक्ष्य।' }
+    ]
+  },
+  {
+    id: 'future-perfect-continuous', group: 'Future', num: 12, name: 'Future Perfect Continuous', hiName: 'पूर्ण अपूर्ण भविष्य काल',
+    what: 'भविष्य में किसी समय तक कोई काम लगातार एक अवधि से चलता आ रहा होगा।',
+    hiMeaning: 'भविष्य में किसी समय से लगातार जारी कार्य।',
+    when: 'भविष्य में किसी तारीख या समय तक कार्य की कुल अवधि बताने के लिए।',
+    identify: 'हिंदी अंत: से रहा होगा, से रही होगी, से रहे होंगे। English संकेत: by next month + for/since.',
+    purpose: 'भविष्य के बिंदु तक लगातार चले काम की समय-अवधि दर्शाना।',
+    compare: { other: 'Future Perfect', rows: [['जारी रहने की अवधि', 'काम पूरा होने की स्थिति'], ['I will have been working for 2 years.', 'I will have finished the project.'], ['मुझे काम करते 2 साल हो रहे होंगे।', 'मैं प्रोजेक्ट पूरा कर चुका होऊँगा।']] },
+    mistakes: [
+      { wrong: 'He will has been working.', right: 'He will have been working.', why: 'will के साथ हमेशा have आता है, has नहीं।' },
+      { wrong: 'I will have been work for 2 hours.', right: 'I will have been working for 2 hours.', why: 'been के बाद V1+ing आता है।' },
+      { wrong: 'She will have been reading since 2 hours.', right: 'She will have been reading for 2 hours.', why: '2 hours के लिए for।' }
+    ],
+    specialRule: 'सभी Subjects के साथ: <code>will have been + V1+ing + since/for + Time</code>।',
+    formulas: [
+      { t: 'Positive (+)', f: 'S + will + have + been + V1+ing + O + since/for + Time', ex: 'I will have been working for 3 years.', hi: 'मैं 3 सालों से काम कर रहा होऊँगा।' },
+      { t: 'Negative (-)', f: 'S + will + not + have + been + V1+ing + O + since/for + Time', ex: 'He will not have been living here for long.', hi: 'वह यहाँ लंबे समय से नहीं रह रहा होगा।' },
+      { t: 'Interrogative (?)', f: 'Will + S + have + been + V1+ing + O + since/for + Time?', ex: 'Will you have been studying for 2 hours?', hi: 'क्या तुम 2 घंटे से पढ़ रहे होंगे?' },
+      { t: 'Neg-Interrogative (-?)', f: 'Will + S + not + have + been + V1+ing + O + since/for + Time?', ex: 'Will she not have been waiting?', hi: 'क्या वह इंतजार नहीं कर रही होगी?' },
+      { t: 'WH-Question (WH?)', f: 'WH + will + S + have + been + V1+ing + O + since/for + Time?', ex: 'How long will you have been living here?', hi: 'तुम यहाँ कब से रह रहे होंगे?' },
+    ],
+    examples: [
+      { en: 'By 5 PM, I will have been reading for 3 hours.', hi: 'शाम 5 बजे तक मैं 3 घंटे से पढ़ रहा होऊँगा।', br: 'I + will have been + reading + for 3 hours', exp: 'भविष्य की समय-अवधि।' },
+      { en: 'She will have been teaching for 10 years.', hi: 'वह 10 सालों से पढ़ा रही होगी।', br: 'She + will have been + teaching + for 10 years', exp: 'will have been + ing।' },
+      { en: 'They will have been playing since morning.', hi: 'वे सुबह से खेल रहे होंगे।', br: 'They + will have been + playing + since morning', exp: 'निश्चित समय के लिए since।' },
+      { en: 'He will have been driving for 6 hours.', hi: 'वह 6 घंटे से गाड़ी चला रहा होगा।', br: 'He + will have been + driving + for 6 hours', exp: 'drive → driving।' },
+      { en: 'We will not have been waiting long.', hi: 'हम लंबे समय से इंतजार नहीं कर रहे होंगे।', br: 'We + will not have been + waiting + long', exp: 'not हमेशा will के बाद।' },
+      { en: 'Will he have been working since 9 AM?', hi: 'क्या वह सुबह 9 बजे से काम कर रहा होगा?', br: 'Will + he + have been + working + since 9 AM?', exp: 'Will शुरू में प्रश्न के लिए।' }
+    ]
+  }
+];
+
+// 120 Real English Verbs (Regular & Irregular)
+const VERBS = [
+  ['go','went','gone','जाना','गो / वेंट / गॉन','I','I go to school.'],
+  ['eat','ate','eaten','खाना','ईट / एट / ईटन','I','She eats an apple.'],
+  ['write','wrote','written','लिखना','राइट / रोट / रिटन','I','He wrote a letter.'],
+  ['read','read','read','पढ़ना','रीड / रेड / रेड','I','I read every day.'],
+  ['drink','drank','drunk','पीना','ड्रिंक / ड्रैंक / ड्रंक','I','Drink clean water.'],
+  ['come','came','come','आना','कम / केम / कम','I','Please come here.'],
+  ['see','saw','seen','देखना','सी / सॉ / सीन','I','I saw a bird.'],
+  ['take','took','taken','लेना','टेक / टुक / टेकन','I','Take this book.'],
+  ['give','gave','given','देना','गिव / गेव / गिवन','I','He gave me a pen.'],
+  ['make','made','made','बनाना','मेक / मेड / मेड','I','She made tea.'],
+  ['do','did','done','करना','डू / डिड / डन','I','I did my work.'],
+  ['have','had','had','रखना/होना','हैव / हैड / हैड','I','I have a car.'],
+  ['say','said','said','कहना','से / सेड / सेड','I','He said hello.'],
+  ['tell','told','told','बताना','टेल / टोल्ड / टोल्ड','I','Tell me the truth.'],
+  ['speak','spoke','spoken','बोलना','स्पीक / स्पोक / स्पोकन','I','Speak slowly please.'],
+  ['know','knew','known','जानना','नो / न्यू / नोन','I','I know him well.'],
+  ['think','thought','thought','सोचना','थिंक / थॉट / थॉट','I','I think so.'],
+  ['buy','bought','bought','खरीदना','बाय / बॉट / बॉट','I','She bought a bag.'],
+  ['sell','sold','sold','बेचना','सेल / सोल्ड / सोल्ड','I','He sold his bike.'],
+  ['get','got','got','पाना/मिलना','गेट / गॉट / गॉट','I','I got a job.'],
+  ['run','ran','run','दौड़ना','रन / रैन / रन','I','They run fast.'],
+  ['sit','sat','sat','बैठना','सिट / सैट / सैट','I','Please sit down.'],
+  ['stand','stood','stood','खड़ा होना','स्टैंड / स्टुड / स्टुड','I','Stand up now.'],
+  ['sleep','slept','slept','सोना','स्लीप / स्लेप्ट / स्लेप्ट','I','Baby slept well.'],
+  ['wake','woke','woken','जागना','वेक / वोक / वोकन','I','I wake up at 6.'],
+  ['meet','met','met','मिलना','मीट / मेट / मेट','I','We met yesterday.'],
+  ['leave','left','left','छोड़ना','लीव / लेफ्ट / लेफ्ट','I','The bus left.'],
+  ['bring','brought','brought','लाना','ब्रिंग / ब्रॉट / ब्रॉट','I','Bring a glass.'],
+  ['find','found','found','खोजना/पाना','फाइंड / फाउंड / फाउंड','I','I found my key.'],
+  ['lose','lost','lost','खोना/हारना','लूज़ / लॉस्ट / लॉस्ट','I','He lost his phone.'],
+  ['pay','paid','paid','भुगतान करना','पे / पेड / पेड','I','I paid the bill.'],
+  ['put','put','put','रखना','पुट / पुट / पुट','I','Put it here.'],
+  ['cut','cut','cut','काटना','कट / कट / कट','I','Cut the fruit.'],
+  ['begin','began','begun','शुरू करना','बिगिन / बिगैन / बिगन','I','Let us begin.'],
+  ['break','broke','broken','तोड़ना','ब्रेक / ब्रोक / ब्रोकन','I','Who broke it?'],
+  ['build','built','built','निर्माण करना','बिल्ड / बिल्ट / बिल्ट','I','They built a home.'],
+  ['catch','caught','caught','पकड़ना','कैच / कॉट / कॉट','I','Catch the ball.'],
+  ['choose','chose','chosen','चुनना','चूज़ / चोज़ / चोज़न','I','Choose one option.'],
+  ['draw','drew','drawn','चित्र बनाना','ड्रॉ / ड्रू / ड्रॉन','I','She drew a tree.'],
+  ['drive','drove','driven','चलाना(गाड़ी)','ड्राइव / ड्रोव / ड्रिवन','I','He drives safely.'],
+  ['fall','fell','fallen','गिरना','फॉल / फेल / फॉलन','I','Leaves fall down.'],
+  ['feel','felt','felt','महसूस करना','फील / फेल्ट / फेल्ट','I','I feel happy.'],
+  ['fight','fought','fought','लड़ना','फाइट / फॉट / फॉट','I','Do not fight.'],
+  ['fly','flew','flown','उड़ना','फ्लाई / फ्लू / फ्लोन','I','Birds fly high.'],
+  ['forget','forgot','forgotten','भूलना','फॉरगेट / फॉरगॉट / फॉरगॉटन','I','Do not forget me.'],
+  ['forgive','forgave','forgiven','माफ़ करना','फॉरगिव / फॉरगेव / फॉरगिवन','I','Please forgive me.'],
+  ['grow','grew','grown','बढ़ना/उगाना','ग्रो / ग्रू / ग्रोन','I','Plants grow fast.'],
+  ['hear','heard','heard','सुनना','हियर / हर्ड / हर्ड','I','I heard a song.'],
+  ['hide','hid','hidden','छिपना/छिपाना','हाइड / हिड / हिडन','I','He hid behind tree.'],
+  ['hold','held','held','पकड़े रहना','होल्ड / हेल्ड / हेल्ड','I','Hold my hand.'],
+  ['keep','kept','kept','रखना','कीप / केप्ट / केप्ट','I','Keep it clean.'],
+  ['lead','led','led','नेतृत्व करना','लीड / लेड / लेड','I','She led the team.'],
+  ['lend','lent','lent','उधार देना','लेंड / लेंट / लेंट','I','Lend me a pen.'],
+  ['ride','rode','ridden','सवारी करना','राइड / रोड / रिडन','I','He rode a bike.'],
+  ['ring','rang','rung','बजना/बजाना','रिंग / रैंग / रंग','I','The bell rang.'],
+  ['rise','rose','risen','उगना/उठना','राइज़ / रोज़ / रिज़न','I','Sun rises early.'],
+  ['send','sent','sent','भेजना','सेंड / सेंट / सेंट','I','I sent an email.'],
+  ['show','showed','shown','दिखाना','शो / शोड / शोन','I','Show your ID.'],
+  ['sing','sang','sung','गाना','सिंग / सैंग / संग','I','She sings well.'],
+  ['spend','spent','spent','खर्च करना','स्पेंड / स्पेंट / स्पेंट','I','Save, do not spend.'],
+  ['swim','swam','swum','तैरना','स्विम / स्वैम / स्वम','I','We swim in summer.'],
+  ['teach','taught','taught','सिखाना/पढ़ाना','टीच / टॉट / टॉट','I','He teaches math.'],
+  ['understand','understood','understood','समझना','अंडरस्टैंड / अंडरस्टुड','I','I understand now.'],
+  ['wear','wore','worn','पहनना','वेयर / वोर / वोर्न','I','Wear clean clothes.'],
+  ['win','won','won','जीतना','विन / वन / वन','I','India won!'],
+  ['play','played','played','खेलना','प्ले / प्लेड / प्लेड','R','Kids play outside.'],
+  ['work','worked','worked','काम करना','वर्क / वर्क्ड / वर्क्ड','R','She works hard.'],
+  ['study','studied','studied','अध्ययन करना','स्टडी / स्टडीड / स्टडीड','R','Study daily.'],
+  ['learn','learned','learned','सीखना','लर्न / लर्न्ड / लर्न्ड','R','I learn English.'],
+  ['cook','cooked','cooked','पकाना','कुक / कुक्ड / कुक्ड','R','Mom cooked rice.'],
+  ['watch','watched','watched','देखना(टीवी)','वॉच / वॉच्ड / वॉच्ड','R','Watch this video.'],
+  ['wash','washed','washed','धोना','वॉश / वॉश्ड / वॉश्ड','R','Wash your hands.'],
+  ['clean','cleaned','cleaned','साफ़ करना','क्लीन / क्लीन्ड / क्लीन्ड','R','Clean your room.'],
+  ['open','opened','opened','खोलना','ओपन / ओपन्ड / ओपन्ड','R','Open the door.'],
+  ['close','closed','closed','बंद करना','क्लोज़ / क्लोज़्ड / क्लोज़्ड','R','Close the window.'],
+  ['call','called','called','बुलाना/फ़ोन','कॉल / कॉल्ड / कॉल्ड','R','Call me later.'],
+  ['ask','asked','asked','पूछना','आस्क / आस्क्ड / आस्क्ड','R','Ask a question.'],
+  ['answer','answered','answered','उत्तर देना','आंसर / आंसर्ड / आंसर्ड','R','Answer politely.'],
+  ['help','helped','helped','मदद करना','हेल्प / हेल्प्ड / हेल्प्ड','R','Help the poor.'],
+  ['walk','walked','walked','टहलना','वॉक / वॉक्ड / वॉक्ड','R','Walk every morning.'],
+  ['talk','talked','talked','बात करना','टॉक / टॉक्ड / टॉक्ड','R','Talk softly.'],
+  ['listen','listened','listened','सुनना','लिसन / लिसन्ड / लिसन्ड','R','Listen carefully.'],
+  ['look','looked','looked','देखना','लुक / लुक्ड / लुक्ड','R','Look at the board.'],
+  ['wait','waited','waited','इंतज़ार करना','वेट / वेटेड / वेटेड','R','Wait a minute.'],
+  ['want','wanted','wanted','चाहना','वांट / वांटेड / वांटेड','R','I want water.'],
+  ['need','needed','needed','ज़रूरत होना','नीड / नीडेड / नीडेड','R','I need help.'],
+  ['like','liked','liked','पसंद करना','लाइक / लाइक्ड / लाइक्ड','R','I like music.'],
+  ['love','loved','loved','प्यार करना','लव / लवड / लवड','R','I love India.'],
+  ['live','lived','lived','रहना','लिव / लिव्ड / लिव्ड','R','I live in Pune.'],
+  ['start','started','started','शुरू करना','स्टार्ट / स्टार्टेड / स्टार्टेड','R','Start reading now.'],
+  ['stop','stopped','stopped','रुकना/रोकना','स्टॉप / स्टॉप्ड / स्टॉप्ड','R','Stop the car.'],
+  ['finish','finished','finished','समाप्त करना','फिनिश / फिनिश्ड / फिनिश्ड','R','Finish your food.'],
+  ['try','tried','tried','कोशिश करना','ट्राई / ट्राइड / ट्राइड','R','Try again.'],
+  ['use','used','used','उपयोग करना','यूज़ / यूज़्ड / यूज़्ड','R','Use your brain.'],
+  ['move','moved','moved','हिलना/जाना','मूव / मूव्ड / मूव्ड','R','Move forward.'],
+  ['change','changed','changed','बदलना','चेंज / चेंज्ड / चेंज्ड','R','Time changed.'],
+  ['smile','smiled','smiled','मुस्कुराना','स्माइल / स्माइल्ड / स्माइल्ड','R','Keep smiling.'],
+  ['laugh','laughed','laughed','हँसना','लाफ / लाफ्ट / लाफ्ट','R','They laughed loud.'],
+  ['cry','cried','cried','रोना','क्राई / क्राइड / क्राइड','R','Do not cry.'],
+  ['reach','reached','reached','पहुँचना','रीच / रीच्ड / रीच्ड','R','We reached home.'],
+  ['visit','visited','visited','मिलने जाना','विज़िट / विज़िटेड / विज़िटेड','R','Visit our village.'],
+  ['travel','traveled','traveled','यात्रा करना','ट्रैवल / ट्रैवलड','R','I love to travel.'],
+  ['stay','stayed','stayed','ठहरना','स्टे / स्टेड / स्टेड','R','Stay safe.'],
+  ['enjoy','enjoyed','enjoyed','आनंद लेना','एंजॉय / एंजॉयड','R','Enjoy your day.'],
+  ['plan','planned','planned','योजना बनाना','प्लान / प्लैन्ड / प्लैन्ड','R','Plan your study.'],
+  ['join','joined','joined','जुड़ना','जॉइन / जॉइन्ड / जॉइन्ड','R','Join this class.'],
+  ['follow','followed','followed','पालन करना','फॉलो / फॉलॉड / फॉलॉड','R','Follow the rules.'],
+  ['remember','remembered','remembered','याद रखना','रिमेंबर / रिमेंबर्ड','R','Remember this rule.'],
+  ['invite','invited','invited','आमंत्रित करना','इनवाइट / इनवाइटेड','R','He invited us.'],
+  ['prepare','prepared','prepared','तैयारी करना','प्रिपेयर / प्रिपेयर्ड','R','Prepare for test.'],
+  ['practice','practiced','practiced','अभ्यास करना','प्रैक्टिस / प्रैक्टिस्ड','R','Practice daily.'],
+  ['improve','improved','improved','सुधारना','इंप्रूव / इंप्रूव्ड','R','English improved.'],
+  ['check','checked','checked','जाँचना','चेक / चेक्ड / चेक्ड','R','Check your answer.'],
+  ['fix','fixed','fixed','ठीक करना','फिक्स / फिक्स्ड / फिक्स्ड','R','Fix this bug.'],
+  ['paint','painted','painted','रंगना','पेंट / पेंटेड / पेंटेड','R','Paint the wall.'],
+  ['jump','jumped','jumped','कूदना','जंप / जंप्ड / जंप्ड','R','The cat jumped.'],
+  ['dance','danced','danced','नाचना','डांस / डांस्ड / डांस्ड','R','She danced well.'],
+  ['pray','prayed','prayed','प्रार्थना करना','प्रे / प्रेड / प्रेड','R','Pray daily.'],
+  ['wait','waited','waited','प्रतीक्षा करना','वेट / वेटेड / वेटेड','R','Wait outside.'],
+  ['agree','agreed','agreed','सहमत होना','एग्री / एग्रीड / एग्रीड','R','I agree with you.']
+];
+
+// Question Banks (Compact, Verified, Un-truncated across all 12 Tenses)
+const MCQS = [
+  // Simple Present (8)
+  { t:'simple-present', q:'She _____ English every day.', o:['study','studies','studying','is study'], a:1, exp:'She एकवचन है और Simple Present (+) में consonant+y होने पर y→ies (studies) लगता है।' },
+  { t:'simple-present', q:'They _____ cricket on Sundays.', o:['plays','playing','play','played'], a:2, exp:'They बहुवचन है, इसलिए Simple Present में केवल V1 (play) आता है।' },
+  { t:'simple-present', q:'He does not _____ coffee.', o:['drinks','drinking','drank','drink'], a:3, exp:'does not के बाद मुख्य क्रिया हमेशा V1 (drink) में लौट आती है।' },
+  { t:'simple-present', q:'_____ you live in Pune?', o:['Does','Do','Are','Is'], a:1, exp:'You के साथ Simple Present प्रश्न बनाने में Do लगता है।' },
+  { t:'simple-present', q:'The sun _____ in the east.', o:['rise','rises','rising','rose'], a:1, exp:'सार्वभौमिक सत्य Simple Present में होता है और The sun एकवचन है → rises।' },
+  { t:'simple-present', q:'Does she _____ to school?', o:['goes','going','go','went'], a:2, exp:'Does शुरू में होने पर मुख्य क्रिया V1 (go) रहती है।' },
+  { t:'simple-present', q:'I _____ up at 6 AM daily.', o:['wakes','wake','waking','woke'], a:1, exp:'I के साथ Simple Present में V1 (wake) लगता है।' },
+  { t:'simple-present', q:'He always _____ the truth.', o:['speak','speaking','speaks','spoke'], a:2, exp:'He के साथ Positive में s/es (speaks)।' },
+  // Present Continuous (8)
+  { t:'present-continuous', q:'Look! It _____ outside.', o:['rain','rains','is raining','raining'], a:2, exp:'अभी हो रहे काम के लिए It is + V1+ing (is raining)।' },
+  { t:'present-continuous', q:'I _____ a book right now.', o:['am reading','is reading','read','reads'], a:0, exp:'I के साथ am और right now के कारण reading।' },
+  { t:'present-continuous', q:'They _____ football at the moment.', o:['is playing','are playing','plays','play'], a:1, exp:'They बहुवचन है → are playing।' },
+  { t:'present-continuous', q:'She is _____ dinner.', o:['cook','cooks','cooked','cooking'], a:3, exp:'is के बाद V1+ing (cooking) आता है।' },
+  { t:'present-continuous', q:'_____ you coming with us?', o:['Is','Am','Are','Do'], a:2, exp:'You के साथ Present Continuous में Are लगता है।' },
+  { t:'present-continuous', q:'He is not _____ TV now.', o:['watch','watches','watched','watching'], a:3, exp:'is not के बाद V1+ing (watching)।' },
+  { t:'present-continuous', q:'Why _____ the baby crying?', o:['are','is','am','do'], a:1, exp:'The baby एकवचन है → is।' },
+  { t:'present-continuous', q:'We _____ English this month.', o:['am learning','are learning','is learning','learns'], a:1, exp:'We बहुवचन है → are learning।' },
+  // Present Perfect (8)
+  { t:'present-perfect', q:'I have _____ my homework.', o:['finish','finished','finishing','finishes'], a:1, exp:'have के बाद हमेशा V3 (finished) आती है।' },
+  { t:'present-perfect', q:'She _____ gone to Delhi.', o:['have','has','is','was'], a:1, exp:'She एकवचन है → has + V3 (gone)।' },
+  { t:'present-perfect', q:'They have already _____ dinner.', o:['eat','ate','eaten','eating'], a:2, exp:'eat की तीसरी फॉर्म (V3) eaten है।' },
+  { t:'present-perfect', q:'Have you ever _____ Goa?', o:['visit','visited','visiting','visits'], a:1, exp:'Have + S + V3 (visited)।' },
+  { t:'present-perfect', q:'He has not _____ a letter yet.', o:['write','wrote','written','writing'], a:2, exp:'write की V3 फॉर्म written होती है।' },
+  { t:'present-perfect', q:'We _____ just arrived.', o:['has','have','are','did'], a:1, exp:'We के साथ have + V3।' },
+  { t:'present-perfect', q:'_____ she called you today?', o:['Have','Do','Has','Did'], a:2, exp:'She और V3 (called) के साथ Has लगता है।' },
+  { t:'present-perfect', q:'My friend has _____ a new car.', o:['buy','buying','bought','buys'], a:2, exp:'buy की V3 फॉर्म bought है।' },
+  // Present Perfect Continuous (8)
+  { t:'present-perfect-continuous', q:'I have been _____ since morning.', o:['study','studied','studying','studies'], a:2, exp:'have been के बाद V1+ing (studying)।' },
+  { t:'present-perfect-continuous', q:'He has been working _____ 2 hours.', o:['since','for','from','in'], a:1, exp:'2 hours एक समय-अवधि है → for।' },
+  { t:'present-perfect-continuous', q:'It has been raining _____ Monday.', o:['for','since','at','on'], a:1, exp:'Monday निश्चित दिन है → since।' },
+  { t:'present-perfect-continuous', q:'They _____ been playing for an hour.', o:['has','are','have','were'], a:2, exp:'They बहुवचन है → have been।' },
+  { t:'present-perfect-continuous', q:'She _____ been living here since 2020.', o:['have','has','is','was'], a:1, exp:'She एकवचन है → has been।' },
+  { t:'present-perfect-continuous', q:'How long have you been _____?', o:['wait','waited','waiting','waits'], a:2, exp:'been के बाद हमेशा V1+ing।' },
+  { t:'present-perfect-continuous', q:'He has not _____ sleeping well.', o:['be','been','being','was'], a:1, exp:'Present Perfect Continuous में has not been।' },
+  { t:'present-perfect-continuous', q:'We have been learning English _____ June.', o:['for','since','by','to'], a:1, exp:'June निश्चित महीना है → since।' },
+  // Simple Past (8)
+  { t:'simple-past', q:'I _____ him yesterday.', o:['meet','meets','met','meeting'], a:2, exp:'yesterday भूतकाल का संकेत है → V2 (met)।' },
+  { t:'simple-past', q:'Did you _____ to school?', o:['went','go','going','gone'], a:1, exp:'Did के साथ हमेशा V1 (go) आती है।' },
+  { t:'simple-past', q:'She did not _____ the movie.', o:['watch','watched','watches','watching'], a:0, exp:'did not के बाद मुख्य क्रिया V1 (watch) रहती है।' },
+  { t:'simple-past', q:'They _____ a new house last year.', o:['buy','bought','buys','buying'], a:1, exp:'last year → V2 (bought)।' },
+  { t:'simple-past', q:'He _____ cricket two hours ago.', o:['play','plays','played','playing'], a:2, exp:'ago के साथ Simple Past V2 (played)।' },
+  { t:'simple-past', q:'When _____ she arrive?', o:['do','does','did','was'], a:2, exp:'arrive (V1) भूतकाल प्रश्न → did।' },
+  { t:'simple-past', q:'We _____ happy yesterday.', o:['was','were','are','is'], a:1, exp:'We बहुवचन भूतकाल → were।' },
+  { t:'simple-past', q:'She _____ a delicious cake.', o:['make','made','makes','making'], a:1, exp:'make की V2 फॉर्म made है।' },
+  // Past Continuous (8)
+  { t:'past-continuous', q:'I _____ sleeping at 10 PM.', o:['were','was','am','is'], a:1, exp:'I के साथ भूतकाल में was लगता है।' },
+  { t:'past-continuous', q:'They _____ playing football.', o:['was','were','are','have'], a:1, exp:'They बहुवचन → were + ing।' },
+  { t:'past-continuous', q:'She was _____ a letter.', o:['write','wrote','written','writing'], a:3, exp:'was के बाद V1+ing (writing)।' },
+  { t:'past-continuous', q:'What _____ you doing yesterday?', o:['was','were','did','are'], a:1, exp:'You के साथ Past Continuous में were।' },
+  { t:'past-continuous', q:'While I was _____, he called.', o:['cook','cooked','cooking','cooks'], a:2, exp:'While के बाद जारी कार्य (cooking)।' },
+  { t:'past-continuous', q:'He was not _____ to me.', o:['listen','listened','listening','listens'], a:2, exp:'was not के बाद V1+ing।' },
+  { t:'past-continuous', q:'_____ it raining last night?', o:['Were','Was','Did','Is'], a:1, exp:'It के साथ Was लगता है।' },
+  { t:'past-continuous', q:'We were _____ to the radio.', o:['listen','listening','listened','listens'], a:1, exp:'were + V1+ing।' },
+  // Past Perfect (8)
+  { t:'past-perfect', q:'The train had _____ before I reached.', o:['leave','left','leaving','leaves'], a:1, exp:'had के बाद हमेशा V3 (left) आती है।' },
+  { t:'past-perfect', q:'She _____ already eaten dinner.', o:['has','have','had','was'], a:2, exp:'Past Perfect में सभी के साथ had + V3।' },
+  { t:'past-perfect', q:'They had _____ the work.', o:['finish','finished','finishing','finishes'], a:1, exp:'had + V3 (finished)।' },
+  { t:'past-perfect', q:'Had you _____ that movie before?', o:['see','saw','seen','seeing'], a:2, exp:'see की V3 फॉर्म seen है।' },
+  { t:'past-perfect', q:'He had not _____ me.', o:['tell','told','telling','tells'], a:1, exp:'tell की V3 फॉर्म told है।' },
+  { t:'past-perfect', q:'The patient had _____ before the doctor came.', o:['die','died','dying','dies'], a:1, exp:'पहले पूरा हुआ काम → had died।' },
+  { t:'past-perfect', q:'We had _____ home before it rained.', o:['reach','reached','reaching','reaches'], a:1, exp:'had + V3 (reached)।' },
+  { t:'past-perfect', q:'Where had they _____?', o:['go','went','gone','going'], a:2, exp:'go की V3 फॉर्म gone।' },
+  // Past Perfect Continuous (8)
+  { t:'past-perfect-continuous', q:'I had been _____ for 2 hours.', o:['study','studied','studying','studies'], a:2, exp:'had been के बाद V1+ing।' },
+  { t:'past-perfect-continuous', q:'She had been living there _____ 2018.', o:['for','since','from','by'], a:1, exp:'2018 निश्चित साल है → since।' },
+  { t:'past-perfect-continuous', q:'They had _____ waiting for long.', o:['be','been','being','was'], a:1, exp:'Past Perfect Continuous में had been।' },
+  { t:'past-perfect-continuous', q:'It had been raining _____ three hours.', o:['since','for','on','at'], a:1, exp:'three hours अवधि है → for।' },
+  { t:'past-perfect-continuous', q:'_____ he been working here since 2020?', o:['Has','Have','Had','Did'], a:2, exp:'Past Perfect Continuous प्रश्न → Had।' },
+  { t:'past-perfect-continuous', q:'We had not been _____ well.', o:['sleep','slept','sleeping','sleeps'], a:2, exp:'had not been + V1+ing।' },
+  { t:'past-perfect-continuous', q:'He had been _____ a car for 5 hours.', o:['drive','drove','driven','driving'], a:3, exp:'had been + driving।' },
+  { t:'past-perfect-continuous', q:'How long had you been _____?', o:['wait','waited','waiting','waits'], a:2, exp:'had been + V1+ing।' },
+  // Simple Future (8)
+  { t:'simple-future', q:'I will _____ you tomorrow.', o:['call','calls','called','calling'], a:0, exp:'will के बाद हमेशा V1 (call) आती है।' },
+  { t:'simple-future', q:'She _____ go to school tomorrow.', o:['is','will','did','does'], a:1, exp:'tomorrow भविष्य → will + V1।' },
+  { t:'simple-future', q:'They will not _____ today.', o:['comes','came','come','coming'], a:2, exp:'will not के बाद V1 (come)।' },
+  { t:'simple-future', q:'_____ you help me?', o:['Do','Will','Did','Are'], a:1, exp:'भविष्य में मदद पूछने के लिए Will।' },
+  { t:'simple-future', q:'He will _____ English soon.', o:['learns','learned','learn','learning'], a:2, exp:'will + V1 (learn)।' },
+  { t:'simple-future', q:'It will _____ tomorrow.', o:['rains','rain','rained','raining'], a:1, exp:'will के बाद V1 (rain)।' },
+  { t:'simple-future', q:'We _____ win the match.', o:['will','are','have','did'], a:0, exp:'Simple Future → will + V1।' },
+  { t:'simple-future', q:'When will they _____?', o:['arrives','arrived','arrive','arriving'], a:2, exp:'will + S + V1 (arrive)।' },
+  // Future Continuous (8)
+  { t:'future-continuous', q:'I will be _____ tomorrow at 5 PM.', o:['travel','traveled','traveling','travels'], a:2, exp:'will be के बाद V1+ing।' },
+  { t:'future-continuous', q:'She will _____ cooking dinner.', o:['be','been','being','is'], a:0, exp:'Future Continuous में will be।' },
+  { t:'future-continuous', q:'They will be _____ cricket.', o:['play','played','playing','plays'], a:2, exp:'will be + playing।' },
+  { t:'future-continuous', q:'He will not be _____ TV.', o:['watch','watched','watching','watches'], a:2, exp:'will not be + V1+ing।' },
+  { t:'future-continuous', q:'_____ you be joining us?', o:['Are','Will','Do','Have'], a:1, exp:'प्रश्न में Will शुरू में आता है।' },
+  { t:'future-continuous', q:'At 9 AM, we will be _____ class.', o:['attend','attended','attending','attends'], a:2, exp:'will be + attending।' },
+  { t:'future-continuous', q:'What will she be _____?', o:['do','did','done','doing'], a:3, exp:'will be + doing।' },
+  { t:'future-continuous', q:'I will be _____ for you.', o:['wait','waited','waiting','waits'], a:2, exp:'will be + waiting।' },
+  // Future Perfect (8)
+  { t:'future-perfect', q:'I will have _____ my work by 5 PM.', o:['finish','finished','finishing','finishes'], a:1, exp:'will have के बाद V3 (finished)।' },
+  { t:'future-perfect', q:'She will _____ reached home.', o:['has','have','had','be'], a:1, exp:'will के बाद हमेशा have आता है, has नहीं।' },
+  { t:'future-perfect', q:'They will have _____ the match.', o:['win','won','winning','wins'], a:1, exp:'win की V3 फॉर्म won है।' },
+  { t:'future-perfect', q:'He will not have _____ yet.', o:['leave','left','leaving','leaves'], a:1, exp:'leave की V3 फॉर्म left है।' },
+  { t:'future-perfect', q:'Will you have _____ dinner by 9?', o:['cook','cooked','cooking','cooks'], a:1, exp:'Will + S + have + V3।' },
+  { t:'future-perfect', q:'We will have _____ the house by June.', o:['build','built','building','builds'], a:1, exp:'build की V3 फॉर्म built है।' },
+  { t:'future-perfect', q:'She will have _____ a letter.', o:['write','wrote','written','writing'], a:2, exp:'write की V3 फॉर्म written है।' },
+  { t:'future-perfect', q:'By tomorrow, I will have _____ this book.', o:['read','reading','reads','be read'], a:0, exp:'read की V3 फॉर्म read ही है।' },
+  // Future Perfect Continuous (8)
+  { t:'future-perfect-continuous', q:'I will have been _____ here for 3 years.', o:['work','worked','working','works'], a:2, exp:'will have been के बाद V1+ing।' },
+  { t:'future-perfect-continuous', q:'She will _____ been teaching for 10 years.', o:['has','have','had','is'], a:1, exp:'will के बाद हमेशा have been।' },
+  { t:'future-perfect-continuous', q:'They will have been playing _____ morning.', o:['for','since','at','on'], a:1, exp:'morning निश्चित समय → since।' },
+  { t:'future-perfect-continuous', q:'He will have been driving _____ 6 hours.', o:['since','for','in','by'], a:1, exp:'6 hours अवधि → for।' },
+  { t:'future-perfect-continuous', q:'Will you have _____ studying for 2 hours?', o:['be','been','being','was'], a:1, exp:'Future Perfect Continuous → have been।' },
+  { t:'future-perfect-continuous', q:'We will not have been _____ long.', o:['wait','waited','waiting','waits'], a:2, exp:'have been + waiting।' },
+  { t:'future-perfect-continuous', q:'How long will she have been _____?', o:['live','lived','living','lives'], a:2, exp:'will have been + living।' },
+  { t:'future-perfect-continuous', q:'By 5 PM, it will have been _____ all day.', o:['rain','rained','raining','rains'], a:2, exp:'will have been + V1+ing।' },
+];
+
+// 72 E->H Translations (6 per tense)
+const TRANS_EH = [
+  { t:'simple-present', d:'Beginner', en:'I play cricket.', hi:['मैं क्रिकेट खेलता हूँ','मैं क्रिकेट खेलती हूँ'], hint:'ता हूँ', st:'I(S) + play(V1) + cricket(O)' },
+  { t:'simple-present', d:'Beginner', en:'She goes to school.', hi:['वह स्कूल जाती है','वह विद्यालय जाती है'], hint:'ती है', st:'She(S) + goes(V1+es) + to school' },
+  { t:'simple-present', d:'Beginner', en:'They work every day.', hi:['वे हर दिन काम करते हैं','वे रोज काम करते हैं','वे रोज़ काम करते हैं'], hint:'ते हैं', st:'They(S) + work(V1) + every day' },
+  { t:'simple-present', d:'Intermediate', en:'He does not drink tea.', hi:['वह चाय नहीं पीता है','वह चाय नहीं पीता'], hint:'नहीं पीता है', st:'He + does not + drink(V1) + tea' },
+  { t:'simple-present', d:'Intermediate', en:'Do you speak English?', hi:['क्या तुम अंग्रेजी बोलते हो','क्या आप अंग्रेजी बोलते हैं','क्या तुम अंग्रेज़ी बोलते हो'], hint:'क्या...बोलते हो?', st:'Do + you + speak(V1) + English?' },
+  { t:'simple-present', d:'Advanced', en:'Where does she live?', hi:['वह कहाँ रहती है','वह कहां रहती है'], hint:'कहाँ रहती है?', st:'Where + does + she + live(V1)?' },
+  { t:'present-continuous', d:'Beginner', en:'I am reading a book.', hi:['मैं एक किताब पढ़ रहा हूँ','मैं किताब पढ़ रहा हूँ','मैं एक किताब पढ़ रही हूँ'], hint:'पढ़ रहा हूँ', st:'I + am + reading + a book' },
+  { t:'present-continuous', d:'Beginner', en:'She is cooking food.', hi:['वह खाना बना रही है','वह खाना पका रही है'], hint:'रही है', st:'She + is + cooking + food' },
+  { t:'present-continuous', d:'Beginner', en:'They are playing now.', hi:['वे अभी खेल रहे हैं','वे खेल रहे हैं'], hint:'खेल रहे हैं', st:'They + are + playing + now' },
+  { t:'present-continuous', d:'Intermediate', en:'He is not sleeping.', hi:['वह नहीं सो रहा है','वह सो नहीं रहा है'], hint:'नहीं सो रहा', st:'He + is not + sleeping' },
+  { t:'present-continuous', d:'Intermediate', en:'Are you coming today?', hi:['क्या तुम आज आ रहे हो','क्या आप आज आ रहे हैं'], hint:'क्या...आ रहे हो?', st:'Are + you + coming + today?' },
+  { t:'present-continuous', d:'Advanced', en:'Why is the baby crying?', hi:['बच्चा क्यों रो रहा है'], hint:'क्यों रो रहा है?', st:'Why + is + the baby + crying?' },
+  { t:'present-perfect', d:'Beginner', en:'I have eaten food.', hi:['मैंने खाना खा लिया है','मैं खाना खा चुका हूँ'], hint:'खा लिया है', st:'I + have + eaten(V3) + food' },
+  { t:'present-perfect', d:'Beginner', en:'She has gone home.', hi:['वह घर जा चुकी है','वह घर गई है'], hint:'जा चुकी है', st:'She + has + gone(V3) + home' },
+  { t:'present-perfect', d:'Beginner', en:'They have won the match.', hi:['वे मैच जीत चुके हैं','उन्होंने मैच जीत लिया है'], hint:'जीत चुके हैं', st:'They + have + won(V3) + the match' },
+  { t:'present-perfect', d:'Intermediate', en:'He has not come yet.', hi:['वह अभी तक नहीं आया है'], hint:'अभी तक नहीं आया', st:'He + has not + come(V3) + yet' },
+  { t:'present-perfect', d:'Intermediate', en:'Have you seen this movie?', hi:['क्या तुमने यह फिल्म देखी है','क्या आपने यह फिल्म देखी है'], hint:'क्या...देखी है?', st:'Have + you + seen(V3) + this movie?' },
+  { t:'present-perfect', d:'Advanced', en:'We have finished our work.', hi:['हमने अपना काम पूरा कर लिया है','हम अपना काम पूरा कर चुके हैं'], hint:'पूरा कर लिया है', st:'We + have + finished(V3) + our work' },
+  { t:'present-perfect-continuous', d:'Beginner', en:'It has been raining since morning.', hi:['सुबह से बारिश हो रही है'], hint:'सुबह से', st:'It + has been + raining + since morning' },
+  { t:'present-perfect-continuous', d:'Beginner', en:'I have been studying for two hours.', hi:['मैं दो घंटे से पढ़ रहा हूँ','मैं 2 घंटे से पढ़ रहा हूँ'], hint:'दो घंटे से', st:'I + have been + studying + for two hours' },
+  { t:'present-perfect-continuous', d:'Intermediate', en:'He has been working here since 2020.', hi:['वह 2020 से यहाँ काम कर रहा है'], hint:'2020 से', st:'He + has been + working + here + since 2020' },
+  { t:'present-perfect-continuous', d:'Intermediate', en:'They have been playing since 4 PM.', hi:['वे 4 बजे से खेल रहे हैं','वे चार बजे से खेल रहे हैं'], hint:'4 बजे से', st:'They + have been + playing + since 4 PM' },
+  { t:'present-perfect-continuous', d:'Advanced', en:'Have you been waiting for long?', hi:['क्या तुम लंबे समय से इंतजार कर रहे हो','क्या आप लंबे समय से इंतजार कर रहे हैं'], hint:'लंबे समय से', st:'Have + you + been + waiting + for long?' },
+  { t:'present-perfect-continuous', d:'Advanced', en:'She has not been sleeping well.', hi:['वह ठीक से नहीं सो रही है'], hint:'ठीक से नहीं सो रही', st:'She + has not been + sleeping + well' },
+  { t:'simple-past', d:'Beginner', en:'I went to school yesterday.', hi:['मैं कल स्कूल गया','मैं कल स्कूल गया था'], hint:'कल गया', st:'I + went(V2) + to school + yesterday' },
+  { t:'simple-past', d:'Beginner', en:'She cooked food.', hi:['उसने खाना बनाया','उसने खाना पकाया'], hint:'बनाया', st:'She + cooked(V2) + food' },
+  { t:'simple-past', d:'Beginner', en:'We bought a car.', hi:['हमने एक कार खरीदी','हमने कार खरीदी'], hint:'खरीदी', st:'We + bought(V2) + a car' },
+  { t:'simple-past', d:'Intermediate', en:'He did not come.', hi:['वह नहीं आया','वह नहीं आया था'], hint:'नहीं आया', st:'He + did not + come(V1)' },
+  { t:'simple-past', d:'Intermediate', en:'Did you eat food?', hi:['क्या तुमने खाना खाया','क्या आपने खाना खाया'], hint:'क्या...खाया?', st:'Did + you + eat(V1) + food?' },
+  { t:'simple-past', d:'Advanced', en:'When did they leave?', hi:['वे कब गए','वे कब निकले'], hint:'कब गए?', st:'When + did + they + leave(V1)?' },
+  { t:'past-continuous', d:'Beginner', en:'I was sleeping.', hi:['मैं सो रहा था','मैं सो रही थी'], hint:'सो रहा था', st:'I + was + sleeping' },
+  { t:'past-continuous', d:'Beginner', en:'They were playing cricket.', hi:['वे क्रिकेट खेल रहे थे'], hint:'खेल रहे थे', st:'They + were + playing + cricket' },
+  { t:'past-continuous', d:'Beginner', en:'She was reading a book.', hi:['वह एक किताब पढ़ रही थी','वह किताब पढ़ रही थी'], hint:'पढ़ रही थी', st:'She + was + reading + a book' },
+  { t:'past-continuous', d:'Intermediate', en:'He was not working.', hi:['वह काम नहीं कर रहा था'], hint:'नहीं कर रहा था', st:'He + was not + working' },
+  { t:'past-continuous', d:'Intermediate', en:'Were you calling me?', hi:['क्या तुम मुझे कॉल कर रहे थे','क्या आप मुझे फोन कर रहे थे'], hint:'कॉल कर रहे थे?', st:'Were + you + calling + me?' },
+  { t:'past-continuous', d:'Advanced', en:'What were they doing?', hi:['वे क्या कर रहे थे'], hint:'क्या कर रहे थे?', st:'What + were + they + doing?' },
+  { t:'past-perfect', d:'Beginner', en:'He had left.', hi:['वह जा चुका था','वह चला गया था'], hint:'जा चुका था', st:'He + had + left(V3)' },
+  { t:'past-perfect', d:'Beginner', en:'I had finished my work.', hi:['मैं अपना काम पूरा कर चुका था','मैंने अपना काम पूरा कर लिया था'], hint:'पूरा कर चुका था', st:'I + had + finished(V3) + my work' },
+  { t:'past-perfect', d:'Intermediate', en:'She had not cooked food.', hi:['उसने खाना नहीं बनाया था'], hint:'नहीं बनाया था', st:'She + had not + cooked(V3) + food' },
+  { t:'past-perfect', d:'Intermediate', en:'Had you seen him before?', hi:['क्या तुमने उसे पहले देखा था','क्या आपने उसे पहले देखा था'], hint:'पहले देखा था?', st:'Had + you + seen(V3) + him + before?' },
+  { t:'past-perfect', d:'Advanced', en:'The train had left before I arrived.', hi:['मेरे पहुँचने से पहले ट्रेन जा चुकी थी','मेरे पहुंचने से पहले ट्रेन जा चुकी थी'], hint:'पहुँचने से पहले', st:'The train + had left + before + I arrived' },
+  { t:'past-perfect', d:'Advanced', en:'We had already eaten.', hi:['हम पहले ही खा चुके थे'], hint:'पहले ही खा चुके थे', st:'We + had already + eaten(V3)' },
+  { t:'past-perfect-continuous', d:'Beginner', en:'He had been working for two hours.', hi:['वह दो घंटे से काम कर रहा था','वह 2 घंटे से काम कर रहा था'], hint:'दो घंटे से...रहा था', st:'He + had been + working + for two hours' },
+  { t:'past-perfect-continuous', d:'Beginner', en:'It had been raining since morning.', hi:['सुबह से बारिश हो रही थी'], hint:'सुबह से...रही थी', st:'It + had been + raining + since morning' },
+  { t:'past-perfect-continuous', d:'Intermediate', en:'She had been living there since 2018.', hi:['वह 2018 से वहाँ रह रही थी'], hint:'2018 से', st:'She + had been + living + there + since 2018' },
+  { t:'past-perfect-continuous', d:'Intermediate', en:'They had been playing since 5 PM.', hi:['वे 5 बजे से खेल रहे थे'], hint:'5 बजे से', st:'They + had been + playing + since 5 PM' },
+  { t:'past-perfect-continuous', d:'Advanced', en:'Had he been waiting for long?', hi:['क्या वह लंबे समय से इंतजार कर रहा था'], hint:'लंबे समय से', st:'Had + he + been + waiting + for long?' },
+  { t:'past-perfect-continuous', d:'Advanced', en:'I had not been sleeping well.', hi:['मैं ठीक से नहीं सो रहा था'], hint:'ठीक से नहीं', st:'I + had not been + sleeping + well' },
+  { t:'simple-future', d:'Beginner', en:'I will learn English.', hi:['मैं अंग्रेजी सीखूँगा','मैं अंग्रेज़ी सीखूँगा','मैं अंग्रेजी सीखूंगा'], hint:'सीखूँगा', st:'I + will + learn(V1) + English' },
+  { t:'simple-future', d:'Beginner', en:'She will come tomorrow.', hi:['वह कल आएगी'], hint:'कल आएगी', st:'She + will + come(V1) + tomorrow' },
+  { t:'simple-future', d:'Beginner', en:'They will win.', hi:['वे जीतेंगे'], hint:'जीतेंगे', st:'They + will + win(V1)' },
+  { t:'simple-future', d:'Intermediate', en:'He will not go.', hi:['वह नहीं जाएगा'], hint:'नहीं जाएगा', st:'He + will not + go(V1)' },
+  { t:'simple-future', d:'Intermediate', en:'Will you help me?', hi:['क्या तुम मेरी मदद करोगे','क्या आप मेरी मदद करेंगे'], hint:'क्या...मदद करोगे?', st:'Will + you + help(V1) + me?' },
+  { t:'simple-future', d:'Advanced', en:'When will they arrive?', hi:['वे कब पहुंचेंगे','वे कब पहुँचेंगे'], hint:'कब पहुँचेंगे?', st:'When + will + they + arrive(V1)?' },
+  { t:'future-continuous', d:'Beginner', en:'I will be traveling tomorrow.', hi:['मैं कल यात्रा कर रहा होऊँगा','मैं कल यात्रा कर रहा होऊंगा'], hint:'कर रहा होऊँगा', st:'I + will be + traveling + tomorrow' },
+  { t:'future-continuous', d:'Beginner', en:'She will be cooking dinner.', hi:['वह रात का खाना बना रही होगी','वह खाना बना रही होगी'], hint:'बना रही होगी', st:'She + will be + cooking + dinner' },
+  { t:'future-continuous', d:'Intermediate', en:'They will be playing cricket.', hi:['वे क्रिकेट खेल रहे होंगे'], hint:'खेल रहे होंगे', st:'They + will be + playing + cricket' },
+  { t:'future-continuous', d:'Intermediate', en:'He will not be working.', hi:['वह काम नहीं कर रहा होगा'], hint:'नहीं कर रहा होगा', st:'He + will not be + working' },
+  { t:'future-continuous', d:'Advanced', en:'Will you be waiting for me?', hi:['क्या तुम मेरा इंतजार कर रहे होंगे','क्या आप मेरा इंतजार कर रहे होंगे'], hint:'इंतजार कर रहे होंगे?', st:'Will + you + be + waiting + for me?' },
+  { t:'future-continuous', d:'Advanced', en:'What will they be doing?', hi:['वे क्या कर रहे होंगे'], hint:'क्या कर रहे होंगे?', st:'What + will + they + be + doing?' },
+  { t:'future-perfect', d:'Beginner', en:'I will have finished by 5 PM.', hi:['मैं शाम 5 बजे तक पूरा कर चुका होऊँगा','मैं 5 बजे तक पूरा कर चुका होऊंगा'], hint:'पूरा कर चुका होऊँगा', st:'I + will have + finished(V3) + by 5 PM' },
+  { t:'future-perfect', d:'Beginner', en:'She will have reached home.', hi:['वह घर पहुँच चुकी होगी','वह घर पहुंच चुकी होगी'], hint:'पहुँच चुकी होगी', st:'She + will have + reached(V3) + home' },
+  { t:'future-perfect', d:'Intermediate', en:'They will have left by then.', hi:['वे तब तक जा चुके होंगे'], hint:'तब तक जा चुके होंगे', st:'They + will have + left(V3) + by then' },
+  { t:'future-perfect', d:'Intermediate', en:'He will not have eaten yet.', hi:['उसने अभी तक नहीं खाया होगा'], hint:'अभी तक नहीं खाया होगा', st:'He + will not have + eaten(V3) + yet' },
+  { t:'future-perfect', d:'Advanced', en:'Will she have cooked dinner?', hi:['क्या वह खाना बना चुकी होगी','क्या वह रात का खाना बना चुकी होगी'], hint:'बना चुकी होगी?', st:'Will + she + have + cooked(V3) + dinner?' },
+  { t:'future-perfect', d:'Advanced', en:'We will have won the game.', hi:['हम खेल जीत चुके होंगे','हम मैच जीत चुके होंगे'], hint:'जीत चुके होंगे', st:'We + will have + won(V3) + the game' },
+  { t:'future-perfect-continuous', d:'Beginner', en:'I will have been working for 3 years.', hi:['मैं 3 सालों से काम कर रहा होऊँगा','मैं तीन सालों से काम कर रहा होऊंगा'], hint:'3 सालों से', st:'I + will have been + working + for 3 years' },
+  { t:'future-perfect-continuous', d:'Beginner', en:'They will have been playing since morning.', hi:['वे सुबह से खेल रहे होंगे'], hint:'सुबह से', st:'They + will have been + playing + since morning' },
+  { t:'future-perfect-continuous', d:'Intermediate', en:'She will have been teaching for 10 years.', hi:['वह 10 सालों से पढ़ा रही होगी','वह दस सालों से पढ़ा रही होगी'], hint:'10 सालों से', st:'She + will have been + teaching + for 10 years' },
+  { t:'future-perfect-continuous', d:'Intermediate', en:'He will not have been waiting long.', hi:['वह लंबे समय से इंतजार नहीं कर रहा होगा'], hint:'लंबे समय से नहीं', st:'He + will not have been + waiting + long' },
+  { t:'future-perfect-continuous', d:'Advanced', en:'Will you have been studying for 2 hours?', hi:['क्या तुम 2 घंटे से पढ़ रहे होंगे','क्या तुम दो घंटे से पढ़ रहे होंगे'], hint:'2 घंटे से?', st:'Will + you + have been + studying + for 2 hours?' },
+  { t:'future-perfect-continuous', d:'Advanced', en:'By 5 PM, it will have been raining all day.', hi:['शाम 5 बजे तक पूरे दिन बारिश होती रही होगी'], hint:'पूरे दिन', st:'By 5 PM, it + will have been + raining + all day' },
+];
+
+// 72 H->E Translations (derived cleanly from TRANS_EH with rich English rules)
+const TRANS_HE = TRANS_EH.map(item => ({
+  t: item.t, d: item.d, hi: item.hi[0] + (item.en.endsWith('?') ? '?' : '।'),
+  en: item.en, hint: item.st, exp: `${item.st} — ${TENSES.find(x => x.id === item.t).hiName}।`
+}));
+
+// 48 Fill in the Blanks (4 per tense)
+const FILL_BLANKS = [
+  { t:'simple-present', d:'Beginner', s:'He _____ (play) cricket every day.', o:['play','plays','playing','played'], a:1, exp:'He एकवचन है → plays।' },
+  { t:'simple-present', d:'Beginner', s:'They _____ (go) to school daily.', o:['go','goes','going','went'], a:0, exp:'They बहुवचन है → go।' },
+  { t:'simple-present', d:'Intermediate', s:'She does not _____ (eat) rice.', o:['eats','ate','eat','eating'], a:2, exp:'does not के बाद V1 (eat)।' },
+  { t:'simple-present', d:'Advanced', s:'Does he _____ (work) here?', o:['works','worked','working','work'], a:3, exp:'Does के साथ V1 (work)।' },
+  { t:'present-continuous', d:'Beginner', s:'I _____ (read) a book now.', o:['am reading','is reading','read','reads'], a:0, exp:'I के साथ am reading।' },
+  { t:'present-continuous', d:'Beginner', s:'They _____ (play) outside.', o:['is playing','are playing','play','played'], a:1, exp:'They → are playing।' },
+  { t:'present-continuous', d:'Intermediate', s:'She is not _____ (sleep).', o:['sleep','slept','sleeping','sleeps'], a:2, exp:'is not + V1+ing।' },
+  { t:'present-continuous', d:'Advanced', s:'Why _____ (be) you shouting?', o:['is','am','are','do'], a:2, exp:'You के साथ are।' },
+  { t:'present-perfect', d:'Beginner', s:'I have _____ (finish) my work.', o:['finish','finished','finishing','finishes'], a:1, exp:'have + V3 (finished)।' },
+  { t:'present-perfect', d:'Beginner', s:'She _____ (have) gone home.', o:['have','has','is','was'], a:1, exp:'She → has।' },
+  { t:'present-perfect', d:'Intermediate', s:'He has _____ (write) a letter.', o:['write','wrote','written','writing'], a:2, exp:'write → V3 (written)।' },
+  { t:'present-perfect', d:'Advanced', s:'Have you ever _____ (see) snow?', o:['see','saw','seen','seeing'], a:2, exp:'see → V3 (seen)।' },
+  { t:'present-perfect-continuous', d:'Beginner', s:'It has been _____ (rain) since morning.', o:['rain','rained','raining','rains'], a:2, exp:'has been + raining।' },
+  { t:'present-perfect-continuous', d:'Beginner', s:'I have been studying _____ 2 hours.', o:['since','for','from','by'], a:1, exp:'अवधि के लिए for।' },
+  { t:'present-perfect-continuous', d:'Intermediate', s:'He has been living here _____ 2020.', o:['for','since','at','in'], a:1, exp:'निश्चित साल के लिए since।' },
+  { t:'present-perfect-continuous', d:'Advanced', s:'They _____ (have) been waiting long.', o:['has','have','are','were'], a:1, exp:'They → have been।' },
+  { t:'simple-past', d:'Beginner', s:'I _____ (go) to Pune yesterday.', o:['go','goes','went','gone'], a:2, exp:'yesterday → V2 (went)।' },
+  { t:'simple-past', d:'Beginner', s:'She _____ (cook) food last night.', o:['cook','cooked','cooks','cooking'], a:1, exp:'last night → V2 (cooked)।' },
+  { t:'simple-past', d:'Intermediate', s:'He did not _____ (come).', o:['came','come','comes','coming'], a:1, exp:'did not + V1 (come)।' },
+  { t:'simple-past', d:'Advanced', s:'Did you _____ (buy) the book?', o:['bought','buy','buys','buying'], a:1, exp:'Did + V1 (buy)।' },
+  { t:'past-continuous', d:'Beginner', s:'I _____ (be) sleeping at 10 PM.', o:['were','was','am','is'], a:1, exp:'I → was।' },
+  { t:'past-continuous', d:'Beginner', s:'They were _____ (play) chess.', o:['play','played','playing','plays'], a:2, exp:'were + V1+ing।' },
+  { t:'past-continuous', d:'Intermediate', s:'She was not _____ (listen).', o:['listen','listened','listening','listens'], a:2, exp:'was not + listening।' },
+  { t:'past-continuous', d:'Advanced', s:'What _____ (be) you doing then?', o:['was','were','did','are'], a:1, exp:'You → were।' },
+  { t:'past-perfect', d:'Beginner', s:'He had _____ (leave) already.', o:['leave','left','leaving','leaves'], a:1, exp:'had + V3 (left)।' },
+  { t:'past-perfect', d:'Beginner', s:'She _____ (have) cooked food.', o:['has','have','had','was'], a:2, exp:'Past Perfect → had।' },
+  { t:'past-perfect', d:'Intermediate', s:'They had _____ (eat) before I came.', o:['eat','ate','eaten','eating'], a:2, exp:'had + V3 (eaten)।' },
+  { t:'past-perfect', d:'Advanced', s:'Had you _____ (lock) the door?', o:['lock','locked','locking','locks'], a:1, exp:'Had + S + V3।' },
+  { t:'past-perfect-continuous', d:'Beginner', s:'I had been _____ (work) for 3 hours.', o:['work','worked','working','works'], a:2, exp:'had been + working।' },
+  { t:'past-perfect-continuous', d:'Beginner', s:'She had been living there _____ 2018.', o:['for','since','at','on'], a:1, exp:'2018 निश्चित वर्ष → since।' },
+  { t:'past-perfect-continuous', d:'Intermediate', s:'They had _____ (be) playing all day.', o:['be','been','being','was'], a:1, exp:'had been + ing।' },
+  { t:'past-perfect-continuous', d:'Advanced', s:'It had been raining _____ 4 hours.', o:['since','for','by','to'], a:1, exp:'4 hours अवधि → for।' },
+  { t:'simple-future', d:'Beginner', s:'I will _____ (call) you tomorrow.', o:['call','calls','called','calling'], a:0, exp:'will + V1 (call)।' },
+  { t:'simple-future', d:'Beginner', s:'She _____ (will) come soon.', o:['is','will','did','does'], a:1, exp:'भविष्य → will।' },
+  { t:'simple-future', d:'Intermediate', s:'He will not _____ (go).', o:['goes','went','go','going'], a:2, exp:'will not + V1 (go)।' },
+  { t:'simple-future', d:'Advanced', s:'Will they _____ (win) the match?', o:['wins','won','win','winning'], a:2, exp:'Will + S + V1।' },
+  { t:'future-continuous', d:'Beginner', s:'I will be _____ (travel) tomorrow.', o:['travel','traveled','traveling','travels'], a:2, exp:'will be + V1+ing।' },
+  { t:'future-continuous', d:'Beginner', s:'She will _____ (be) cooking.', o:['be','been','being','is'], a:0, exp:'Future Continuous → will be।' },
+  { t:'future-continuous', d:'Intermediate', s:'They will not be _____ (wait).', o:['wait','waited','waiting','waits'], a:2, exp:'will not be + waiting।' },
+  { t:'future-continuous', d:'Advanced', s:'Will you be _____ (join) us?', o:['join','joined','joining','joins'], a:2, exp:'will be + joining।' },
+  { t:'future-perfect', d:'Beginner', s:'I will have _____ (finish) by 5 PM.', o:['finish','finished','finishing','finishes'], a:1, exp:'will have + V3।' },
+  { t:'future-perfect', d:'Beginner', s:'She will _____ (have) reached home.', o:['has','have','had','be'], a:1, exp:'will के साथ हमेशा have।' },
+  { t:'future-perfect', d:'Intermediate', s:'He will not have _____ (eat) yet.', o:['eat','ate','eaten','eating'], a:2, exp:'will have + eaten।' },
+  { t:'future-perfect', d:'Advanced', s:'Will they have _____ (build) it?', o:['build','built','building','builds'], a:1, exp:'build → built (V3)।' },
+  { t:'future-perfect-continuous', d:'Beginner', s:'I will have been _____ (read) for 2 hours.', o:['read','reads','reading','be read'], a:2, exp:'will have been + reading।' },
+  { t:'future-perfect-continuous', d:'Beginner', s:'He will _____ (have) been working.', o:['has','have','had','is'], a:1, exp:'will के साथ have been।' },
+  { t:'future-perfect-continuous', d:'Intermediate', s:'They will have been playing _____ morning.', o:['for','since','in','on'], a:1, exp:'morning निश्चित समय → since।' },
+  { t:'future-perfect-continuous', d:'Advanced', s:'She will have been teaching _____ 5 years.', o:['since','for','from','by'], a:1, exp:'5 years अवधि → for।' },
+];
+
+// 72 Sentence Corrections (6 per tense)
+const CORRECTIONS = [
+  { t:'simple-present', w:'She go to school.', r:'She goes to school.', exp:'She एकवचन है → go में es लगाकर goes बनता है।' },
+  { t:'simple-present', w:'He does not plays cricket.', r:'He does not play cricket.', exp:'does के बाद मुख्य क्रिया हमेशा V1 (play) होती है।' },
+  { t:'simple-present', w:'Does he goes home?', r:'Does he go home?', exp:'Does के साथ s/es नहीं लगता।' },
+  { t:'simple-present', w:'They plays football.', r:'They play football.', exp:'They बहुवचन है → play (बिना s)।' },
+  { t:'simple-present', w:'I am play cricket daily.', r:'I play cricket daily.', exp:'Simple Present में am नहीं लगता।' },
+  { t:'simple-present', w:'He study every day.', r:'He studies every day.', exp:'He के साथ consonant+y → ies (studies)।' },
+  { t:'present-continuous', w:'She playing now.', r:'She is playing now.', exp:'Helping Verb (is) लगाना ज़रूरी है।' },
+  { t:'present-continuous', w:'I is reading a book.', r:'I am reading a book.', exp:'I के साथ is नहीं, am लगता है।' },
+  { t:'present-continuous', w:'They is working.', r:'They are working.', exp:'They बहुवचन है → are।' },
+  { t:'present-continuous', w:'He is go to market.', r:'He is going to market.', exp:'is के बाद V1+ing (going) आता है।' },
+  { t:'present-continuous', w:'You am late.', r:'You are late.', exp:'You के साथ are लगता है।' },
+  { t:'present-continuous', w:'We are watch TV.', r:'We are watching TV.', exp:'are के बाद V1+ing (watching)।' },
+  { t:'present-perfect', w:'I have went home.', r:'I have gone home.', exp:'have के बाद V3 (gone) आती है।' },
+  { t:'present-perfect', w:'She have eaten food.', r:'She has eaten food.', exp:'She एकवचन है → has।' },
+  { t:'present-perfect', w:'He has write a letter.', r:'He has written a letter.', exp:'has के बाद V3 (written)।' },
+  { t:'present-perfect', w:'They has finished.', r:'They have finished.', exp:'They बहुवचन है → have।' },
+  { t:'present-perfect', w:'Have you see it?', r:'Have you seen it?', exp:'see की V3 फॉर्म seen है।' },
+  { t:'present-perfect', w:'I has done my work.', r:'I have done my work.', exp:'I के साथ have लगता है।' },
+  { t:'present-perfect-continuous', w:'I am living here since 2020.', r:'I have been living here since 2020.', exp:'since के साथ Present Perfect Continuous।' },
+  { t:'present-perfect-continuous', w:'He has been working since 2 hours.', r:'He has been working for 2 hours.', exp:'2 hours अवधि है → for।' },
+  { t:'present-perfect-continuous', w:'They has been playing.', r:'They have been playing.', exp:'They → have been।' },
+  { t:'present-perfect-continuous', w:'It have been raining.', r:'It has been raining.', exp:'It एकवचन → has been।' },
+  { t:'present-perfect-continuous', w:'She has been study.', r:'She has been studying.', exp:'been के बाद V1+ing।' },
+  { t:'present-perfect-continuous', w:'We have working since morning.', r:'We have been working since morning.', exp:'been लगाना ज़रूरी है।' },
+  { t:'simple-past', w:'I did not went there.', r:'I did not go there.', exp:'did not के बाद V1 (go)।' },
+  { t:'simple-past', w:'Did you ate food?', r:'Did you eat food?', exp:'Did के साथ V1 (eat)।' },
+  { t:'simple-past', w:'I go there yesterday.', r:'I went there yesterday.', exp:'yesterday भूतकाल → V2 (went)।' },
+  { t:'simple-past', w:'She was cooked food.', r:'She cooked food.', exp:'Simple Past (+) में was नहीं आता।' },
+  { t:'simple-past', w:'He did not played.', r:'He did not play.', exp:'did के बाद V1 (play)।' },
+  { t:'simple-past', w:'They buy a car last year.', r:'They bought a car last year.', exp:'last year → V2 (bought)।' },
+  { t:'past-continuous', w:'They was playing.', r:'They were playing.', exp:'They बहुवचन → were।' },
+  { t:'past-continuous', w:'I were sleeping.', r:'I was sleeping.', exp:'I के साथ was।' },
+  { t:'past-continuous', w:'She was read a book.', r:'She was reading a book.', exp:'was के बाद V1+ing।' },
+  { t:'past-continuous', w:'We was coming.', r:'We were coming.', exp:'We बहुवचन → were।' },
+  { t:'past-continuous', w:'He were working.', r:'He was working.', exp:'He एकवचन → was।' },
+  { t:'past-continuous', w:'You was calling.', r:'You were calling.', exp:'You के साथ were।' },
+  { t:'past-perfect', w:'He had went home.', r:'He had gone home.', exp:'had के बाद V3 (gone)।' },
+  { t:'past-perfect', w:'She had ate dinner.', r:'She had eaten dinner.', exp:'eat → eaten (V3)।' },
+  { t:'past-perfect', w:'They had finish work.', r:'They had finished work.', exp:'had + V3 (finished)।' },
+  { t:'past-perfect', w:'Had you see him?', r:'Had you seen him?', exp:'see → seen (V3)।' },
+  { t:'past-perfect', w:'I had write a note.', r:'I had written a note.', exp:'write → written (V3)।' },
+  { t:'past-perfect', w:'We had buy it.', r:'We had bought it.', exp:'buy → bought (V3)।' },
+  { t:'past-perfect-continuous', w:'She had been read since morning.', r:'She had been reading since morning.', exp:'had been + V1+ing।' },
+  { t:'past-perfect-continuous', w:'He had working for 2 hours.', r:'He had been working for 2 hours.', exp:'been लगाना ज़रूरी है।' },
+  { t:'past-perfect-continuous', w:'It had been raining since 3 hours.', r:'It had been raining for 3 hours.', exp:'3 hours अवधि → for।' },
+  { t:'past-perfect-continuous', w:'They had been live here.', r:'They had been living here.', exp:'had been + living।' },
+  { t:'past-perfect-continuous', w:'I had been wait for you.', r:'I had been waiting for you.', exp:'had been + waiting।' },
+  { t:'past-perfect-continuous', w:'Had he been sleep?', r:'Had he been sleeping?', exp:'had been + sleeping।' },
+  { t:'simple-future', w:'He will goes tomorrow.', r:'He will go tomorrow.', exp:'will के बाद V1 (go)।' },
+  { t:'simple-future', w:'I will going home.', r:'I will go home.', exp:'Simple Future में ing नहीं।' },
+  { t:'simple-future', w:'Will she comes?', r:'Will she come?', exp:'will के साथ V1 (come)।' },
+  { t:'simple-future', w:'They will won.', r:'They will win.', exp:'will के बाद V1 (win)।' },
+  { t:'simple-future', w:'She will not eats.', r:'She will not eat.', exp:'will not + V1 (eat)।' },
+  { t:'simple-future', w:'We will bought it.', r:'We will buy it.', exp:'will + V1 (buy)।' },
+  { t:'future-continuous', w:'I will be wait.', r:'I will be waiting.', exp:'will be + V1+ing।' },
+  { t:'future-continuous', w:'She will playing.', r:'She will be playing.', exp:'be लगाना ज़रूरी है।' },
+  { t:'future-continuous', w:'They will be play.', r:'They will be playing.', exp:'will be + playing।' },
+  { t:'future-continuous', w:'He will not be goes.', r:'He will not be going.', exp:'will not be + going।' },
+  { t:'future-continuous', w:'We will be read.', r:'We will be reading.', exp:'will be + reading।' },
+  { t:'future-continuous', w:'Will you be come?', r:'Will you be coming?', exp:'will be + coming।' },
+  { t:'future-perfect', w:'He will has finished.', r:'He will have finished.', exp:'will के बाद हमेशा have आता है।' },
+  { t:'future-perfect', w:'I will have finish it.', r:'I will have finished it.', exp:'will have + V3 (finished)।' },
+  { t:'future-perfect', w:'She will have went.', r:'She will have gone.', exp:'go → gone (V3)।' },
+  { t:'future-perfect', w:'They will have eat.', r:'They will have eaten.', exp:'eat → eaten (V3)।' },
+  { t:'future-perfect', w:'We will have write it.', r:'We will have written it.', exp:'write → written (V3)।' },
+  { t:'future-perfect', w:'Will he have leave?', r:'Will he have left?', exp:'leave → left (V3)।' },
+  { t:'future-perfect-continuous', w:'He will has been working.', r:'He will have been working.', exp:'will के बाद have been।' },
+  { t:'future-perfect-continuous', w:'I will have been work.', r:'I will have been working.', exp:'been + V1+ing।' },
+  { t:'future-perfect-continuous', w:'She will have been reading since 2 hours.', r:'She will have been reading for 2 hours.', exp:'2 hours → for।' },
+  { t:'future-perfect-continuous', w:'They will have playing.', r:'They will have been playing.', exp:'been लगाना ज़रूरी है।' },
+  { t:'future-perfect-continuous', w:'We will have been wait.', r:'We will have been waiting.', exp:'been + waiting।' },
+  { t:'future-perfect-continuous', w:'It will have been rain.', r:'It will have been raining.', exp:'been + raining।' },
+];
+
+// 36 Tense Identification Items (3 per tense)
+const IDENTIFY_GAME = TENSES.flatMap(t => [
+  { s: t.examples[0].en, a: t.name, clue: t.examples[0].br, exp: `सही उत्तर: ${t.name} (${t.hiName})। पहचान: ${t.examples[0].br}` },
+  { s: t.examples[1].en, a: t.name, clue: t.examples[1].br, exp: `सही उत्तर: ${t.name} (${t.hiName})। पहचान: ${t.examples[1].br}` },
+  { s: t.examples[3].en, a: t.name, clue: t.examples[3].br, exp: `सही उत्तर: ${t.name} (${t.hiName})। पहचान: ${t.examples[3].br}` },
+]);
+
+/* ==========================================================================
+   SECTION 3: NAVIGATION & SIDEBAR
+   ========================================================================== */
+let currentView = 'dashboard';
+let currentTenseId = 'simple-present';
+let currentTenseTab = 'theory';
+let currentFoundationTab = 'pronouns';
+
+function buildSidebar() {
+  const nav = document.getElementById('navMenu');
+  const item = (id, label, icon) => `
+    <button onclick="navigate('${id}')" data-nav="${id}" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left font-medium transition hover:bg-slate-100 dark:hover:bg-slate-700">
+      <span class="text-base">${icon}</span><span class="truncate">${label}</span>
+    </button>`;
+  let html = '';
+  html += `<div class="px-2 pt-1 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">मुख्य मेनू</div>`;
+  html += item('dashboard', 'डैशबोर्ड (Dashboard)', '🏠');
+  html += item('roadmap', '100% रोडमैप (Roadmap)', '🗺️');
+  html += item('foundation', 'बेसिक ग्रामर & Builder', '🧱');
+  html += item('helping-verbs', '19 Helping Verbs', '⚙️');
+  html += `<div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">अभ्यास & गेम्स</div>`;
+  html += item('trans-eh', 'E → H Translation', '🇬🇧');
+  html += item('trans-he', 'H → E Translation', '🇮🇳');
+  html += item('fill-blanks', 'Fill in the Blanks', '✍️');
+  html += item('correction', 'Sentence Correction', '🛠️');
+  html += item('identify', 'Tense Identification', '🎯');
+  html += item('verbs', '120 Verbs & Flashcards', '📚');
+  html += item('timed-test', 'Mixed Timed Test', '⏱️');
+  html += item('report', 'प्रगति रिपोर्ट (Report)', '📊');
+  html += `<div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">सभी 12 Tenses</div>`;
+  TENSES.forEach(t => {
+    const done = state.completedTenses.includes(t.id);
+    html += `<button onclick="openTense('${t.id}')" data-nav="tense:${t.id}" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-left text-xs font-medium transition hover:bg-slate-100 dark:hover:bg-slate-700">
+      <span class="truncate">${t.num}. ${t.name}</span>
+      ${done ? '<span class="text-emerald-500 font-bold">✓</span>' : ''}
+    </button>`;
+  });
+  nav.innerHTML = html;
+  highlightNav();
+  updateSidebarProgress();
+}
+
+function highlightNav() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const key = btn.getAttribute('data-nav');
+    const active = (currentView === 'tense' && key === `tense:${currentTenseId}`) || (currentView === key);
+    btn.classList.toggle('bg-indigo-50', active);
+    btn.classList.toggle('dark:bg-indigo-900/40', active);
+    btn.classList.toggle('text-indigo-700', active);
+    btn.classList.toggle('dark:text-indigo-300', active);
+    btn.classList.toggle('font-bold', active);
+  });
+}
+
+function updateSidebarProgress() {
+  const pct = getOverallProgress();
+  const bar = document.getElementById('sidebarProgressBar');
+  const txt = document.getElementById('sidebarProgressText');
+  if (bar) bar.style.width = `${pct}%`;
+  if (txt) txt.textContent = `${pct}%`;
+}
+
+function getOverallProgress() {
+  const tPart = (state.completedTenses.length / 12) * 60;
+  const vPart = (Math.min(state.masteredVerbs.length, 120) / 120) * 20;
+  const qPart = Math.min(state.totalCorrect, 50) / 50 * 20;
+  return Math.round(tPart + vPart + qPart);
+}
+
+function getUserLevel() {
+  const c = state.completedTenses.length;
+  if (c >= 10) return { n: 4, label: 'Level 4: Advanced' };
+  if (c >= 7) return { n: 3, label: 'Level 3: Intermediate' };
+  if (c >= 4) return { n: 2, label: 'Level 2: Elementary' };
+  return { n: 1, label: 'Level 1: Beginner' };
+}
+
+function navigate(view) {
+  currentView = view;
+  closeSidebar();
+  highlightNav();
+  renderView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openTense(id, tab = 'theory') {
+  currentTenseId = id;
+  currentTenseTab = tab;
+  currentView = 'tense';
+  closeSidebar();
+  highlightNav();
+  renderView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebarOverlay').classList.add('hidden');
+}
+
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('-translate-x-full');
+  document.getElementById('sidebarOverlay').classList.remove('hidden');
+});
+
+/* ==========================================================================
+   SECTION 4: VIEW RENDERERS
+   ========================================================================== */
+function renderView() {
+  const el = document.getElementById('appView');
+  el.classList.remove('fade-in');
+  void el.offsetWidth;
+  el.classList.add('fade-in');
+  if (currentView === 'dashboard') return renderDashboard(el);
+  if (currentView === 'roadmap') return renderRoadmap(el);
+  if (currentView === 'foundation') return renderFoundation(el);
+  if (currentView === 'helping-verbs') return renderHelpingVerbs(el);
+  if (currentView === 'tense') return renderTenseChapter(el);
+  if (currentView === 'trans-eh') return renderTransEH(el);
+  if (currentView === 'trans-he') return renderTransHE(el);
+  if (currentView === 'fill-blanks') return renderFillBlanks(el);
+  if (currentView === 'correction') return renderCorrection(el);
+  if (currentView === 'identify') return renderIdentify(el);
+  if (currentView === 'verbs') return renderVerbs(el);
+  if (currentView === 'timed-test') return renderTimedTest(el);
+  if (currentView === 'report') return renderReport(el);
+}
+
+// 1. DASHBOARD
+function renderDashboard(el) {
+  const pct = getOverallProgress();
+  const lvl = getUserLevel();
+  const totalQ = state.totalCorrect + state.totalWrong;
+  const acc = totalQ ? Math.round((state.totalCorrect / totalQ) * 100) : 0;
+  const nextTense = TENSES.find(t => !state.completedTenses.includes(t.id)) || TENSES[0];
+
+  const tips = [
+    'आज का नियम: He / She / It के साथ does आता है और मुख्य क्रिया V1 (play) बन जाती है!',
+    'याद रखें: did के बाद हमेशा Verb की पहली फॉर्म (V1) आती है — Did you go? (went नहीं)।',
+    'Since = निश्चित समय (morning, 2020) | For = समय की अवधि (2 hours, 3 days)।',
+    'will के बाद कभी has नहीं आता — हमेशा "will have + V3" का प्रयोग करें।'
+  ];
+  const tip = tips[new Date().getDate() % tips.length];
+
+  el.innerHTML = `
+    <div class="space-y-6">
+      <!-- Hero Welcome -->
+      <div class="bg-gradient-to-r from-indigo-600 to-emerald-600 rounded-2xl p-6 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">${lvl.label}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">नमस्ते! अंग्रेज़ी सीखने का सफ़र जारी रखें 🚀</h2>
+            <p class="text-indigo-50 text-sm mt-1">💡 ${tip}</p>
+          </div>
+          <button onclick="openTense('${nextTense.id}')" class="shrink-0 px-5 py-3 rounded-xl bg-white text-indigo-700 font-bold shadow hover:bg-indigo-50 transition">
+            जारी रखें: ${nextTense.name} →
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">कुल प्रगति</div>
+          <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">${pct}%</div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2"><div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div></div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">पूर्ण Tenses</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${state.completedTenses.length}/12</div>
+          <div class="text-xs text-slate-400 mt-1">अध्याय पूरे</div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">क्विज़ सटीकता</div>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">${acc}%</div>
+          <div class="text-xs text-slate-400 mt-1">${state.totalCorrect} सही / ${totalQ} कुल</div>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">दैनिक स्ट्रीक</div>
+          <div class="text-2xl font-extrabold text-rose-500 mt-1">🔥 ${state.streak}</div>
+          <div class="text-xs text-slate-400 mt-1">दिन लगातार</div>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">याद Verbs</div>
+          <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">${state.masteredVerbs.length}/${VERBS.length}</div>
+          <div class="text-xs text-slate-400 mt-1">शब्दावली</div>
+        </div>
+      </div>
+
+      <!-- Quick Launch Grid -->
+      <div>
+        <h3 class="text-lg font-bold mb-3">सभी लर्निंग मॉड्यूल्स (Quick Launch)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          ${[
+            ['roadmap','🗺️','100% रोडमैप','0 से Advanced तक'],
+            ['foundation','🧱','Basic Grammar','Pronouns & Builder'],
+            ['helping-verbs','⚙️','19 Helping Verbs','Matrix के साथ'],
+            ['trans-eh','🇬🇧','E → H Translation',`${TRANS_EH.length} प्रश्न`],
+            ['trans-he','🇮🇳','H → E Translation',`${TRANS_HE.length} प्रश्न`],
+            ['fill-blanks','✍️','Fill in Blanks',`${FILL_BLANKS.length} प्रश्न`],
+            ['correction','🛠️','Sentence Correction',`${CORRECTIONS.length} प्रश्न`],
+            ['identify','🎯','Tense Identify',`${IDENTIFY_GAME.length} प्रश्न`],
+            ['verbs','📚','120 Verb Forms','Flashcards + Quiz'],
+            ['timed-test','⏱️','Mixed Timed Test','Level 4 परीक्षा'],
+            ['report','📊','प्रगति रिपोर्ट','Charts & Analytics'],
+          ].map(([v,ic,t,s]) => `
+            <button onclick="navigate('${v}')" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 text-left shadow-sm transition hover:-translate-y-0.5">
+              <div class="text-2xl mb-1">${ic}</div>
+              <div class="font-bold text-sm">${t}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${s}</div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Progress Chart + 12 Tenses Overview -->
+      <div class="grid lg:grid-cols-3 gap-5">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold mb-3">काल के अनुसार प्रगति</h3>
+          <div class="h-56 flex items-center justify-center">
+            <canvas id="dashChart"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold mb-3">सभी 12 Tenses (अध्याय खोलें)</h3>
+          <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+            ${TENSES.map(t => {
+              const done = state.completedTenses.includes(t.id);
+              const best = state.tenseScores[t.id]?.best;
+              return `<button onclick="openTense('${t.id}')" class="p-3 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/50 dark:bg-emerald-900/20 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'} text-left transition">
+                <div class="flex items-center justify-between text-xs mb-0.5">
+                  <span class="font-bold text-indigo-600 dark:text-indigo-400">${t.group}</span>
+                  <span>${done ? '✅' : (best !== undefined ? `${best}%` : '→')}</span>
+                </div>
+                <div class="font-bold text-xs">${t.num}. ${t.name}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${t.hiName}</div>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  drawGroupChart('dashChart');
+}
+
+function drawGroupChart(canvasId) {
+  const counts = ['Present','Past','Future'].map(g =>
+    TENSES.filter(t => t.group === g && state.completedTenses.includes(t.id)).length
+  );
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || typeof Chart === 'undefined') return;
+  try {
+    const isDark = state.theme === 'dark';
+    new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: ['Present (4)', 'Past (4)', 'Future (4)'],
+        datasets: [{
+          label: 'पूर्ण अध्याय',
+          data: counts,
+          backgroundColor: ['#4f46e5', '#059669', '#d97706'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, max: 4, ticks: { stepSize: 1, color: isDark ? '#cbd5e1' : '#475569' } },
+          x: { ticks: { color: isDark ? '#cbd5e1' : '#475569' } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  } catch (e) {}
+}
+
+// 2. ROADMAP
+function renderRoadmap(el) {
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div>
+          <h2 class="text-2xl font-extrabold">🗺️ 0 से Advanced तक 100% रोडमैप</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">पहले क्या सीखें और अभी क्या छोड़ें — स्टेप-बाय-स्टेप गाइड।</p>
+        </div>
+        <button onclick="toggleFreeMode()" class="px-4 py-2 rounded-xl text-xs font-bold ${state.freeMode ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700'}">
+          ${state.freeMode ? '🔓 Free Mode: चालू' : '🔒 Guided Mode: चालू'}
+        </button>
+      </div>
+      ${ROADMAP.map(lvl => `
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-${lvl.color}-600 dark:text-${lvl.color}-400">${lvl.title}</h3>
+            <div class="grid md:grid-cols-2 gap-3 mt-2 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800"><b>✅ अभी क्या सीखें:</b> ${lvl.doNow}</div>
+              <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800"><b>⏭️ अभी छोड़ें / बाद में:</b> ${lvl.skipNow}</div>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${lvl.steps.map(st => {
+              const done = state.completedRoadmap.includes(st.id) || (st.type === 'tense' && state.completedTenses.includes(st.tid));
+              const openAction = st.type === 'tense' ? `openTense('${st.tid}')` : (st.type === 'foundation' ? `openFoundation('${st.tab}')` : `navigate('${st.view}')`);
+              return `<div class="p-3 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/40 dark:bg-emerald-900/15' : 'border-slate-200 dark:border-slate-700'} flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold">
+                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleRoadmapStep('${st.id}')" class="w-4 h-4 accent-emerald-600 rounded" />
+                  <span>${st.title}</span>
+                </label>
+                <button onclick="${openAction}" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100">खोलें</button>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function toggleFreeMode() { state.freeMode = !state.freeMode; saveState(); renderView(); }
+function toggleRoadmapStep(id) {
+  if (state.completedRoadmap.includes(id)) state.completedRoadmap = state.completedRoadmap.filter(x => x !== id);
+  else state.completedRoadmap.push(id);
+  saveState();
+  renderView();
+}
+function openFoundation(tab) { currentFoundationTab = tab; navigate('foundation'); }
+
+// 3. GRAMMAR FOUNDATION LAB
+function renderFoundation(el) {
+  const tabs = [['pronouns','Subject Pronouns'],['builder','Formula & Builder'],['wh','WH-Words'],['spelling','Spelling Rules'],['since-for','Since vs For']];
+  let body = '';
+  if (currentFoundationTab === 'pronouns') {
+    body = `<div class="overflow-x-auto bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-100 dark:bg-slate-700 text-xs uppercase">
+          <tr><th class="p-3">Pronoun</th><th class="p-3">Person / Number</th><th class="p-3">हिंदी</th><th class="p-3">Object</th><th class="p-3">Possessive</th><th class="p-3">क्रिया नियम</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+          ${SUBJECT_PRONOUNS.map(r => `<tr>
+            <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${r.p}</td>
+            <td class="p-3 text-xs">${r.person}<br><span class="text-slate-500">${r.num}</span></td>
+            <td class="p-3 font-semibold">${r.hi}</td>
+            <td class="p-3 font-mono text-xs">${r.obj}</td>
+            <td class="p-3 font-mono text-xs">${r.poss}</td>
+            <td class="p-3 text-xs">${r.rule}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  } else if (currentFoundationTab === 'builder') {
+    body = `<div class="space-y-5">
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-bold mb-3">Formula Decoder (रंगों से समझें)</h3>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="formula-pill bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">S = Subject (कर्ता)</span>
+          <span class="formula-pill bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">HV = Helping Verb (सहायक क्रिया)</span>
+          <span class="formula-pill bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">V1/V2/V3 = Main Verb (मुख्य क्रिया)</span>
+          <span class="formula-pill bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">O = Object (कर्म)</span>
+          <span class="formula-pill bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">WH = Question Word</span>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+        <h3 class="font-bold text-lg">Interactive Sentence Builder</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div><label class="text-xs font-bold block mb-1">Subject (कर्ता)</label>
+            <select id="bSubj" onchange="updateBuilder()" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+              ${['I','We','You','They','He','She','It'].map(s => `<option>${s}</option>`).join('')}
+            </select></div>
+          <div><label class="text-xs font-bold block mb-1">Tense (काल)</label>
+            <select id="bTense" onchange="updateBuilder()" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+              ${TENSES.map(t => `<option value="${t.id}">${t.num}. ${t.name}</option>`).join('')}
+            </select></div>
+          <div><label class="text-xs font-bold block mb-1">Sentence Type</label>
+            <select id="bType" onchange="updateBuilder()" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+              <option value="pos">Positive (+)</option><option value="neg">Negative (-)</option><option value="q">Interrogative (?)</option><option value="wh">WH-Question (WH?)</option>
+            </select></div>
+          <div><label class="text-xs font-bold block mb-1">Verb (क्रिया)</label>
+            <select id="bVerb" onchange="updateBuilder()" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+              ${[['play','खेलना','cricket'],['go','जाना','to school'],['eat','खाना','food'],['read','पढ़ना','a book'],['write','लिखना','a letter'],['work','काम करना','hard'],['learn','सीखना','English'],['cook','बनाना','dinner'],['study','पढ़ना','daily'],['watch','देखना','TV']].map(v => `<option value="${v[0]}">${v[0]} (${v[1]})</option>`).join('')}
+            </select></div>
+        </div>
+        <div id="builderOut" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700"></div>
+      </div>
+    </div>`;
+  } else if (currentFoundationTab === 'wh') {
+    body = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      ${WH_WORDS.map(w => `<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400 text-lg">${w.w}</span><span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">${w.hi}</span></div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">${w.use}</p>
+        <p class="text-xs font-mono mt-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-900">${w.ex}</p>
+      </div>`).join('')}
+    </div>`;
+  } else if (currentFoundationTab === 'spelling') {
+    body = `<div class="space-y-4">
+      ${SPELLING_RULES.map(r => `<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-${r.color}-100 text-${r.color}-700 dark:bg-${r.color}-900/40 dark:text-${r.color}-300">${r.badge}</span><h3 class="font-bold">${r.title}</h3></div>
+        <ul class="space-y-2 text-sm list-disc pl-5">${r.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>`).join('')}
+    </div>`;
+  } else {
+    body = `<div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-200 dark:border-indigo-800">
+        <h3 class="font-extrabold text-indigo-600 dark:text-indigo-400 mb-2">SINCE (निश्चित समय / Point of Time)</h3>
+        <ul class="space-y-1.5 text-sm">${SINCE_FOR_DATA.filter(x => x.type === 'since').map(x => `<li class="flex justify-between border-b border-slate-100 dark:border-slate-700 pb-1"><span class="font-mono font-semibold">${x.phrase}</span><span class="text-slate-500 text-xs">${x.hi}</span></li>`).join('')}</ul>
+      </div>
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-800">
+        <h3 class="font-extrabold text-emerald-600 dark:text-emerald-400 mb-2">FOR (समय की अवधि / Duration)</h3>
+        <ul class="space-y-1.5 text-sm">${SINCE_FOR_DATA.filter(x => x.type === 'for').map(x => `<li class="flex justify-between border-b border-slate-100 dark:border-slate-700 pb-1"><span class="font-mono font-semibold">${x.phrase}</span><span class="text-slate-500 text-xs">${x.hi}</span></li>`).join('')}</ul>
+      </div>
+    </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="space-y-5">
+      <h2 class="text-2xl font-extrabold">🧱 बेसिक ग्रामर & Sentence Builder</h2>
+      <div class="flex flex-wrap gap-2">
+        ${tabs.map(([id, label]) => `<button onclick="openFoundation('${id}')" class="px-4 py-2 rounded-xl text-sm font-bold transition ${currentFoundationTab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">${label}</button>`).join('')}
+      </div>
+      ${body}
+    </div>
+  `;
+  if (currentFoundationTab === 'builder') updateBuilder();
+}
+
+function updateBuilder() {
+  const s = document.getElementById('bSubj')?.value || 'He';
+  const tid = document.getElementById('bTense')?.value || 'simple-present';
+  const type = document.getElementById('bType')?.value || 'pos';
+  const v = document.getElementById('bVerb')?.value || 'play';
+  const out = document.getElementById('builderOut');
+  if (!out) return;
+  const isSg = ['He','She','It'].includes(s);
+  const vMap = {
+    play:['plays','played','played','playing','cricket'], go:['goes','went','gone','going','to school'],
+    eat:['eats','ate','eaten','eating','food'], read:['reads','read','read','reading','a book'],
+    write:['writes','wrote','written','writing','a letter'], work:['works','worked','worked','working','hard'],
+    learn:['learns','learned','learned','learning','English'], cook:['cooks','cooked','cooked','cooking','dinner'],
+    study:['studies','studied','studied','studying','daily'], watch:['watches','watched','watched','watching','TV']
+  };
+  const [vs, v2, v3, ving, obj] = vMap[v];
+  const t = TENSES.find(x => x.id === tid);
+  const formula = t.formulas[type === 'pos' ? 0 : type === 'neg' ? 1 : type === 'q' ? 2 : 4].f;
+  let en = '';
+  if (tid === 'simple-present') {
+    const hv = isSg ? 'does' : 'do';
+    en = type==='pos' ? `${s} ${isSg?vs:v} ${obj}.` : type==='neg' ? `${s} ${hv} not ${v} ${obj}.` : type==='q' ? `${cap(hv)} ${s.toLowerCase()==='i'?'I':s.toLowerCase()} ${v} ${obj}?` : `Why ${hv} ${s==='I'?'I':s.toLowerCase()} ${v} ${obj}?`;
+  } else if (tid === 'present-continuous') {
+    const hv = s==='I'?'am':isSg?'is':'are';
+    en = type==='pos' ? `${s} ${hv} ${ving} ${obj}.` : type==='neg' ? `${s} ${hv} not ${ving} ${obj}.` : type==='q' ? `${cap(hv)} ${s==='I'?'I':s.toLowerCase()} ${ving} ${obj}?` : `Why ${hv} ${s==='I'?'I':s.toLowerCase()} ${ving} ${obj}?`;
+  } else if (tid === 'present-perfect') {
+    const hv = isSg?'has':'have';
+    en = type==='pos' ? `${s} ${hv} ${v3} ${obj}.` : type==='neg' ? `${s} ${hv} not ${v3} ${obj}.` : type==='q' ? `${cap(hv)} ${s==='I'?'I':s.toLowerCase()} ${v3} ${obj}?` : `Why ${hv} ${s==='I'?'I':s.toLowerCase()} ${v3} ${obj}?`;
+  } else if (tid === 'present-perfect-continuous') {
+    const hv = isSg?'has':'have';
+    en = type==='pos' ? `${s} ${hv} been ${ving} ${obj} since morning.` : type==='neg' ? `${s} ${hv} not been ${ving} ${obj} since morning.` : type==='q' ? `${cap(hv)} ${s==='I'?'I':s.toLowerCase()} been ${ving} ${obj} since morning?` : `How long ${hv} ${s==='I'?'I':s.toLowerCase()} been ${ving} ${obj}?`;
+  } else if (tid === 'simple-past') {
+    en = type==='pos' ? `${s} ${v2} ${obj} yesterday.` : type==='neg' ? `${s} did not ${v} ${obj} yesterday.` : type==='q' ? `Did ${s==='I'?'I':s.toLowerCase()} ${v} ${obj} yesterday?` : `When did ${s==='I'?'I':s.toLowerCase()} ${v} ${obj}?`;
+  } else if (tid === 'past-continuous') {
+    const hv = (s==='I'||isSg)?'was':'were';
+    en = type==='pos' ? `${s} ${hv} ${ving} ${obj}.` : type==='neg' ? `${s} ${hv} not ${ving} ${obj}.` : type==='q' ? `${cap(hv)} ${s==='I'?'I':s.toLowerCase()} ${ving} ${obj}?` : `Why ${hv} ${s==='I'?'I':s.toLowerCase()} ${ving} ${obj}?`;
+  } else if (tid === 'past-perfect') {
+    en = type==='pos' ? `${s} had ${v3} ${obj}.` : type==='neg' ? `${s} had not ${v3} ${obj}.` : type==='q' ? `Had ${s==='I'?'I':s.toLowerCase()} ${v3} ${obj}?` : `When had ${s==='I'?'I':s.toLowerCase()} ${v3} ${obj}?`;
+  } else if (tid === 'past-perfect-continuous') {
+    en = type==='pos' ? `${s} had been ${ving} ${obj} for 2 hours.` : type==='neg' ? `${s} had not been ${ving} ${obj} for 2 hours.` : type==='q' ? `Had ${s==='I'?'I':s.toLowerCase()} been ${ving} ${obj} for 2 hours?` : `How long had ${s==='I'?'I':s.toLowerCase()} been ${ving} ${obj}?`;
+  } else if (tid === 'simple-future') {
+    en = type==='pos' ? `${s} will ${v} ${obj} tomorrow.` : type==='neg' ? `${s} will not ${v} ${obj} tomorrow.` : type==='q' ? `Will ${s==='I'?'I':s.toLowerCase()} ${v} ${obj} tomorrow?` : `When will ${s==='I'?'I':s.toLowerCase()} ${v} ${obj}?`;
+  } else if (tid === 'future-continuous') {
+    en = type==='pos' ? `${s} will be ${ving} ${obj}.` : type==='neg' ? `${s} will not be ${ving} ${obj}.` : type==='q' ? `Will ${s==='I'?'I':s.toLowerCase()} be ${ving} ${obj}?` : `What will ${s==='I'?'I':s.toLowerCase()} be ${ving}?`;
+  } else if (tid === 'future-perfect') {
+    en = type==='pos' ? `${s} will have ${v3} ${obj} by 5 PM.` : type==='neg' ? `${s} will not have ${v3} ${obj} by 5 PM.` : type==='q' ? `Will ${s==='I'?'I':s.toLowerCase()} have ${v3} ${obj} by 5 PM?` : `When will ${s==='I'?'I':s.toLowerCase()} have ${v3} ${obj}?`;
+  } else {
+    en = type==='pos' ? `${s} will have been ${ving} ${obj} for 2 hours.` : type==='neg' ? `${s} will not have been ${ving} ${obj} for 2 hours.` : type==='q' ? `Will ${s==='I'?'I':s.toLowerCase()} have been ${ving} ${obj} for 2 hours?` : `How long will ${s==='I'?'I':s.toLowerCase()} have been ${ving} ${obj}?`;
+  }
+  out.innerHTML = `
+    <div class="text-xs font-bold text-slate-500 mb-1">Formula:</div>
+    <div class="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400 mb-3">${formula}</div>
+    <div class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">${en}</div>
+    <div class="text-xs text-slate-500 dark:text-slate-400 mt-2">💡 ${t.specialRule.replace(/<[^>]+>/g,' ')}</div>
+  `;
+}
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+// 4. HELPING VERBS
+function renderHelpingVerbs(el) {
+  el.innerHTML = `
+    <div class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold">⚙️ सभी 19 Helping Verbs (सहायक क्रिया)</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">हर सहायक क्रिया का हिंदी अर्थ, सही Subject और आम गलती।</p>
+      </div>
+      <!-- Interactive Matrix -->
+      <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-bold mb-2 text-sm">Subject-Wise Helping Verb Matrix (किसी भी बॉक्स पर क्लिक करें)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-700">
+                <th class="p-2 text-left">Subject</th>
+                ${HV_MATRIX_COLS.map(c => `<th class="p-2 whitespace-nowrap">${c}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              ${HV_MATRIX_SUBJECTS.map(subj => `<tr>
+                <td class="p-2 text-left font-bold whitespace-nowrap">${subj}</td>
+                ${HV_MATRIX_COLS.map(col => {
+                  const cell = getMatrixCell(subj, col);
+                  return `<td class="p-1"><button onclick="showMatrixTip('${esc(subj)}','${esc(col)}','${esc(cell.hv)}','${esc(cell.ex)}')" class="w-full py-1.5 px-2 rounded-lg font-mono font-bold bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition">${cell.hv}</button></td>`;
+                }).join('')}
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div id="matrixTip" class="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-xs">
+          👆 किसी भी cell पर क्लिक करके उसका live उदाहरण देखें।
+        </div>
+      </div>
+      <!-- 19 Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${HELPING_VERBS.map(h => `<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${h.v}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">${h.hi}</span>
+          </div>
+          <div class="text-xs"><b>Tense:</b> ${h.tense}</div>
+          <div class="text-xs"><b>Subjects:</b> ${h.subj}</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300">${h.where}</div>
+          <div class="text-xs font-mono p-2 rounded-lg bg-slate-50 dark:bg-slate-900">${h.ex}</div>
+          <div class="text-xs text-rose-600 dark:text-rose-400 font-semibold">${h.err}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function showMatrixTip(subj, col, hv, ex) {
+  document.getElementById('matrixTip').innerHTML = `<b>${subj}</b> + <b>${col}</b> → Helping Verb: <code class="font-bold text-indigo-700 dark:text-indigo-300">${hv}</code> | उदाहरण: <b>${ex}</b>`;
+}
+
+// 5. 12 TENSES CHAPTER VIEW
+let chQuizIdx = 0; let chQuizSelected = null; let chQuizScore = 0; let chQuizAnswered = {};
+
+function renderTenseChapter(el) {
+  const t = TENSES.find(x => x.id === currentTenseId) || TENSES[0];
+  const done = state.completedTenses.includes(t.id);
+  const idx = TENSES.findIndex(x => x.id === t.id);
+  const prevT = TENSES[idx - 1]; const nextT = TENSES[idx + 1];
+
+  let body = '';
+  if (currentTenseTab === 'theory') {
+    body = `<div class="space-y-4">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+          <h3 class="font-extrabold text-indigo-600 dark:text-indigo-400">1. यह टेंस क्या है?</h3><p>${t.what}</p>
+          <h3 class="font-extrabold text-indigo-600 dark:text-indigo-400 pt-2">2. हिंदी अर्थ</h3><p>${t.hiMeaning}</p>
+          <h3 class="font-extrabold text-indigo-600 dark:text-indigo-400 pt-2">3. कब इस्तेमाल करें?</h3><p>${t.when}</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+          <h3 class="font-extrabold text-emerald-600 dark:text-emerald-400">4. हिंदी व अंग्रेज़ी पहचान</h3><p>${t.identify}</p>
+          <h3 class="font-extrabold text-emerald-600 dark:text-emerald-400 pt-2">5. मुख्य उद्देश्य</h3><p>${t.purpose}</p>
+          <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-xs">${t.specialRule}</div>
+        </div>
+      </div>
+      <!-- Comparison -->
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-extrabold mb-2">6. ${t.name} बनाम ${t.compare.other}</h3>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead><tr class="bg-slate-100 dark:bg-slate-700"><th class="p-2">${t.name}</th><th class="p-2">${t.compare.other}</th></tr></thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">${t.compare.rows.map(r => `<tr><td class="p-2">${r[0]}</td><td class="p-2">${r[1]}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <!-- Common Mistakes -->
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-rose-200 dark:border-rose-800">
+        <h3 class="font-extrabold text-rose-600 dark:text-rose-400 mb-3">7. शुरुआती छात्र जो गलतियाँ करते हैं</h3>
+        <div class="space-y-2">${t.mistakes.map(m => `<div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-900/15 text-xs">
+          <div class="font-mono"><span class="text-rose-600 font-bold">❌ ${m.wrong}</span> → <span class="text-emerald-600 font-bold">✅ ${m.right}</span></div>
+          <div class="text-slate-600 dark:text-slate-300 mt-1">${m.why}</div>
+        </div>`).join('')}</div>
+      </div>
+      <!-- 6 Examples -->
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-extrabold mb-3">8. व्यावहारिक उदाहरण (6 Examples)</h3>
+        <div class="grid md:grid-cols-2 gap-3">${t.examples.map(e => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-indigo-700 dark:text-indigo-300">${e.en}</div>
+          <div class="text-sm font-medium">${e.hi}</div>
+          <div class="font-mono text-[11px] text-amber-700 dark:text-amber-400 mt-1">${e.br}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${e.exp}</div>
+        </div>`).join('')}</div>
+      </div>
+    </div>`;
+  } else if (currentTenseTab === 'formation') {
+    body = `<div class="space-y-4">
+      <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-sm">${t.specialRule}</div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${t.formulas.map(f => `<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">${f.t}</div>
+          <div class="font-mono text-sm font-bold p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-200">${f.f}</div>
+          <div class="font-bold text-emerald-700 dark:text-emerald-400">${f.ex}</div>
+          <div class="text-sm text-slate-600 dark:text-slate-300">${f.hi}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (currentTenseTab === 'quiz') {
+    const qs = MCQS.filter(q => q.t === t.id);
+    if (chQuizIdx >= qs.length) chQuizIdx = 0;
+    const q = qs[chQuizIdx];
+    const ans = chQuizAnswered[chQuizIdx];
+    body = `<div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex items-center justify-between text-xs font-bold">
+        <span>प्रश्न ${chQuizIdx + 1} / ${qs.length}</span>
+        <span class="text-emerald-600">स्कोर: ${chQuizScore} / ${qs.length}</span>
+      </div>
+      <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="h-full bg-indigo-600" style="width:${((chQuizIdx+1)/qs.length)*100}%"></div></div>
+      <h3 class="text-lg font-bold">${q.q}</h3>
+      <div class="grid sm:grid-cols-2 gap-3">
+        ${q.o.map((opt, i) => {
+          let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+          if (ans !== undefined) {
+            if (i === q.a) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200';
+            else if (i === ans) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200';
+          }
+          return `<button ${ans !== undefined ? 'disabled' : ''} onclick="answerChapterQuiz('${t.id}',${i})" class="p-3.5 rounded-xl border-2 text-left font-semibold transition ${cls}">${['A','B','C','D'][i]}. ${opt}</button>`;
+        }).join('')}
+      </div>
+      ${ans !== undefined ? `<div class="p-4 rounded-xl text-sm ${ans === q.a ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-300 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-900/20 border border-rose-300 text-rose-900 dark:text-rose-200'}">
+        <b>${ans === q.a ? '✅ बिल्कुल सही!' : `❌ गलत! सही उत्तर: ${q.o[q.a]}`}</b><p class="mt-1">${q.exp}</p>
+      </div>` : ''}
+      <div class="flex flex-wrap justify-between gap-2 pt-2">
+        <button onclick="chQuizStep(-1,${qs.length})" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-700">← पिछला</button>
+        <div class="flex gap-2">
+          <button onclick="resetChapterQuiz()" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">दोबारा शुरू</button>
+          <button onclick="chQuizStep(1,${qs.length})" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">अगला →</button>
+        </div>
+      </div>
+    </div>`;
+  } else {
+    const eh = TRANS_EH.filter(x => x.t === t.id).slice(0, 3);
+    const cr = CORRECTIONS.filter(x => x.t === t.id).slice(0, 3);
+    body = `<div class="space-y-4">
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-bold mb-3">त्वरित अनुवाद (E → H)</h3>
+        <div class="space-y-3">${eh.map(x => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 text-sm"><div class="font-bold text-indigo-600 dark:text-indigo-400">${x.en}</div><div class="text-emerald-700 dark:text-emerald-400">→ ${x.hi[0]}।</div><div class="text-xs font-mono text-slate-500">${x.st}</div></div>`).join('')}</div>
+        <button onclick="navigate('trans-eh')" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">पूरा Translation अभ्यास खोलें →</button>
+      </div>
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-bold mb-3">Sentence Correction</h3>
+        <div class="space-y-2">${cr.map(c => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs"><div class="font-mono"><span class="text-rose-600 font-bold">❌ ${c.w}</span> → <span class="text-emerald-600 font-bold">✅ ${c.r}</span></div><div class="mt-1 text-slate-600 dark:text-slate-300">${c.exp}</div></div>`).join('')}</div>
+      </div>
+    </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div>
+          <span class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">${t.group} Tense • अध्याय ${t.num}/12</span>
+          <h2 class="text-2xl font-extrabold">${t.name}</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">${t.hiName}</p>
+        </div>
+        <button onclick="toggleTenseComplete('${t.id}')" class="px-4 py-2.5 rounded-xl text-sm font-bold transition ${done ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white hover:bg-indigo-700'}">
+          ${done ? '✅ पूर्ण (Completed)' : '✓ पूर्ण चिह्नित करें'}
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        ${[['theory','1. सिद्धांत (Theory)'],['formation','2. वाक्य बनाना (Formulas)'],['quiz','3. MCQ क्विज़'],['practice','4. प्रैक्टिस']].map(([id,lbl]) =>
+          `<button onclick="currentTenseTab='${id}';chQuizIdx=0;chQuizAnswered={};chQuizScore=0;renderView();" class="px-4 py-2 rounded-xl text-sm font-bold transition ${currentTenseTab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">${lbl}</button>`
+        ).join('')}
+      </div>
+      ${body}
+      <div class="flex justify-between pt-2">
+        ${prevT ? `<button onclick="openTense('${prevT.id}')" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">← ${prevT.name}</button>` : '<span></span>'}
+        ${nextT ? `<button onclick="openTense('${nextT.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">${nextT.name} →</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function toggleTenseComplete(id) {
+  if (state.completedTenses.includes(id)) state.completedTenses = state.completedTenses.filter(x => x !== id);
+  else { state.completedTenses.push(id); showToast('बधाई! अध्याय पूर्ण चिह्नित किया गया 🎉'); }
+  saveState(); buildSidebar(); renderView();
+}
+
+function answerChapterQuiz(tid, chosen) {
+  const qs = MCQS.filter(q => q.t === tid);
+  const q = qs[chQuizIdx];
+  chQuizAnswered[chQuizIdx] = chosen;
+  if (chosen === q.a) { chQuizScore++; state.totalCorrect++; }
+  else state.totalWrong++;
+  const pct = Math.round((chQuizScore / qs.length) * 100);
+  if (!state.tenseScores[tid] || pct > state.tenseScores[tid].best) {
+    state.tenseScores[tid] = { best: pct };
+  }
+  saveState();
+  renderView();
+}
+function chQuizStep(dir, len) { chQuizIdx = (chQuizIdx + dir + len) % len; renderView(); }
+function resetChapterQuiz() { chQuizIdx = 0; chQuizAnswered = {}; chQuizScore = 0; renderView(); }
+
+// 6. E -> H TRANSLATION
+let ehFilter = 'all'; let ehIdx = 0; let ehFeedback = '';
+function renderTransEH(el) {
+  const list = ehFilter === 'all' ? TRANS_EH : TRANS_EH.filter(x => x.t === ehFilter);
+  if (ehIdx >= list.length) ehIdx = 0;
+  const item = list[ehIdx];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-2xl font-extrabold">🇬🇧 English → Hindi Translation</h2>
+      <select onchange="ehFilter=this.value;ehIdx=0;ehFeedback='';renderView();" class="p-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-bold">
+        <option value="all">सभी Tenses (${TRANS_EH.length})</option>
+        ${TENSES.map(t => `<option value="${t.id}" ${ehFilter===t.id?'selected':''}>${t.name}</option>`).join('')}
+      </select>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex justify-between text-xs font-bold text-slate-500"><span>प्रश्न ${ehIdx+1}/${list.length} • ${item.d}</span><span>${item.t}</span></div>
+      <div class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">${item.en}</div>
+      <input id="ehInput" type="text" onkeydown="if(event.key==='Enter')checkEH()" placeholder="हिंदी में अनुवाद लिखें..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm" />
+      <div class="flex flex-wrap gap-2">
+        <button onclick="checkEH()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">जाँचें (Submit)</button>
+        <button onclick="showEHHint()" class="px-4 py-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-sm font-bold">💡 Hint</button>
+        <button onclick="showEHAns()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-sm font-bold">उत्तर देखें</button>
+        <button onclick="ehIdx=(ehIdx+1)%${list.length};ehFeedback='';renderView();" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">अगला →</button>
+      </div>
+      <div id="ehFeedback">${ehFeedback}</div>
+    </div>
+  </div>`;
+}
+function normHi(s){ return (s||'').replace(/[।.,!?'"`]/g,'').replace(/हुँ/g,'हूँ').replace(/रोज़/g,'रोज').replace(/\s+/g,' ').trim(); }
+function checkEH() {
+  const list = ehFilter === 'all' ? TRANS_EH : TRANS_EH.filter(x => x.t === ehFilter);
+  const item = list[ehIdx];
+  const val = normHi(document.getElementById('ehInput').value);
+  const ok = item.hi.some(h => normHi(h) === val || (val.length > 4 && normHi(h).includes(val)));
+  state.ehDone++; if (ok) state.totalCorrect++; else state.totalWrong++; saveState();
+  ehFeedback = `<div class="p-4 rounded-xl text-sm ${ok?'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-300':'bg-rose-50 dark:bg-rose-900/20 border border-rose-300'}">
+    <b>${ok?'✅ बहुत अच्छे! सही अनुवाद!':'💡 सुझाया गया अनुवाद देखें:'}</b><div class="mt-1 font-bold">${item.hi[0]}।</div>
+    <div class="text-xs font-mono text-slate-500 mt-1">Structure: ${item.st}</div></div>`;
+  document.getElementById('ehFeedback').innerHTML = ehFeedback;
+}
+function showEHHint(){ const item=(ehFilter==='all'?TRANS_EH:TRANS_EH.filter(x=>x.t===ehFilter))[ehIdx]; document.getElementById('ehFeedback').innerHTML=`<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-xs"><b>Hint:</b> हिंदी पहचान — "${item.hint}" | Structure: <code>${item.st}</code></div>`; }
+function showEHAns(){ const item=(ehFilter==='all'?TRANS_EH:TRANS_EH.filter(x=>x.t===ehFilter))[ehIdx]; document.getElementById('ehFeedback').innerHTML=`<div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-sm"><b>सही अनुवाद:</b> ${item.hi[0]}।<br><span class="text-xs font-mono">${item.st}</span></div>`; }
+
+// 7. H -> E TRANSLATION
+let heFilter = 'all'; let heIdx = 0; let heFeedback = '';
+function renderTransHE(el) {
+  const list = heFilter === 'all' ? TRANS_HE : TRANS_HE.filter(x => x.t === heFilter);
+  if (heIdx >= list.length) heIdx = 0;
+  const item = list[heIdx];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-2xl font-extrabold">🇮🇳 Hindi → English Translation</h2>
+      <select onchange="heFilter=this.value;heIdx=0;heFeedback='';renderView();" class="p-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-bold">
+        <option value="all">सभी Tenses (${TRANS_HE.length})</option>
+        ${TENSES.map(t => `<option value="${t.id}" ${heFilter===t.id?'selected':''}>${t.name}</option>`).join('')}
+      </select>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex justify-between text-xs font-bold text-slate-500"><span>प्रश्न ${heIdx+1}/${list.length} • ${item.d}</span><span>${item.t}</span></div>
+      <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">${item.hi}</div>
+      <input id="heInput" type="text" onkeydown="if(event.key==='Enter')checkHE()" placeholder="Write English translation..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm font-mono" />
+      <div class="flex flex-wrap gap-2">
+        <button onclick="checkHE()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">जाँचें (Submit)</button>
+        <button onclick="showHEAns()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-sm font-bold">उत्तर देखें</button>
+        <button onclick="heIdx=(heIdx+1)%${list.length};heFeedback='';renderView();" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">अगला →</button>
+      </div>
+      <div id="heFeedback">${heFeedback}</div>
+    </div>
+  </div>`;
+}
+function normEn(s){
+  return (s||'').toLowerCase().replace(/don't/g,'do not').replace(/doesn't/g,'does not').replace(/didn't/g,'did not')
+    .replace(/won't/g,'will not').replace(/isn't/g,'is not').replace(/aren't/g,'are not').replace(/i'm/g,'i am')
+    .replace(/[.!?,'"]/g,'').replace(/\s+/g,' ').trim();
+}
+function checkHE() {
+  const list = heFilter === 'all' ? TRANS_HE : TRANS_HE.filter(x => x.t === heFilter);
+  const item = list[heIdx];
+  const val = normEn(document.getElementById('heInput').value);
+  const ok = val === normEn(item.en);
+  state.heDone++; if (ok) state.totalCorrect++; else state.totalWrong++; saveState();
+  heFeedback = `<div class="p-4 rounded-xl text-sm ${ok?'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-300':'bg-rose-50 dark:bg-rose-900/20 border border-rose-300'}">
+    <b>${ok?'✅ बिल्कुल सही!':'❌ दोबारा देखें:'}</b>
+    <div class="font-mono font-bold mt-1">${item.en}</div>
+    <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">${item.exp}</div></div>`;
+  document.getElementById('heFeedback').innerHTML = heFeedback;
+}
+function showHEAns(){ const item=(heFilter==='all'?TRANS_HE:TRANS_HE.filter(x=>x.t===heFilter))[heIdx]; document.getElementById('heFeedback').innerHTML=`<div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-sm"><b>Correct:</b> <span class="font-mono font-bold">${item.en}</span><br><span class="text-xs">${item.exp}</span></div>`; }
+
+// 8. GAMES (Fill in Blanks, Correction, Identification)
+let fbIdx = 0; let fbAns = null;
+function renderFillBlanks(el) {
+  const q = FILL_BLANKS[fbIdx % FILL_BLANKS.length];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl">
+    <h2 class="text-2xl font-extrabold">✍️ Fill in the Blanks (${FILL_BLANKS.length} प्रश्न)</h2>
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex justify-between text-xs font-bold text-slate-500"><span>प्रश्न ${fbIdx+1}/${FILL_BLANKS.length} • ${q.d}</span><span>स्कोर: ${state.fbScore}</span></div>
+      <div class="text-xl font-bold">${q.s}</div>
+      <div class="grid sm:grid-cols-2 gap-3">${q.o.map((opt,i) => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        if (fbAns !== null) { if (i===q.a) cls='border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30'; else if (i===fbAns) cls='border-rose-500 bg-rose-50 dark:bg-rose-900/30'; }
+        return `<button ${fbAns!==null?'disabled':''} onclick="pickFB(${i})" class="p-3.5 rounded-xl border-2 text-left font-bold ${cls}">${opt}</button>`;
+      }).join('')}</div>
+      ${fbAns!==null?`<div class="p-4 rounded-xl text-sm ${fbAns===q.a?'bg-emerald-50 dark:bg-emerald-900/20':'bg-rose-50 dark:bg-rose-900/20'}"><b>${fbAns===q.a?'✅ सही!':'❌ सही उत्तर: '+q.o[q.a]}</b> — ${q.exp}</div>`:''}
+      <button onclick="fbIdx=(fbIdx+1)%${FILL_BLANKS.length};fbAns=null;renderView();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">अगला प्रश्न →</button>
+    </div>
+  </div>`;
+}
+function pickFB(i){ fbAns=i; const q=FILL_BLANKS[fbIdx]; if(i===q.a){state.fbScore++;state.totalCorrect++;}else state.totalWrong++; saveState(); renderView(); }
+
+let corrIdx = 0; let corrDone = false; let corrResult = '';
+function renderCorrection(el) {
+  const q = CORRECTIONS[corrIdx % CORRECTIONS.length];
+  el.innerHTML = `<div class="space-y-5 max-w-3xl">
+    <h2 class="text-2xl font-extrabold">🛠️ Sentence Correction (${CORRECTIONS.length} प्रश्न)</h2>
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex justify-between text-xs font-bold text-slate-500"><span>प्रश्न ${corrIdx+1}/${CORRECTIONS.length}</span><span>स्कोर: ${state.corrScore}</span></div>
+      <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 text-lg font-mono font-bold text-rose-700 dark:text-rose-300">❌ ${q.w}</div>
+      <input id="corrInput" type="text" onkeydown="if(event.key==='Enter')checkCorr()" placeholder="सही वाक्य लिखें..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-mono text-sm" />
+      <div class="flex gap-2">
+        <button onclick="checkCorr()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">जाँचें</button>
+        <button onclick="corrIdx=(corrIdx+1)%${CORRECTIONS.length};corrResult='';renderView();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">अगला →</button>
+      </div>
+      <div id="corrOut">${corrResult}</div>
+    </div>
+  </div>`;
+}
+function checkCorr(){
+  const q=CORRECTIONS[corrIdx];
+  const ok = normEn(document.getElementById('corrInput').value) === normEn(q.r);
+  if(ok){state.corrScore++;state.totalCorrect++;}else state.totalWrong++; saveState();
+  corrResult = `<div class="p-4 rounded-xl text-sm ${ok?'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-300':'bg-rose-50 dark:bg-rose-900/20 border border-rose-300'}"><b>${ok?'✅ बिल्कुल सही!':'❌ सही वाक्य:'}</b> <span class="font-mono font-bold">${q.r}</span><p class="text-xs mt-1">${q.exp}</p></div>`;
+  document.getElementById('corrOut').innerHTML = corrResult;
+}
+
+let idIdx = 0; let idAns = null; let idOpts = [];
+function getIdOpts(correct) {
+  const others = TENSES.map(t=>t.name).filter(n=>n!==correct).sort(()=>0.5-Math.random()).slice(0,3);
+  return [correct, ...others].sort(()=>0.5-Math.random());
+}
+function renderIdentify(el) {
+  const q = IDENTIFY_GAME[idIdx % IDENTIFY_GAME.length];
+  if (!idOpts.length) idOpts = getIdOpts(q.a);
+  el.innerHTML = `<div class="space-y-5 max-w-3xl">
+    <h2 class="text-2xl font-extrabold">🎯 Tense Identification (${IDENTIFY_GAME.length} प्रश्न)</h2>
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex justify-between text-xs font-bold text-slate-500"><span>प्रश्न ${idIdx+1}/${IDENTIFY_GAME.length}</span><span>स्कोर: ${state.idScore}</span></div>
+      <div class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">"${q.s}"</div>
+      <div class="grid sm:grid-cols-2 gap-3">${idOpts.map(opt => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        if (idAns !== null) { if (opt===q.a) cls='border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30'; else if (opt===idAns) cls='border-rose-500 bg-rose-50 dark:bg-rose-900/30'; }
+        return `<button ${idAns!==null?'disabled':''} onclick="pickId('${esc(opt)}')" class="p-3.5 rounded-xl border-2 text-left font-bold ${cls}">${opt}</button>`;
+      }).join('')}</div>
+      ${idAns!==null?`<div class="p-4 rounded-xl text-sm ${idAns===q.a?'bg-emerald-50 dark:bg-emerald-900/20':'bg-rose-50 dark:bg-rose-900/20'}">${q.exp}</div>`:''}
+      <button onclick="idIdx=(idIdx+1)%${IDENTIFY_GAME.length};idAns=null;idOpts=[];renderView();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">अगला प्रश्न →</button>
+    </div>
+  </div>`;
+}
+function pickId(opt){ idAns=opt; const q=IDENTIFY_GAME[idIdx]; if(opt===q.a){state.idScore++;state.totalCorrect++;}else state.totalWrong++; saveState(); renderView(); }
+
+// 9. 120 VERBS & FLASHCARDS
+let verbTab = 'table'; let verbFilter = 'all'; let verbQuery = ''; let flashIdx = 0; let flashFlip = false;
+function renderVerbs(el) {
+  const filtered = VERBS.filter(v => {
+    if (verbFilter === 'R' && v[5] !== 'R') return false;
+    if (verbFilter === 'I' && v[5] !== 'I') return false;
+    if (verbFilter === 'M' && !state.masteredVerbs.includes(v[0])) return false;
+    if (verbQuery && !(v[0].includes(verbQuery) || v[3].includes(verbQuery))) return false;
+    return true;
+  });
+  let body = '';
+  if (verbTab === 'table') {
+    body = `<div class="space-y-3">
+      <div class="flex flex-wrap gap-2">
+        <input type="text" value="${esc(verbQuery)}" oninput="verbQuery=this.value.toLowerCase();renderView();" placeholder="खोजें (English या हिंदी)..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm" />
+        ${[['all','सभी'],['I','Irregular'],['R','Regular'],['M','Mastered']].map(([k,l])=>`<button onclick="verbFilter='${k}';renderView();" class="px-3 py-2 rounded-xl text-xs font-bold ${verbFilter===k?'bg-indigo-600 text-white':'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">${l}</button>`).join('')}
+      </div>
+      <div class="overflow-x-auto bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 max-h-[550px]">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-100 dark:bg-slate-700 sticky top-0">
+            <tr><th class="p-3">V1</th><th class="p-3">V2</th><th class="p-3">V3</th><th class="p-3">हिंदी</th><th class="p-3">उच्चारण</th><th class="p-3">Type</th><th class="p-3">याद?</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            ${filtered.map(v => {
+              const m = state.masteredVerbs.includes(v[0]);
+              return `<tr>
+                <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${v[0]}</td>
+                <td class="p-3 font-mono">${v[1]}</td><td class="p-3 font-mono">${v[2]}</td>
+                <td class="p-3 font-semibold">${v[3]}</td>
+                <td class="p-3 text-slate-500">${v[4]}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${v[5]==='I'?'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'}">${v[5]==='I'?'Irregular':'Regular'}</span></td>
+                <td class="p-3"><button onclick="toggleVerbMastered('${v[0]}')" class="px-2 py-1 rounded text-xs font-bold ${m?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-700'}">${m?'✓':'+'}</button></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  } else {
+    const v = VERBS[flashIdx % VERBS.length];
+    body = `<div class="max-w-md mx-auto space-y-4 text-center">
+      <div class="flip-card h-64 cursor-pointer ${flashFlip?'flipped':''}" onclick="flashFlip=!flashFlip;renderView();">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute inset-0 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg">
+            <div class="text-xs uppercase opacity-75 mb-2">V1 (क्लिक करके पलटें)</div>
+            <div class="text-4xl font-mono font-extrabold">${v[0]}</div>
+            <div class="text-xl mt-2">${v[3]}</div>
+          </div>
+          <div class="flip-back absolute inset-0 bg-white dark:bg-slate-800 border-2 border-indigo-500 rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg">
+            <div class="font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400">V1: ${v[0]} • V2: ${v[1]} • V3: ${v[2]}</div>
+            <div class="text-sm text-slate-500 mt-2">${v[4]}</div>
+            <div class="text-sm font-semibold mt-3 p-2 rounded-lg bg-slate-100 dark:bg-slate-900">${v[6]}</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center gap-3">
+        <button onclick="flashIdx=(flashIdx-1+VERBS.length)%VERBS.length;flashFlip=false;renderView();" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold text-sm">← पिछला</button>
+        <button onclick="toggleVerbMastered('${v[0]}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">${state.masteredVerbs.includes(v[0])?'✅ याद है':'✓ मुझे याद है'}</button>
+        <button onclick="flashIdx=(flashIdx+1)%VERBS.length;flashFlip=false;renderView();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">अगला →</button>
+      </div>
+    </div>`;
+  }
+
+  el.innerHTML = `<div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-2xl font-extrabold">📚 ${VERBS.length} Verb Forms & Flashcards</h2>
+      <div class="flex gap-2">
+        <button onclick="verbTab='table';renderView();" class="px-4 py-2 rounded-xl text-sm font-bold ${verbTab==='table'?'bg-indigo-600 text-white':'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">Table</button>
+        <button onclick="verbTab='flash';renderView();" class="px-4 py-2 rounded-xl text-sm font-bold ${verbTab==='flash'?'bg-indigo-600 text-white':'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">Flashcards</button>
+      </div>
+    </div>
+    ${body}
+  </div>`;
+}
+function toggleVerbMastered(v) {
+  if (state.masteredVerbs.includes(v)) state.masteredVerbs = state.masteredVerbs.filter(x => x !== v);
+  else state.masteredVerbs.push(v);
+  saveState(); renderView();
+}
+
+// 10. MIXED TIMED TEST
+let testActive = false; let testQs = []; let testAns = {}; let testTimer = null; let testSec = 0; let testFinished = false;
+function renderTimedTest(el) {
+  if (!testActive && !testFinished) {
+    el.innerHTML = `<div class="max-w-xl mx-auto bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700 text-center space-y-4">
+      <div class="text-4xl">⏱️</div>
+      <h2 class="text-2xl font-extrabold">Level 4: Mixed Timed Grammar Test</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400">सभी 12 Tenses से चुने गए यादृच्छिक (random) प्रश्नों की समयबद्ध परीक्षा।</p>
+      <div class="flex justify-center gap-3 pt-2">
+        ${[10,15,20].map(n => `<button onclick="startTimedTest(${n})" class="px-5 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700">${n} प्रश्न (${n} मिनट)</button>`).join('')}
+      </div>
+    </div>`;
+    return;
+  }
+  if (testFinished) {
+    let right = 0; testQs.forEach((q,i)=>{ if(testAns[i]===q.a) right++; });
+    const pct = Math.round((right/testQs.length)*100);
+    el.innerHTML = `<div class="space-y-5 max-w-3xl mx-auto">
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
+        <h2 class="text-2xl font-extrabold">परीक्षा परिणाम: ${right} / ${testQs.length} (${pct}%)</h2>
+        <button onclick="testFinished=false;renderView();" class="mt-4 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">नई परीक्षा शुरू करें</button>
+      </div>
+      <div class="space-y-2">${testQs.map((q,i)=>`<div class="p-4 rounded-xl bg-white dark:bg-slate-800 border ${testAns[i]===q.a?'border-emerald-300':'border-rose-300'} text-sm">
+        <div class="font-bold">${i+1}. ${q.q}</div>
+        <div class="text-xs mt-1">${testAns[i]===q.a?'✅ सही':'❌ गलत'} • सही उत्तर: <b>${q.o[q.a]}</b> — ${q.exp}</div>
+      </div>`).join('')}</div>
+    </div>`;
+    return;
+  }
+  const mm = String(Math.floor(testSec/60)).padStart(2,'0');
+  const ss = String(testSec%60).padStart(2,'0');
+  el.innerHTML = `<div class="space-y-4 max-w-3xl mx-auto">
+    <div class="sticky top-14 lg:top-4 z-20 flex items-center justify-between p-4 rounded-2xl bg-indigo-600 text-white shadow">
+      <span class="font-bold">Mixed Timed Test (${testQs.length} प्रश्न)</span>
+      <span class="font-mono font-extrabold text-lg">⏳ ${mm}:${ss}</span>
+      <button onclick="finishTimedTest()" class="px-4 py-1.5 rounded-xl bg-white text-indigo-700 font-bold text-xs">Submit Test</button>
+    </div>
+    ${testQs.map((q,i)=>`<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+      <div class="font-bold">${i+1}. ${q.q}</div>
+      <div class="grid sm:grid-cols-2 gap-2">${q.o.map((opt,oi)=>`<button onclick="testAns[${i}]=${oi};renderView();" class="p-2.5 rounded-xl border-2 text-left text-sm font-semibold ${testAns[i]===oi?'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/40':'border-slate-200 dark:border-slate-700'}">${opt}</button>`).join('')}</div>
+    </div>`).join('')}
+  </div>`;
+}
+function startTimedTest(n){
+  testQs = [...MCQS].sort(()=>0.5-Math.random()).slice(0,n);
+  testAns = {}; testSec = n*60; testActive = true; testFinished = false;
+  clearInterval(testTimer);
+  testTimer = setInterval(()=>{ testSec--; if(testSec<=0) finishTimedTest(); else if(currentView==='timed-test') renderView(); }, 1000);
+  renderView();
+}
+function finishTimedTest(){ clearInterval(testTimer); testActive=false; testFinished=true; renderView(); }
+
+// 11. PROGRESS REPORT
+function renderReport(el) {
+  const weak = TENSES.filter(t => !state.completedTenses.includes(t.id));
+  el.innerHTML = `<div class="space-y-5">
+    <h2 class="text-2xl font-extrabold">📊 प्रगति रिपोर्ट (Progress Report)</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h3 class="font-bold mb-3">काल के अनुसार पूर्णता</h3>
+        <div class="h-56"><canvas id="repChart"></canvas></div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+        <h3 class="font-bold mb-2">आँकड़े</h3>
+        <div class="flex justify-between"><span>पूर्ण Tenses:</span><b>${state.completedTenses.length}/12</b></div>
+        <div class="flex justify-between"><span>सही उत्तर:</span><b class="text-emerald-600">${state.totalCorrect}</b></div>
+        <div class="flex justify-between"><span>गलत उत्तर:</span><b class="text-rose-500">${state.totalWrong}</b></div>
+        <div class="flex justify-between"><span>E→H अनुवाद:</span><b>${state.ehDone}</b></div>
+        <div class="flex justify-between"><span>H→E अनुवाद:</span><b>${state.heDone}</b></div>
+        <div class="flex justify-between"><span>याद Verb Forms:</span><b>${state.masteredVerbs.length}/${VERBS.length}</b></div>
+        <div class="flex justify-between"><span>दैनिक स्ट्रीक:</span><b>🔥 ${state.streak} दिन</b></div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+      <h3 class="font-bold mb-3">जिन Tenses का अभ्यास अभी बाकी है:</h3>
+      <div class="flex flex-wrap gap-2">${weak.length ? weak.map(t=>`<button onclick="openTense('${t.id}')" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-xs font-bold">${t.name} →</button>`).join('') : '<span class="text-emerald-600 font-bold">🎉 बधाई! आपने सभी 12 Tenses पूरे कर लिए हैं।</span>'}</div>
+    </div>
+  </div>`;
+  drawGroupChart('repChart');
+}
+
+/* ==========================================================================
+   SECTION 5: INIT
+   ========================================================================== */
+window.onload = function () {
+  applyTheme();
+  buildSidebar();
+  renderView();
+};
+</script>
+</body>
+</html>
