@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>120 Verb Forms, Flashcards & Quiz — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-verbs.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script>
+    initTGShell('verbs');
+
+    let tab = 'table';
+    let filter = 'all';
+    let query = '';
+    let flashIdx = 0;
+    let flashFlip = false;
+
+    function buildVocabQuiz(verbs) {
+      const shuffled = [...verbs].sort(() => 0.5 - Math.random()).slice(0, 20);
+      return shuffled.map(v => {
+        const askV3 = Math.random() > 0.5;
+        const distractors = verbs.filter(x => x[0] !== v[0]).sort(() => 0.5 - Math.random()).slice(0, 3);
+        const correct = askV3 ? v[2] : v[3];
+        const opts = [correct, ...distractors.map(x => askV3 ? x[2] : x[3])].sort(() => 0.5 - Math.random());
+        return {
+          q: askV3 ? `What is the V3 (Past Participle) form of "${v[0]}" (${v[3]})?` : `What is the Hindi meaning of "${v[0]}" (V2: ${v[1]})?`,
+          o: opts,
+          a: opts.indexOf(correct),
+          exp: `${v[0]} → V2: ${v[1]} → V3: ${v[2]} | Meaning: ${v[3]} | Example: ${v[7]}`
+        };
+      });
+    }
+    let vocabQs = buildVocabQuiz(window.TG_DATA.VERBS);
+
+    function toggleVerb(v) {
+      if (window.tgState.masteredVerbs.includes(v)) window.tgState.masteredVerbs = window.tgState.masteredVerbs.filter(x => x !== v);
+      else window.tgState.masteredVerbs.push(v);
+      saveState(); render();
+    }
+
+    function render() {
+      const V = window.TG_DATA.VERBS;
+      const list = V.filter(v =>
+        (filter === 'all' || (filter === 'M' ? window.tgState.masteredVerbs.includes(v[0]) : v[6] === filter)) &&
+        (!query || v[0].includes(query) || v[1].includes(query) || v[2].includes(query) || v[3].includes(query))
+      );
+
+      let body = '';
+      if (tab === 'table') {
+        body = `<div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <input id="vSearch" type="text" value="${esc(query)}" placeholder="Search V1, V2, V3 or Hindi meaning..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            ${[['all', `All (${V.length})`], ['I', 'Irregular (66)'], ['R', 'Regular (54)'], ['M', `Learned (${window.tgState.masteredVerbs.length})`]].map(([k, l]) =>
+              `<button type="button" data-f="${k}" class="vf-btn px-3.5 py-2 rounded-xl text-xs font-bold ${filter === k ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`
+            ).join('')}
+          </div>
+          <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-h-[600px]">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 sticky top-0 uppercase"><tr><th class="p-3">V1</th><th class="p-3">V2</th><th class="p-3">V3</th><th class="p-3">Hindi</th><th class="p-3">Pronunciation (HI / EN)</th><th class="p-3">Example</th><th class="p-3">Type</th><th class="p-3">Learned</th></tr></thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${list.map(v => {
+                const m = window.tgState.masteredVerbs.includes(v[0]);
+                return `<tr>
+                  <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">${v[0]}</td>
+                  <td class="p-3 font-mono whitespace-nowrap">${v[1]}</td>
+                  <td class="p-3 font-mono whitespace-nowrap">${v[2]}</td>
+                  <td class="p-3 hi-text font-semibold whitespace-nowrap">${v[3]}</td>
+                  <td class="p-3"><div class="hi-text text-[11px] font-medium">${v[4]}</div><div class="text-[10px] text-slate-400">${v[5]}</div></td>
+                  <td class="p-3 min-w-[160px]"><div class="flex items-center justify-between gap-1"><span>${esc(v[7])}</span>${speakBtn(v[0])}</div></td>
+                  <td class="p-3"><span class="pill ${v[6] === 'I' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'}">${v[6] === 'I' ? 'Irregular' : 'Regular'}</span></td>
+                  <td class="p-3"><button type="button" data-v="${v[0]}" class="vtog-btn px-2.5 py-1 rounded-lg font-bold ${m ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${m ? '✓' : '+'}</button></td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>
+          </div>
+        </div>`;
+      } else if (tab === 'flash') {
+        const v = V[flashIdx % V.length];
+        const m = window.tgState.masteredVerbs.includes(v[0]);
+        body = `<div class="max-w-md mx-auto space-y-4 text-center">
+          <div class="text-xs font-bold text-slate-500">Verb Card ${flashIdx + 1} / ${V.length} • ${v[6] === 'I' ? 'Irregular' : 'Regular'}</div>
+          <div id="vFlip" class="flip-card h-64 cursor-pointer ${flashFlip ? 'flipped' : ''}">
+            <div class="flip-inner">
+              <div class="flip-front bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg">
+                <div class="text-[11px] uppercase opacity-75 mb-2">V1 Base Form • Tap to Flip</div>
+                <div class="text-4xl font-mono font-extrabold">${v[0]}</div>
+                <div class="hi-text text-xl mt-2 font-semibold">${v[3]}</div>
+              </div>
+              <div class="flip-back bg-white dark:bg-slate-900 border-2 border-indigo-500 rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg space-y-2">
+                <div class="font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400">${v[0]} • ${v[1]} • ${v[2]}</div>
+                <div class="hi-text text-sm font-semibold">${v[4]}</div>
+                <div class="text-xs text-slate-500">${v[5]}</div>
+                <div class="text-sm font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">${esc(v[7])}</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button type="button" id="vPrev" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">← Previous</button>
+            <button type="button" onclick="speakText('${v[0]}, ${v[1]}, ${v[2]}')" class="px-4 py-2 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">Listen</button>
+            <button type="button" id="vMark" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">${m ? 'Learned ✓' : 'Mark Learned'}</button>
+            <button type="button" id="vNext" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Next →</button>
+          </div>
+        </div>`;
+      } else {
+        body = `<div class="space-y-3"><div class="flex justify-end"><button type="button" id="vNewSet" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Shuffle New 20-Verb Quiz</button></div><div id="verbQuizMount"></div></div>`;
+      }
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold">Verb Forms & Vocabulary (${V.length} Unique Verbs)</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">V1, V2, V3 with Hindi meanings, both Devanagari & English phonetics, examples, 3D flashcards, and vocabulary quiz.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">${[['table', 'Full Table'], ['flash', '3D Flashcards'], ['quiz', 'Vocabulary Quiz (20)']].map(([id, l]) => `<button type="button" data-t="${id}" class="vt-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${tab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+          <div class="fade-in">${body}</div>
+        </div>`;
+
+      document.querySelectorAll('.vt-btn').forEach(b => b.onclick = () => { tab = b.getAttribute('data-t'); render(); });
+      document.querySelectorAll('.vf-btn').forEach(b => b.onclick = () => { filter = b.getAttribute('data-f'); render(); });
+      document.querySelectorAll('.vtog-btn').forEach(b => b.onclick = () => toggleVerb(b.getAttribute('data-v')));
+      const sr = document.getElementById('vSearch');
+      if (sr) sr.oninput = () => { query = sr.value.toLowerCase(); const p = sr.selectionStart; render(); const ns = document.getElementById('vSearch'); if (ns) { ns.focus(); ns.setSelectionRange(p, p); } };
+      const fl = document.getElementById('vFlip'); if (fl) fl.onclick = () => { flashFlip = !flashFlip; render(); };
+      const pv = document.getElementById('vPrev'); if (pv) pv.onclick = () => { flashIdx = (flashIdx - 1 + V.length) % V.length; flashFlip = false; render(); };
+      const nx = document.getElementById('vNext'); if (nx) nx.onclick = () => { flashIdx = (flashIdx + 1) % V.length; flashFlip = false; render(); };
+      const mk = document.getElementById('vMark'); if (mk) mk.onclick = () => toggleVerb(V[flashIdx % V.length][0]);
+      const nw = document.getElementById('vNewSet'); if (nw) nw.onclick = () => { vocabQs = buildVocabQuiz(V); delete window.TG_QUIZZES['verbs']; render(); };
+      if (tab === 'quiz') renderTGQuiz('verbQuizMount', 'verbs', vocabQs, 'verbQuizScore');
+    }
+    render();
+
+  </script>
+</body>
+</html>

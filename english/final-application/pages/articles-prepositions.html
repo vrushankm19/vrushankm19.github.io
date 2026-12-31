@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles & Prepositions — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script>
+    initTGShell('articles-prep');
+
+    const params = new URLSearchParams(window.location.search);
+    let tab = params.get('tab') || 'articles';
+    const tabs = [['articles', 'Articles (A, An, The)'], ['prepositions', 'Prepositions (At, In, On + More)'], ['traps', 'Common Traps (12)'], ['quiz', 'Practice Quiz (25)']];
+
+    function render() {
+      const D = window.TG_DATA;
+      let body = '';
+      if (tab === 'articles') {
+        body = `<div class="space-y-5">
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 text-sm">
+            <b>Golden Sound Rule:</b> Choose <b>A</b> vs <b>An</b> by the <b>opening sound</b> (स्वर ध्वनि vs व्यंजन ध्वनि), NOT just the first letter!
+          </div>
+          <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Article</th><th class="p-3">Sound Type</th><th class="p-3">Examples</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${D.ARTICLES_SOUND.map(r => `<tr><td class="p-3 font-mono font-extrabold text-lg text-indigo-600 dark:text-indigo-400">${r[0]}</td><td class="p-3 font-semibold">${r[1]}</td><td class="p-3 font-mono text-xs">${r[2]}</td></tr>`).join('')}</tbody></table>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold text-emerald-600 dark:text-emerald-400">When to Use "THE"</h3><ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm hi-text"><li>विशिष्ट या पहले बताई जा चुकी चीज़ (I bought a pen. The pen is blue.)</li><li>दुनिया की अद्वितीय चीज़ें (the sun, the moon, the sky)</li><li>नदियाँ, सागर, पर्वत श्रृंखला, अखबार (the Ganga, the Himalayas, the Hindu)</li><li>Superlatives & Ordinals (the best, the first)</li><li>वाद्य यंत्र (the guitar), दिशाएं (the east), Plural देश (the USA, the UK)</li></ul></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold text-rose-600 dark:text-rose-400">Zero Article (No Article)</h3><ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm hi-text"><li>व्यक्तियों, शहरों, सामान्य देशों के नाम (India, Pune, Rahul)</li><li>भाषाएँ और खेल (English, Hindi, cricket)</li><li>सामान्य भोजन (breakfast, lunch, dinner)</li><li>सामान्य रूप से uncountable चीज़ें (Water is essential.)</li></ul></div>
+          </div>
+        </div>`;
+      } else if (tab === 'prepositions') {
+        body = `<div class="space-y-5">
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold text-sm mb-3 text-center">Visual IN / ON / AT Pyramid</h3>
+            <div class="max-w-lg mx-auto space-y-2 text-center text-white font-bold text-xs sm:text-sm">
+              <div class="mx-auto w-2/3 sm:w-1/2 p-3 rounded-xl bg-rose-500">AT — Exact Time / Point / Address (at 7 PM, at the door)</div>
+              <div class="mx-auto w-5/6 sm:w-3/4 p-3 rounded-xl bg-amber-500">ON — Days / Dates / Surfaces / Bus-Train (on Monday, on the table)</div>
+              <div class="w-full p-3 rounded-xl bg-indigo-600">IN — Months / Years / Seasons / Enclosed Spaces (in 2026, in Pune, in the car)</div>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold">TIME Prepositions</h3><p><b>IN:</b> centuries, years, months, seasons, morning/afternoon/evening</p><p><b>ON:</b> days, dates, festivals, Monday morning</p><p><b>AT:</b> clock time (at 7 PM), noon, midnight, night, sunrise</p><p class="text-rose-600 font-semibold">No preposition before: today, tomorrow, yesterday, every day, next week, last night.</p></div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2"><h3 class="font-bold">PLACE Prepositions</h3><p><b>IN:</b> countries, cities, rooms, cars/taxis, books</p><p><b>ON:</b> surfaces, walls, floors, roads, bus/train/flight/bike, TV/screens</p><p><b>AT:</b> exact address, bus stop, station, desk, events (at a meeting), at home/work</p></div>
+          </div>
+          <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase text-xs"><tr><th class="p-3">Pair</th><th class="p-3">Rule & Example (Hindi)</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="p-3 font-bold">Between vs Among</td><td class="p-3 hi-text">दो के बीच: between | दो से ज़्यादा के बीच: among</td></tr>
+              <tr><td class="p-3 font-bold">In vs Into</td><td class="p-3 hi-text">अंदर स्थिर: in | बाहर से अंदर गति: into (jumped into the pool)</td></tr>
+              <tr><td class="p-3 font-bold">By vs Until</td><td class="p-3 hi-text">Deadline (तक): by Friday | लगातार समय तक: until Friday</td></tr>
+              <tr><td class="p-3 font-bold">Beside vs Besides</td><td class="p-3 hi-text">बगल में: beside | के अलावा: besides</td></tr>
+              <tr><td class="p-3 font-bold">Over/Above vs Under/Below</td><td class="p-3 hi-text">ऊपर: over/above | नीचे: under/below</td></tr>
+            </tbody></table>
+          </div>
+        </div>`;
+      } else if (tab === 'traps') {
+        body = `<div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs sm:text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Wrong</th><th class="p-3">Correct</th><th class="p-3">Why (Hindi)</th></tr></thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${D.ARTICLES_TRAPS.map(r => `<tr><td class="p-3 font-mono text-xs text-rose-600 font-bold">❌ ${r[0]}</td><td class="p-3 font-mono text-xs text-emerald-600 font-bold">✅ ${r[1]}</td><td class="p-3 hi-text text-xs">${r[2]}</td></tr>`).join('')}</tbody></table>
+        </div>`;
+      } else {
+        body = `<div id="apQuizMount"></div>`;
+      }
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold">Articles & Prepositions</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Sound-based A/An/The rules, visual IN/ON/AT pyramid, common traps, and practice quiz.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">${tabs.map(([id, l]) => `<button type="button" data-t="${id}" class="ap-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${tab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+          <div class="fade-in">${body}</div>
+        </div>`;
+      document.querySelectorAll('.ap-btn').forEach(b => b.onclick = () => { tab = b.getAttribute('data-t'); render(); });
+      if (tab === 'quiz') renderTGQuiz('apQuizMount', 'ap', D.AP_QUIZ, 'apScore');
+    }
+    render();
+
+  </script>
+</body>
+</html>

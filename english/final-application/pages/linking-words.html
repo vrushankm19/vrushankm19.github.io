@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linking Words & Connectors — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script>
+    initTGShell('linking');
+
+    let tab = 'cards';
+    let cat = 'All';
+    let query = '';
+    const cats = ['All', 'Addition', 'Contrast', 'Cause', 'Result', 'Sequence', 'Examples', 'Emphasis', 'Condition', 'Conclusion', 'Professional'];
+
+    function render() {
+      const D = window.TG_DATA;
+      const list = D.LINKING_WORDS.filter(x =>
+        (cat === 'All' || x[2] === cat) &&
+        (!query || x[0].toLowerCase().includes(query) || x[1].includes(query) || x[4].toLowerCase().includes(query))
+      );
+      let body = '';
+      if (tab === 'cards' || tab === 'table') {
+        const controls = `
+          <div class="flex flex-wrap gap-2">
+            <input id="linkSearch" type="text" value="${esc(query)}" placeholder="Search connectors (English or Hindi)..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <span class="px-3 py-2.5 text-xs font-bold text-slate-500">Showing ${list.length} / ${D.LINKING_WORDS.length}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${cats.map(c => `<button type="button" data-c="${c}" class="lc-btn px-3 py-1 rounded-full text-xs font-bold ${cat === c ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${c}</button>`).join('')}</div>`;
+        if (tab === 'cards') {
+          body = `<div class="space-y-4">${controls}
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(w => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2"><span class="font-bold text-indigo-600 dark:text-indigo-400">${esc(w[0])}</span><div class="flex gap-1">${copyBtn(w[0])}${speakBtn(w[4])}</div></div>
+              <div class="flex items-center gap-1.5"><span class="pill bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${w[2]}</span><span class="pill bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">${w[3]}</span></div>
+              <div class="hi-text text-sm font-semibold">${esc(w[1])}</div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs"><div>${esc(w[4])}</div><div class="hi-text text-slate-500 mt-0.5">${esc(w[5])}</div></div>
+            </div>`).join('')}</div>
+          </div>`;
+        } else {
+          body = `<div class="space-y-4">${controls}
+            <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Connector</th><th class="p-3">Hindi</th><th class="p-3">Category</th><th class="p-3">Register</th><th class="p-3">Example</th></tr></thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${list.map(w => `<tr><td class="p-3 font-bold text-indigo-600 dark:text-indigo-400">${esc(w[0])}</td><td class="p-3 hi-text">${esc(w[1])}</td><td class="p-3">${w[2]}</td><td class="p-3">${w[3]}</td><td class="p-3">${esc(w[4])}</td></tr>`).join('')}</tbody></table>
+            </div>
+          </div>`;
+        }
+      } else {
+        body = `<div id="linkQuizMount"></div>`;
+      }
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold">Linking Words & Connectors (${D.LINKING_WORDS.length})</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Professional & everyday transition words with Hindi meanings, examples, copy/listen buttons, and quiz.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">${[['cards', 'All Connectors'], ['table', 'Quick Table'], ['quiz', 'Practice Quiz (10)']].map(([id, l]) => `<button type="button" data-t="${id}" class="lt-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${tab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+          <div class="fade-in">${body}</div>
+        </div>`;
+
+      document.querySelectorAll('.lt-btn').forEach(b => b.onclick = () => { tab = b.getAttribute('data-t'); render(); });
+      document.querySelectorAll('.lc-btn').forEach(b => b.onclick = () => { cat = b.getAttribute('data-c'); render(); });
+      const srch = document.getElementById('linkSearch');
+      if (srch) {
+        srch.oninput = () => {
+          query = srch.value.toLowerCase();
+          const pos = srch.selectionStart;
+          render();
+          const ns = document.getElementById('linkSearch');
+          if (ns) { ns.focus(); ns.setSelectionRange(pos, pos); }
+        };
+      }
+      if (tab === 'quiz') renderTGQuiz('linkQuizMount', 'linking', D.LINKING_QUIZ, 'linkScore');
+    }
+    render();
+
+  </script>
+</body>
+</html>

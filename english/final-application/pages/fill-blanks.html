@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fill in the Blanks (48) — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-tenses.js"></script>
+  <script src="../js/data-practice.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script>
+    initTGShell('fill-blanks');
+
+    let fTense = 'all';
+    let fDiff = 'all';
+    function render() {
+      const D = window.TG_DATA;
+      const list = D.FILL_BLANKS.filter(x => (fTense === 'all' || x.t === fTense) && (fDiff === 'all' || x.d === fDiff));
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5 max-w-3xl">
+          <div>
+            <h1 class="text-2xl font-extrabold">Fill in the Blanks (${D.FILL_BLANKS.length} Questions)</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Dedicated 48-question verb form & helping verb drill across all 12 tenses (4 per tense).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="fbT" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
+              <option value="all">All Tenses (${D.FILL_BLANKS.length})</option>
+              ${D.TENSES.map(t => `<option value="${t.id}" ${fTense === t.id ? 'selected' : ''}>${t.num}. ${t.name}</option>`).join('')}
+            </select>
+            <select id="fbD" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
+              <option value="all" ${fDiff === 'all' ? 'selected' : ''}>All Levels</option>
+              <option value="Beginner" ${fDiff === 'Beginner' ? 'selected' : ''}>Beginner</option>
+              <option value="Intermediate" ${fDiff === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
+              <option value="Advanced" ${fDiff === 'Advanced' ? 'selected' : ''}>Advanced</option>
+            </select>
+          </div>
+          <div id="fbMount"></div>
+        </div>`;
+      document.getElementById('fbT').onchange = e => { fTense = e.target.value; delete window.TG_QUIZZES['fb']; render(); };
+      document.getElementById('fbD').onchange = e => { fDiff = e.target.value; delete window.TG_QUIZZES['fb']; render(); };
+      renderTGQuiz('fbMount', 'fb', list, 'fbScore');
+    }
+    render();
+
+  </script>
+</body>
+</html>

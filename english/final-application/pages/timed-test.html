@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mixed Timed Grammar Test — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-tenses.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script src="../js/data-practice.js"></script>
+  <script>
+    initTGShell('timed-test');
+
+    let testQs = [], testAns = {}, active = false, finished = false, sec = 0, timer = null;
+
+    function start(n) {
+      const D = window.TG_DATA;
+      const pool = [...D.MCQS, ...D.MODAL_QUIZ, ...D.AP_QUIZ, ...D.VOICE_QUIZ, ...D.LINKING_QUIZ];
+      testQs = pool.sort(() => 0.5 - Math.random()).slice(0, n);
+      testAns = {}; sec = n * 60; active = true; finished = false;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        sec--;
+        if (sec <= 0) finish();
+        else {
+          const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+          const ss = String(sec % 60).padStart(2, '0');
+          const clk = document.getElementById('timerClk');
+          if (clk) clk.textContent = `${mm}:${ss}`;
+        }
+      }, 1000);
+      render();
+    }
+
+    function finish() {
+      clearInterval(timer);
+      active = false; finished = true;
+      let r = 0;
+      testQs.forEach((q, i) => {
+        if (testAns[i] === q.a) { r++; window.tgState.totalCorrect++; }
+        else window.tgState.totalWrong++;
+      });
+      saveState();
+      render();
+    }
+
+    function render() {
+      const el = document.getElementById('pageContent');
+      if (!active && !finished) {
+        el.innerHTML = `<div class="max-w-xl mx-auto bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-4">
+          <h1 class="text-2xl font-extrabold">Mixed Timed Grammar Test</h1>
+          <p class="text-sm text-slate-500">Randomized exam drawing from all 96 Tense MCQs + 20 Modals + 25 Articles/Prepositions + 15 Active/Passive + 10 Linking Words (166 total questions!).</p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            ${[10, 15, 20, 30].map(n => `<button type="button" data-n="${n}" class="st-btn px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700">${n} Questions</button>`).join('')}
+          </div>
+        </div>`;
+        document.querySelectorAll('.st-btn').forEach(b => b.onclick = () => start(Number(b.getAttribute('data-n'))));
+        return;
+      }
+      if (finished) {
+        let r = 0; testQs.forEach((q, i) => { if (testAns[i] === q.a) r++; });
+        const pct = Math.round((r / testQs.length) * 100);
+        el.innerHTML = `<div class="max-w-3xl mx-auto space-y-4">
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <h1 class="text-2xl font-extrabold">Final Score: ${r} / ${testQs.length} (${pct}%)</h1>
+            <button type="button" id="retake" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Take Another Test</button>
+          </div>
+          ${testQs.map((q, i) => `<div class="p-4 rounded-xl bg-white dark:bg-slate-900 border ${testAns[i] === q.a ? 'border-emerald-400' : 'border-rose-400'} text-sm">
+            <div class="font-bold">${i + 1}. ${esc(q.q)}</div>
+            <div class="hi-text text-xs mt-1">${testAns[i] === q.a ? '✅ Correct' : '❌ Correct Answer: ' + esc(q.o[q.a])} — ${q.exp}</div>
+          </div>`).join('')}
+        </div>`;
+        document.getElementById('retake').onclick = () => { finished = false; render(); };
+        return;
+      }
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      el.innerHTML = `<div class="max-w-3xl mx-auto space-y-4">
+        <div class="sticky top-14 lg:top-4 z-20 flex items-center justify-between p-4 rounded-2xl bg-indigo-600 text-white shadow">
+          <span class="font-bold text-sm">Timed Test (${testQs.length} Qs)</span>
+          <span id="timerClk" class="font-mono font-extrabold text-lg">${mm}:${ss}</span>
+          <button type="button" id="subTest" class="px-4 py-1.5 rounded-xl bg-white text-indigo-700 font-bold text-xs">Submit Test</button>
+        </div>
+        ${testQs.map((q, i) => `<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="font-bold text-sm">${i + 1}. ${esc(q.q)}</div>
+          <div class="grid sm:grid-cols-2 gap-2">${q.o.map((opt, oi) => `<button type="button" data-q="${i}" data-o="${oi}" class="tq-opt p-2.5 rounded-xl border-2 text-left text-xs font-semibold ${testAns[i] === oi ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50' : 'border-slate-200 dark:border-slate-800'}">${esc(opt)}</button>`).join('')}</div>
+        </div>`).join('')}
+      </div>`;
+      document.getElementById('subTest').onclick = finish;
+      document.querySelectorAll('.tq-opt').forEach(b => {
+        b.onclick = () => {
+          testAns[Number(b.getAttribute('data-q'))] = Number(b.getAttribute('data-o'));
+          render();
+        };
+      });
+    }
+    render();
+
+  </script>
+</body>
+</html>

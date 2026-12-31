@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily & Meeting Phrases — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script>
+    initTGShell('phrases');
+
+    const params = new URLSearchParams(window.location.search);
+    let tab = params.get('tab') || 'library';
+    let cat = 'All';
+    let query = '';
+    let savedOnly = false;
+    let flashIdx = 0;
+    let flashFlip = false;
+    const cats = ['All', 'Small Talk', 'Office', 'Meetings', 'Interviews', 'Emails', 'Everyday'];
+
+    function toggleSave(phrase) {
+      if (window.tgState.savedPhrases.includes(phrase)) window.tgState.savedPhrases = window.tgState.savedPhrases.filter(x => x !== phrase);
+      else { window.tgState.savedPhrases.push(phrase); showToast('Phrase saved!'); }
+      saveState(); render();
+    }
+
+    function render() {
+      const D = window.TG_DATA;
+      const list = D.PHRASES.filter(p =>
+        (cat === 'All' || p[2] === cat) &&
+        (!savedOnly || window.tgState.savedPhrases.includes(p[0])) &&
+        (!query || p[0].toLowerCase().includes(query) || p[1].includes(query))
+      );
+      let body = '';
+      if (tab === 'library') {
+        body = `<div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <input id="phSearch" type="text" value="${esc(query)}" placeholder="Search phrases (English or Hindi)..." class="flex-1 min-w-[200px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <button type="button" id="savedToggle" class="px-3.5 py-2 rounded-xl text-xs font-bold ${savedOnly ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Saved Only (${window.tgState.savedPhrases.length})</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${cats.map(c => `<button type="button" data-c="${c}" class="pc-btn px-3 py-1 rounded-full text-xs font-bold ${cat === c ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${c}</button>`).join('')}</div>
+          <div class="grid md:grid-cols-2 gap-3">${list.map(p => {
+            const saved = window.tgState.savedPhrases.includes(p[0]);
+            return `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border ${saved ? 'border-emerald-400' : 'border-slate-200 dark:border-slate-800'} space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-indigo-700 dark:text-indigo-300 text-sm sm:text-base">${esc(p[0])}</span>
+                <div class="flex gap-1 shrink-0">${copyBtn(p[0])}${speakBtn(p[0])}<button type="button" data-p="${escAttr(p[0])}" class="psave-btn px-2 py-1 rounded-lg text-[10px] font-bold ${saved ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${saved ? 'Learned ✓' : 'Save'}</button></div>
+              </div>
+              <div class="hi-text text-sm font-semibold">${esc(p[1])}</div>
+              <div class="flex gap-1.5"><span class="pill bg-slate-100 dark:bg-slate-800">${p[2]}</span><span class="pill bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">${p[3]}</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 italic">"${esc(p[4])}"</div>
+            </div>`;
+          }).join('')}</div>
+        </div>`;
+      } else if (tab === 'upgrades') {
+        body = `<div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs sm:text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Basic / Blunt</th><th class="p-3">Polite Professional Upgrade</th><th class="p-3">Why (Hindi)</th></tr></thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${D.POLITE_UPGRADES.map(u => `<tr><td class="p-3 text-rose-600 font-semibold">${esc(u[0])}</td><td class="p-3 text-emerald-700 dark:text-emerald-400 font-bold"><div class="flex items-center justify-between gap-2"><span>${esc(u[1])}</span><div class="flex gap-1">${copyBtn(u[1])}${speakBtn(u[1])}</div></div></td><td class="p-3 hi-text text-xs">${esc(u[2])}</td></tr>`).join('')}</tbody></table>
+        </div>`;
+      } else {
+        const p = D.PHRASES[flashIdx % D.PHRASES.length];
+        const saved = window.tgState.savedPhrases.includes(p[0]);
+        body = `<div class="max-w-md mx-auto space-y-4 text-center">
+          <div class="text-xs font-bold text-slate-500">Card ${flashIdx + 1} / ${D.PHRASES.length}</div>
+          <div id="phFlip" class="flip-card h-60 cursor-pointer ${flashFlip ? 'flipped' : ''}">
+            <div class="flip-inner">
+              <div class="flip-front bg-gradient-to-br from-indigo-600 to-sky-600 text-white rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg"><div class="text-[11px] uppercase opacity-75 mb-2">${p[2]} • Tap to flip</div><div class="text-2xl font-extrabold">${esc(p[0])}</div></div>
+              <div class="flip-back bg-white dark:bg-slate-900 border-2 border-indigo-500 rounded-2xl p-6 flex flex-col items-center justify-center shadow-lg"><div class="hi-text text-xl font-bold text-emerald-600 dark:text-emerald-400">${esc(p[1])}</div><div class="text-xs text-slate-500 mt-3 italic">"${esc(p[4])}"</div></div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-3">
+            <button type="button" id="phPrev" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">← Previous</button>
+            <button type="button" id="phMark" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">${saved ? 'Learned ✓' : 'Mark Learned'}</button>
+            <button type="button" id="phNext" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Next →</button>
+          </div>
+        </div>`;
+      }
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold">Daily & Meeting Phrases (${D.PHRASES.length})</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Everyday conversations, office syncs, online calls, interviews, emails, polite upgrades, and flashcards.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">${[['library', 'Phrase Library'], ['upgrades', 'Polite Upgrades (10)'], ['flash', 'Flashcards']].map(([id, l]) => `<button type="button" data-t="${id}" class="pt-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${tab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+          <div class="fade-in">${body}</div>
+        </div>`;
+
+      document.querySelectorAll('.pt-btn').forEach(b => b.onclick = () => { tab = b.getAttribute('data-t'); render(); });
+      document.querySelectorAll('.pc-btn').forEach(b => b.onclick = () => { cat = b.getAttribute('data-c'); render(); });
+      document.querySelectorAll('.psave-btn').forEach(b => b.onclick = () => toggleSave(b.getAttribute('data-p')));
+      const st = document.getElementById('savedToggle'); if (st) st.onclick = () => { savedOnly = !savedOnly; render(); };
+      const sr = document.getElementById('phSearch');
+      if (sr) sr.oninput = () => { query = sr.value.toLowerCase(); const p = sr.selectionStart; render(); const ns = document.getElementById('phSearch'); if (ns) { ns.focus(); ns.setSelectionRange(p, p); } };
+      const fl = document.getElementById('phFlip'); if (fl) fl.onclick = () => { flashFlip = !flashFlip; render(); };
+      const pv = document.getElementById('phPrev'); if (pv) pv.onclick = () => { flashIdx = (flashIdx - 1 + D.PHRASES.length) % D.PHRASES.length; flashFlip = false; render(); };
+      const nx = document.getElementById('phNext'); if (nx) nx.onclick = () => { flashIdx = (flashIdx + 1) % D.PHRASES.length; flashFlip = false; render(); };
+      const mk = document.getElementById('phMark'); if (mk) mk.onclick = () => toggleSave(D.PHRASES[flashIdx % D.PHRASES.length][0]);
+    }
+    render();
+
+  </script>
+</body>
+</html>

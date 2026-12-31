@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English → Hindi Translation — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/data-tenses.js"></script>
+  <script src="../js/data-practice.js"></script>
+  <script src="../js/translation.js"></script>
+  <script>
+    initTGShell('trans-eh');
+
+    document.getElementById('pageContent').innerHTML = `
+      <div class="space-y-5 max-w-3xl">
+        <div>
+          <h1 class="text-2xl font-extrabold">English → Hindi Translation</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Practice translating English sentences into Hindi with tense & difficulty filters, hints, and sentence structure breakdowns.</p>
+        </div>
+        <div id="ehMount"></div>
+      </div>`;
+    initTranslationEH('ehMount');
+
+  </script>
+</body>
+</html>
