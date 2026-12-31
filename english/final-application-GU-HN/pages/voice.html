@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active & Passive Voice — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/lang-gu.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script>
+    initTGShell('voice');
+
+    let tab = 'chart';
+    let mode = 'compare';
+    const tabs = [['formulas', 'General Formulas'], ['chart', '12-Tense Master Chart'], ['quiz', 'Practice Quiz (15)']];
+
+    function render() {
+      const D = window.TG_DATA;
+      let body = '';
+      if (tab === 'formulas') {
+        body = `<div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 space-y-2.5">
+            <h3 class="font-bold text-indigo-600 dark:text-indigo-400">Active Voice Pattern</h3>
+            <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Statement: S + HV + (not) + V + O</div>
+            <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-I (Yes/No): HV + (not) + S + V + O + ?</div>
+            <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-II (WH): WH + HV + (not) + S + V + O + ?</div>
+            <p class="hi-text text-xs text-slate-500 pt-1">नोट: जब "Who" खुद कर्ता (subject) हो, जैसे "Who writes a letter?", तो Positive प्रश्न में do/does नहीं लगता।</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900 space-y-2.5">
+            <h3 class="font-bold text-emerald-600 dark:text-emerald-400">Passive Voice Pattern</h3>
+            <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Statement: O + HV + (not) + be/been/being + V3 + (by + S)</div>
+            <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-I (Yes/No): HV + O + be/been/being + V3 + (by + S) + ?</div>
+            <div class="formula-box p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Q-II (WH): WH + HV + O + be/been/being + V3 + (by + S) + ?</div>
+          </div>
+        </div>`;
+      } else if (tab === 'chart') {
+        body = `<div class="space-y-4">
+          <div class="flex flex-wrap gap-2">${[['compare', 'Side-by-Side'], ['active', 'Active Only'], ['passive', 'Passive Only']].map(([m, l]) =>
+            `<button type="button" data-m="${m}" class="vm-btn px-3.5 py-1.5 rounded-xl text-xs font-bold ${mode === m ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`
+          ).join('')}</div>
+          <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Tense</th>${mode !== 'passive' ? '<th class="p-3">Active (+)</th><th class="p-3">Active (-)</th><th class="p-3">Active Q-I</th>' : ''}${mode !== 'active' ? '<th class="p-3">Passive (+)</th><th class="p-3">Passive (-)</th><th class="p-3">Passive Q-I</th>' : ''}<th class="p-3">Example</th></tr></thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${D.VOICE_CHART.map(r => `<tr>
+                <td class="p-3 font-bold whitespace-nowrap">${r.t}</td>
+                ${mode !== 'passive' ? `<td class="p-3 font-mono">${r.avPos}</td><td class="p-3 font-mono">${r.avNeg}</td><td class="p-3 font-mono">${r.avQ1}</td>` : ''}
+                ${mode !== 'active' ? `<td class="p-3 font-mono text-emerald-700 dark:text-emerald-400">${r.pvPos}</td><td class="p-3 font-mono text-emerald-700 dark:text-emerald-400">${r.pvNeg}</td><td class="p-3 font-mono text-emerald-700 dark:text-emerald-400">${r.pvQ1}</td>` : ''}
+                <td class="p-3 min-w-[200px]"><div><b>A:</b> ${r.exA}</div><div><b>P:</b> ${r.exP}</div><div class="hi-text text-[11px] text-slate-500">${r.exH}</div></td>
+              </tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>`;
+      } else {
+        body = `<div id="voiceQuizMount"></div>`;
+      }
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold">Active & Passive Voice</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Complete 12-tense transformation chart with Positive, Negative, and Question formulas.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">${tabs.map(([id, l]) => `<button type="button" data-t="${id}" class="vt-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${tab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+          <div class="fade-in">${body}</div>
+        </div>`;
+      document.querySelectorAll('.vt-btn').forEach(b => b.onclick = () => { tab = b.getAttribute('data-t'); render(); });
+      document.querySelectorAll('.vm-btn').forEach(b => b.onclick = () => { mode = b.getAttribute('data-m'); render(); });
+      if (tab === 'quiz') renderTGQuiz('voiceQuizMount', 'voice', D.VOICE_QUIZ, 'voiceScore');
+    }
+    render();
+
+  </script>
+</body>
+</html>

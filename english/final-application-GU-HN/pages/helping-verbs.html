@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary Helping Verbs (19) & Matrix — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/lang-gu.js"></script>
+  <script src="../js/data-foundation.js"></script>
+  <script>
+    initTGShell('helping-verbs');
+
+    function getMatrixCell(subj, col) {
+      const isSg = ['He', 'She', 'It', 'Ram (Singular)'].includes(subj);
+      const s = subj.split(' ')[0];
+      if (col === 'Simple Present (-/?)') return { hv: isSg ? 'does' : 'do', ex: isSg ? `${s} does not play.` : `${s} do not play.` };
+      if (col === 'Present Cont.') { const hv = subj === 'I' ? 'am' : (isSg ? 'is' : 'are'); return { hv, ex: `${s} ${hv} reading now.` }; }
+      if (col === 'Present Perfect') { const hv = isSg ? 'has' : 'have'; return { hv, ex: `${s} ${hv} finished work.` }; }
+      if (col === 'Past Cont.') { const hv = (subj === 'I' || isSg) ? 'was' : 'were'; return { hv, ex: `${s} ${hv} sleeping.` }; }
+      if (col === 'Simple Past (-/?)') return { hv: 'did', ex: `${s} did not go yesterday.` };
+      if (col === 'Past Perfect') return { hv: 'had', ex: `${s} had already eaten.` };
+      return { hv: 'will', ex: `${s} will learn English.` };
+    }
+
+    const D = window.TG_DATA;
+    document.getElementById('pageContent').innerHTML = `
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-extrabold">Primary Helping Verbs (19)</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Complete auxiliary verbs guide with interactive 9×7 Subject-Wise Matrix, Hindi meanings, and common mistakes.</p>
+          </div>
+          <a href="modals.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Open Modal Verbs (can, could, should...) →</a>
+        </div>
+
+        <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Tense-to-Helping-Verb Summary</div>
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="p-3">Tense Group</th><th class="p-3">Helping Verbs</th><th class="p-3">Examples</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="p-3 font-bold">Present</td><td class="p-3 font-mono text-xs">do/does, am/is/are, have/has</td><td class="p-3 text-xs">I do my work. / He has a car.</td></tr>
+              <tr><td class="p-3 font-bold">Past</td><td class="p-3 font-mono text-xs">did, was/were, had</td><td class="p-3 text-xs">I did my work. / She was happy.</td></tr>
+              <tr><td class="p-3 font-bold">Future</td><td class="p-3 font-mono text-xs">will / shall</td><td class="p-3 text-xs">I will go to school.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div>
+            <h2 class="font-bold text-sm sm:text-base">Interactive Subject-Wise Helping Verb Matrix (9 Subjects × 7 Tenses)</h2>
+            <p class="text-xs text-slate-500">Click any cell to see a live example sentence.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800">
+                  <th class="p-2.5 text-left">Subject</th>
+                  ${D.HV_MATRIX_COLS.map(c => `<th class="p-2.5 whitespace-nowrap">${c}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                ${D.HV_MATRIX_SUBJECTS.map(subj => `<tr>
+                  <td class="p-2 text-left font-bold whitespace-nowrap">${subj}</td>
+                  ${D.HV_MATRIX_COLS.map(col => {
+                    const cell = getMatrixCell(subj, col);
+                    return `<td class="p-1"><button type="button" data-subj="${escAttr(subj)}" data-col="${escAttr(col)}" data-hv="${escAttr(cell.hv)}" data-ex="${escAttr(cell.ex)}" class="mx-cell w-full py-1.5 px-2 rounded-lg font-mono font-bold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition">${cell.hv}</button></td>`;
+                  }).join('')}
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div id="matrixTip" class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs sm:text-sm">
+            Click any cell above to preview the exact helping verb and example sentence.
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${D.HELPING_VERBS.map(h => `
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${h.v}</span>
+                <span class="pill hi-text bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">${h.hi}</span>
+              </div>
+              <div class="text-xs"><b>Tense:</b> ${h.tense}</div>
+              <div class="text-xs"><b>Subjects:</b> ${h.subj}</div>
+              <div class="hi-text text-xs text-slate-600 dark:text-slate-300"><b>Usage:</b> ${h.where}</div>
+              <div class="font-mono text-xs p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">${h.ex}</div>
+              <div class="text-xs text-rose-600 dark:text-rose-400 font-semibold">${h.err}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+
+    document.querySelectorAll('.mx-cell').forEach(btn => {
+      btn.onclick = () => {
+        const subj = btn.getAttribute('data-subj');
+        const col = btn.getAttribute('data-col');
+        const hv = btn.getAttribute('data-hv');
+        const ex = btn.getAttribute('data-ex');
+        document.getElementById('matrixTip').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span><b>${esc(subj)}</b> + <b>${esc(col)}</b> → Helping Verb: <code class="font-bold text-indigo-700 dark:text-indigo-300">${esc(hv)}</code> | Example: <b>${esc(ex)}</b></span>
+            ${speakBtn(ex)}
+          </div>`;
+      };
+    });
+
+  </script>
+</body>
+</html>

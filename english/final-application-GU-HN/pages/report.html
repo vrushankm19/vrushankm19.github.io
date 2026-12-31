@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress Report & Backup — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/lang-gu.js"></script>
+  <script src="../js/data-tenses.js"></script>
+  <script src="../js/data-verbs.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script>
+    initTGShell('report');
+
+    function render() {
+      const D = window.TG_DATA;
+      const S = window.tgState;
+      const weak = D.TENSES.filter(t => !S.completedTenses.includes(t.id));
+      const totalQ = S.totalCorrect + S.totalWrong;
+      const acc = totalQ ? Math.round((S.totalCorrect / totalQ) * 100) : 0;
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold">Progress Report & Backup</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Your learning progress automatically migrates from older TenseGuru versions (v1 & v2) and saves locally.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="expBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Export Backup (.json)</button>
+              <label class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-700">Import Backup<input id="impIn" type="file" accept="application/json" class="hidden" /></label>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <h2 class="font-bold text-sm mb-3">Tense Completion by Group</h2>
+              <div class="h-52"><canvas id="repChart"></canvas></div>
+              <div id="repChartFb" class="hidden space-y-3 text-xs pt-2"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
+              <h2 class="font-bold mb-2">Detailed Learning Summary</h2>
+              <div class="flex justify-between"><span>Overall Mastery</span><b class="text-indigo-600">${getOverallProgress()}% (${getUserLevel()})</b></div>
+              <div class="flex justify-between"><span>Completed Tenses</span><b>${S.completedTenses.length} / 12</b></div>
+              <div class="flex justify-between"><span>Quiz Accuracy</span><b>${acc}%</b></div>
+              <div class="flex justify-between"><span>Total Correct / Wrong</span><span><b class="text-emerald-600">${S.totalCorrect}</b> / <b class="text-rose-500">${S.totalWrong}</b></span></div>
+              <div class="flex justify-between"><span>Translations Completed</span><b>${S.ehDone + S.heDone}</b></div>
+              <div class="flex justify-between"><span>Verbs Learned</span><b>${S.masteredVerbs.length} / ${D.VERBS.length}</b></div>
+              <div class="flex justify-between"><span>Saved Phrases</span><b>${S.savedPhrases.length} / ${D.PHRASES.length}</b></div>
+              <div class="flex justify-between"><span>Daily Streak</span><b>${S.streak} Days</b></div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <h2 class="font-bold text-sm mb-3">Module Correct Answers</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center text-xs">
+              ${[
+                ['Fill in Blanks', S.fbScore],
+                ['Correction', S.corrScore],
+                ['Tense ID', S.idScore],
+                ['Modal Verbs', S.modalScore],
+                ['Articles/Prep', S.apScore],
+                ['Voice & Linking', S.voiceScore + S.linkScore],
+              ].map(([l, v]) => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><div class="text-slate-500">${l}</div><div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">${v}</div></div>`).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <h2 class="font-bold text-sm mb-3">Remaining Tense Chapters</h2>
+            <div class="flex flex-wrap gap-2">${weak.length ? weak.map(t => `<a href="../tenses/${t.id}.html" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs font-bold hover:border-amber-400">${t.num}. ${t.name} →</a>`).join('') : '<span class="text-emerald-600 font-bold text-sm">All 12 tenses completed! Great work!</span>'}</div>
+          </div>
+        </div>`;
+
+      document.getElementById('expBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(window.tgState, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'tenseguru-progress-backup.json';
+        a.click();
+        showToast('Backup exported!');
+      };
+      document.getElementById('impIn').onchange = e => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            window.tgState = { ...window.TG_DEFAULT_STATE, ...parsed };
+            saveState(); showToast('Backup imported successfully!'); render();
+          } catch (err) { showToast('Invalid JSON backup file.', 'bg-rose-600'); }
+        };
+        reader.readAsText(file);
+      };
+      drawGroupChart('repChart', 'repChartFb', D.TENSES);
+    }
+    window.onTGThemeChange = () => drawGroupChart('repChart', 'repChartFb', window.TG_DATA.TENSES);
+    render();
+
+  </script>
+</body>
+</html>

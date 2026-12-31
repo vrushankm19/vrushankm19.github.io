@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Roadmap (0 to Advanced) — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/lang-gu.js"></script>
+  <script src="../js/data-foundation.js"></script>
+  <script>
+    initTGShell('roadmap');
+
+    function render() {
+      const levels = window.TG_DATA.ROADMAP;
+      const doneCount = levels.reduce((acc, l) => acc + l.steps.filter(s =>
+        window.tgState.completedRoadmap.includes(s.id) ||
+        (s.tenseId && window.tgState.completedTenses.includes(s.tenseId))
+      ).length, 0);
+      const totalSteps = levels.reduce((acc, l) => acc + l.steps.length, 0);
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <h1 class="text-2xl font-extrabold">Learning Roadmap (0 to Advanced)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Step-by-step path covering all 12 Tenses and new fluency modules. Completed: <b>${doneCount} / ${totalSteps}</b></p>
+            </div>
+            <button type="button" id="freeToggle" class="px-4 py-2 rounded-xl text-xs font-bold ${window.tgState.freeMode ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}">
+              ${window.tgState.freeMode ? 'Free Mode: ON' : 'Guided Mode: ON'}
+            </button>
+          </div>
+          ${levels.map((lvl, li) => {
+            const colorMap = { emerald: 'text-emerald-600 dark:text-emerald-400', indigo: 'text-indigo-600 dark:text-indigo-400', amber: 'text-amber-600 dark:text-amber-400', rose: 'text-rose-600 dark:text-rose-400' };
+            return `<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-extrabold ${colorMap[lvl.color] || ''}">${lvl.level}</h2>
+                ${!window.tgState.freeMode && li > 0 ? '<span class="pill bg-slate-100 dark:bg-slate-800 text-slate-500">Recommended after Level ' + li + '</span>' : ''}
+              </div>
+              <div class="grid md:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900"><b>Focus Now:</b> ${lvl.doNow}</div>
+                <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900"><b>Skip for Later:</b> ${lvl.skipNow}</div>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${lvl.steps.map(st => {
+                  const done = window.tgState.completedRoadmap.includes(st.id) || (st.tenseId && window.tgState.completedTenses.includes(st.tenseId));
+                  return `<div class="p-3 rounded-xl border ${done ? 'border-emerald-400 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800'} flex items-center justify-between gap-2">
+                    <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold">
+                      <input type="checkbox" ${done ? 'checked' : ''} data-step="${st.id}" class="rm-chk accent-emerald-600 w-4 h-4 shrink-0" />
+                      <span>${st.title}</span>
+                    </label>
+                    <a href="../${st.href}" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100">Open</a>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      document.getElementById('freeToggle').onclick = () => { window.tgState.freeMode = !window.tgState.freeMode; saveState(); render(); };
+      document.querySelectorAll('.rm-chk').forEach(chk => {
+        chk.onchange = () => {
+          const id = chk.getAttribute('data-step');
+          if (window.tgState.completedRoadmap.includes(id)) window.tgState.completedRoadmap = window.tgState.completedRoadmap.filter(x => x !== id);
+          else window.tgState.completedRoadmap.push(id);
+          saveState(); render();
+        };
+      });
+    }
+    render();
+
+  </script>
+</body>
+</html>

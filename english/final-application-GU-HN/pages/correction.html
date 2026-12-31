@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentence Correction Game (80) — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/lang-gu.js"></script>
+  <script src="../js/data-tenses.js"></script>
+  <script src="../js/data-practice.js"></script>
+  <script>
+    initTGShell('correction');
+
+    let catFilter = 'All';
+    let idx = 0;
+    let feedback = '';
+    const cats = ['All', 'Tense', 'Modals', 'Articles', 'Prepositions', 'Linking', 'Voice'];
+
+    function render() {
+      const all = window.TG_DATA.CORRECTIONS;
+      const list = all.filter(c => catFilter === 'All' || c.cat === catFilter);
+      if (idx >= list.length) idx = 0;
+      const q = list[idx];
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5 max-w-3xl">
+          <div>
+            <h1 class="text-2xl font-extrabold">Sentence Correction Game (${all.length})</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">72 Tense errors + 8 Modal, Article, Preposition, Linking & Voice errors. Fix the sentence and read the rule in Hindi.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `<button type="button" data-c="${c}" class="cc-btn px-3 py-1.5 rounded-full text-xs font-bold ${catFilter === c ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${c}</button>`).join('')}
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
+            <div class="flex justify-between text-xs font-bold text-slate-500">
+              <span>Question ${idx + 1} / ${list.length} • ${q.cat}</span>
+              <span class="text-emerald-600">Score: ${window.tgState.corrScore}</span>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 font-mono text-base sm:text-lg font-bold text-rose-700 dark:text-rose-300">❌ ${esc(q.w)}</div>
+            <input id="corrIn" type="text" placeholder="Type the corrected sentence (press Enter to check)..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-sm" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="corrChk" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700">Check Fix</button>
+              <button type="button" id="corrAns" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold">Show Answer</button>
+              <div class="ml-auto flex gap-2">
+                <button type="button" id="corrPrev" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">← Prev</button>
+                <button type="button" id="corrNext" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold">Next →</button>
+              </div>
+            </div>
+            <div id="corrOut">${feedback}</div>
+          </div>
+        </div>`;
+
+      document.querySelectorAll('.cc-btn').forEach(b => b.onclick = () => { catFilter = b.getAttribute('data-c'); idx = 0; feedback = ''; render(); });
+      const check = () => {
+        const val = normEn(document.getElementById('corrIn').value);
+        if (!val) { showToast('Please type the corrected sentence.', 'bg-amber-600'); return; }
+        const ok = val === normEn(q.r);
+        if (ok) { window.tgState.corrScore++; window.tgState.totalCorrect++; }
+        else window.tgState.totalWrong++;
+        saveState();
+        feedback = `<div class="p-4 rounded-xl text-sm ${ok ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-300'}">
+          <div class="font-bold flex items-center justify-between gap-2"><span>${ok ? '✅ Correct!' : '❌ Corrected Sentence:'}</span>${speakBtn(q.r)}</div>
+          <div class="font-mono font-bold text-emerald-700 dark:text-emerald-400 mt-1">${esc(q.r)}</div>
+          <div class="hi-text text-xs mt-1 text-slate-600 dark:text-slate-300">${q.exp}</div>
+        </div>`;
+        document.getElementById('corrOut').innerHTML = feedback;
+      };
+      document.getElementById('corrChk').onclick = check;
+      document.getElementById('corrIn').onkeydown = e => { if (e.key === 'Enter') check(); };
+      document.getElementById('corrAns').onclick = () => {
+        feedback = `<div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm"><span class="font-mono font-bold text-emerald-700 dark:text-emerald-400">${esc(q.r)}</span><div class="hi-text text-xs mt-1">${q.exp}</div></div>`;
+        document.getElementById('corrOut').innerHTML = feedback;
+      };
+      document.getElementById('corrPrev').onclick = () => { idx = (idx - 1 + list.length) % list.length; feedback = ''; render(); };
+      document.getElementById('corrNext').onclick = () => { idx = (idx + 1) % list.length; feedback = ''; render(); };
+    }
+    render();
+
+  </script>
+</body>
+</html>

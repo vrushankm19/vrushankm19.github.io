@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modal Verbs & Modern Helping Verbs — TenseGuru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div id="pageContent"></div>
+
+  <script>window.TG_ROOT = '../';</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/lang-gu.js"></script>
+  <script src="../js/data-modules.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script>
+    initTGShell('modals');
+
+    let tab = 'guide';
+    let filter = 'All';
+    const tabs = [['guide', 'Modal Guide (27)'], ['formulas', 'Active & Passive Formulas'], ['compare', 'Comparisons'], ['quiz', 'Practice Quiz (20)']];
+
+    function render() {
+      const D = window.TG_DATA;
+      let body = '';
+      if (tab === 'guide') {
+        const list = filter === 'All' ? D.MODALS : D.MODALS.filter(m => m.cat === filter);
+        body = `<div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs sm:text-sm">
+            <b>Key Modal Rules:</b> Pure modals are followed by <b>V1 (base form)</b> — never add 's', 'es', 'ed', or 'to' (✅ She can sing | ❌ She cans sing / She can to sing). Perfect modals take <b>have + V3</b>.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${[['All', 'All Modals (27)'], ['Core', 'Core Modals (12)'], ['Semi', 'Semi-Modals & Modern (10)'], ['Perfect', 'Perfect / Past Modals (5)']].map(([c, l]) =>
+              `<button type="button" data-f="${c}" class="mf-btn px-3 py-1.5 rounded-xl text-xs font-bold ${filter === c ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`
+            ).join('')}
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${list.map(m => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2"><span class="font-mono text-lg font-extrabold text-indigo-600 dark:text-indigo-400">${m.v}</span><span class="pill hi-text bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">${m.hi}</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400"><b>Uses:</b> ${m.uses}</div>
+              <div class="space-y-1.5">${m.ex.map(([en, hi]) => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs"><div class="font-semibold flex items-center justify-between gap-2"><span>${esc(en)}</span>${speakBtn(en)}</div><div class="hi-text text-slate-500 dark:text-slate-400">${esc(hi)}</div></div>`).join('')}</div>
+              <div class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">${esc(m.err)}</div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      } else if (tab === 'formulas') {
+        body = `<div class="space-y-5">
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 text-xs sm:text-sm space-y-1">
+            <div><b>Worked Example:</b> Active: <code>She can solve the problem.</code> → Passive: <code>The problem can be solved by her.</code></div>
+            <div><b>Q-I:</b> <code>Can she solve the problem?</code> → <code>Can the problem be solved by her?</code> | <b>Q-II:</b> <code>Why can she solve the problem?</code> → <code>Why can the problem be solved by her?</code></div>
+          </div>
+          <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Active Voice Modal Formulas (16)</div>
+            <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Modal</th><th class="p-3">Statement (+/-)</th><th class="p-3">Question I (Yes/No)</th><th class="p-3">Question II (WH)</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">${D.MODAL_FORMULAS_ACTIVE.map(r => `<tr><td class="p-3 font-bold text-indigo-600 dark:text-indigo-400 font-sans whitespace-nowrap">${r[0]}</td><td class="p-3">${r[1]}</td><td class="p-3">${r[2]}</td><td class="p-3">${r[3]}</td></tr>`).join('')}</tbody></table>
+          </div>
+          <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">Passive Voice Modal Formulas (15)</div>
+            <table class="w-full text-xs text-left"><thead class="bg-slate-100 dark:bg-slate-800 uppercase"><tr><th class="p-3">Modal</th><th class="p-3">Passive Statement</th><th class="p-3">Question I</th><th class="p-3">Question II (WH)</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">${D.MODAL_FORMULAS_PASSIVE.map(r => `<tr><td class="p-3 font-bold text-emerald-600 dark:text-emerald-400 font-sans whitespace-nowrap">${r[0]}</td><td class="p-3">${r[1]}</td><td class="p-3">${r[2]}</td><td class="p-3">${r[3]}</td></tr>`).join('')}</tbody></table>
+          </div>
+        </div>`;
+      } else if (tab === 'compare') {
+        const comps = [
+          ['Can vs Could', 'Can = वर्तमान क्षमता/दोस्ताना अनुमति। Could = भूतकाल की क्षमता या विनम्र निवेदन (Could you help me?)।'],
+          ['May vs Might', 'May = ज़्यादा संभावना (~50%) या औपचारिक अनुमति। Might = कम संभावना (~20%)।'],
+          ['Should vs Must vs Ought to', 'Should = हल्की सलाह। Ought to = नैतिक कर्तव्य। Must = अनिवार्य नियम/ज़रूरी काम।'],
+          ['Will vs Would', 'Will = भविष्य का पक्का काम। Would = विनम्र निवेदन, काल्पनिक बात, या पुरानी आदत।'],
+          ['Must vs Have to', 'Must = खुद का फैसला या सख्त नियम। Have to = बाहरी मजबूरी या ऑफिस नियम।'],
+          ['Should vs Should have', 'Should = अभी करना चाहिए (V1)। Should have = पहले करना चाहिए था (V3)।']
+        ];
+        body = `<div class="grid md:grid-cols-2 gap-4">${comps.map(([t, d]) => `<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800"><h3 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">${t}</h3><p class="hi-text text-sm text-slate-600 dark:text-slate-300">${d}</p></div>`).join('')}</div>`;
+      } else {
+        body = `<div id="modalQuizMount"></div>`;
+      }
+
+      document.getElementById('pageContent').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold">Modal Verbs & Modern Helping Verbs</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Can, Could, May, Might, Shall, Should, Will, Would, Must, Ought to, Need, Dare + Semi-Modals & Perfect Modals.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">${tabs.map(([id, l]) => `<button type="button" data-t="${id}" class="mt-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${tab === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${l}</button>`).join('')}</div>
+          <div class="fade-in">${body}</div>
+        </div>`;
+
+      document.querySelectorAll('.mt-btn').forEach(b => b.onclick = () => { tab = b.getAttribute('data-t'); render(); });
+      document.querySelectorAll('.mf-btn').forEach(b => b.onclick = () => { filter = b.getAttribute('data-f'); render(); });
+      if (tab === 'quiz') renderTGQuiz('modalQuizMount', 'modal', D.MODAL_QUIZ, 'modalScore');
+    }
+    render();
+
+  </script>
+</body>
+</html>
